@@ -1,7 +1,7 @@
 // Aibic YDS Arapça - service worker
 // İçerik güncellemesi: sayfa için önce internet denenir, yoksa önbellek kullanılır.
 // Uygulama kabuğunu (simge, manifest) değiştirirsen CACHE_VERSION'ı artır.
-const CACHE_VERSION = 'v24';
+const CACHE_VERSION = 'v25';
 const SHELL_CACHE = 'yds-shell-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'yds-runtime-' + CACHE_VERSION;
 
@@ -9,8 +9,18 @@ const SHELL_FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './css/fonts.css',
   './css/style.css',
   './css/cila.css',
+  './fonts/amiri-400-arabic.woff2',
+  './fonts/amiri-400-latin.woff2',
+  './fonts/amiri-700-arabic.woff2',
+  './fonts/amiri-700-latin.woff2',
+  './fonts/noto-naskh-arabic-var-arabic.woff2',
+  './fonts/source-sans-3-var-latin-ext.woff2',
+  './fonts/source-sans-3-var-latin.woff2',
+  './fonts/source-serif-4-var-latin-ext.woff2',
+  './fonts/source-serif-4-var-latin.woff2',
   './js/feedback.js',
   './js/app.js',
   './js/reveal.js',
@@ -75,18 +85,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Google Fonts: önbellekten göster, arka planda yenile.
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+  // Yerel yazı tipleri: önbellekten anında göster (değişmez dosya).
+  if (url.origin === self.location.origin && url.pathname.includes('/fonts/')) {
     event.respondWith(
-      caches.open(RUNTIME_CACHE).then((cache) =>
-        cache.match(req).then((cached) => {
-          const fetched = fetch(req).then((res) => {
-            if (res && (res.status === 200 || res.type === 'opaque')) cache.put(req, res.clone());
-            return res;
-          }).catch(() => cached);
-          return cached || fetched;
-        })
-      )
+      caches.match(req).then((cached) => cached || fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(SHELL_CACHE).then((c) => c.put(req, copy));
+        }
+        return res;
+      }))
     );
     return;
   }
