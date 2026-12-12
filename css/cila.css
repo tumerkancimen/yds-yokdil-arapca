@@ -139,3 +139,19 @@ nav.tabs{padding-top:env(safe-area-inset-top)}
   #statGrid .card .small{font-size:.78rem}
 }
 @media (max-width:720px){#statGrid{margin-bottom:12px}}
+
+/* ---------- Aibic yeşil tema (logo rengi) ---------- */
+@media (prefers-color-scheme:dark),(max-width:700px){:root{
+  --bg:#07140f;--paper:#0f2219;--ink:#ece8dc;--muted:#a9b8ac;--line:rgba(216,177,95,.18);
+  --accent:#d8b15f;--accent-2:#bf973f;--accent-soft:rgba(216,177,95,.13);
+  --gold:#d8b15f;--gold-soft:rgba(216,177,95,.12);--amber:#d8b15f;
+  --ok:#7fd1a0;--ok-soft:rgba(127,209,160,.14);--bad:#ee9a8c;--bad-soft:rgba(238,154,140,.14);
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 30px -16px rgba(0,0,0,.75);}}
+@media (prefers-color-scheme:dark),(max-width:700px){
+  .brandbar{background:#081a13;border-bottom-color:rgba(216,177,95,.16)}
+  header.hero{background:linear-gradient(180deg,rgba(7,20,15,.93),rgba(7,20,15,.6) 42%,rgba(7,20,15,.92)),url(../img/magara.jpg) center 58%/cover no-repeat,#07140f}
+  .hero .orn{color:#d8b15f}.hero .orn svg path[fill]{fill:#07140f}
+  nav.tabs a.on,.chip.on,button.btn,a.btn,.feedback a.btn{color:#07140f}
+  .chip.on .muted{color:rgba(7,20,15,.7)}
+  button.btn.ghost{color:var(--accent)}
+}
