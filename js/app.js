@@ -754,7 +754,8 @@ function renderHome(){
     ${tile('#oyunlar','oyun','Oyunlar','Hızlı tekrar')}
     ${tile('#yanlis','yanlis','Yanlış defteri',wr?wr+' kayıt':'Boş')}
     ${tile('#takip','takip','Plan & takip','Deneme, plan, rozet')}
-  </div>`;
+  </div>
+  ${(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?'':`<a class="card apkcard" href="https://github.com/tumerkancimen/yds-yokdil-arapca/releases/latest/download/aibic-yds-arapca.apk" rel="noopener"><span class="apkic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 19h14"/></svg></span><span><b>Android uygulamasını indir</b><small>APK · Aibic YDS Arapça · çevrimdışı çalışır</small></span></a>`}`;
   const go=(fn)=>{fn();location.hash='#banka';};
   const g=$('#hGo');if(g)g.onclick=()=>go(()=>{if(nextLv)bLv=nextLv.k;else bLv='all';bCat='all';bStart();});
   const s2=$('#hSrs');if(s2)s2.onclick=()=>go(()=>{bLv='all';bCat='all';bOrder=srsDue();bPos=0;bAns=null;renderBChips();renderB();});
