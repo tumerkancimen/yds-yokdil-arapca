@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aibic YDS Arapça</title>
-<meta name="description" content="Aibic YDS Arapça: YDS ve YÖKDİL Arapça hazırlığı için seviyeli soru bankası, kelime ve kalıp çalışması, okuma metinleri ve deneme takibi. Ücretsiz, çevrimdışı çalışır.">
-  <link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Aibic YDS Arapça: YDS ve YÖKDİL Arapça hazırlığı için seviyeli soru bankası, süreli deneme, kelime ve kalıp çalışması, okuma metinleri ve takip. Ücretsiz, çevrimdışı çalışır.">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#081a13">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,54 +21,64 @@
 <link rel="preload" as="image" href="img/magara.webp" type="image/webp" fetchpriority="high">
 </head>
 <body>
+<header class="site-head">
 <div class="brandbar"><div class="in">
-  <a class="brand" href="index.html"><img class="brandlogo" src="img/aibic-logo.png" alt="Aibic" width="42" height="42"><span><b>Aibic YDS Arapça</b><small>YDS · YÖKDİL Kütüphanesi</small></span></a>
-  <div class="contact">
+  <a class="brand" href="#ana"><img class="brandlogo" src="img/aibic-logo.png" alt="Aibic" width="42" height="42"><span><b>Aibic YDS Arapça</b><small>YDS · YÖKDİL Kütüphanesi</small></span></a>
+  <div class="contact" aria-label="İletişim ve sosyal medya">
     <a id="mailLink" href="#" rel="nofollow" aria-label="E-posta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.4 7 12 11.4 18.6 7H5.4z"/></svg></a>
-    <a href="https://www.instagram.com/tmrkncmn/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+    <a href="https://www.instagram.com/aibic.tr/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
     <a href="https://x.com/Tmrkncmn" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
     <a href="https://github.com/tumerkancimen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
     <a href="https://www.youtube.com/@aibic-tr" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a>
   </div>
 </div></div>
-<header class="top hero">
+<div class="top hero">
   <h1><span class="t1">Aibic YDS</span> <em class="t2">Arapça</em><small>YDS · YÖKDİL Çalışma Kütüphanesi</small></h1>
-  <div class="orn"><svg viewBox="0 0 40 16" aria-hidden="true" style="width:40px;height:16px"><path d="M20 1l7 7-7 7-7-7z"/><path d="M20 5l3 3-3 3-3-3z" fill="var(--bg)"/><path d="M8 5l3 3-3 3-3-3zM32 5l3 3-3 3-3-3z"/></svg></div>
-  <p class="sub">Kelime, dil bilgisi, soru tipi stratejileri, alıştırma, yanlış defteri ve deneme takibi tek yerde.</p>
-  <p class="by">Hazırlayan: Cevdet Tümerkan Çimen</p>
+  <div class="orn"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M20 1l7 7-7 7-7-7z"/><path d="M20 5l3 3-3 3-3-3z" fill="var(--bg)"/><path d="M8 5l3 3-3 3-3-3zM32 5l3 3-3 3-3-3z"/></svg></div>
+  <p class="sub">Seviyeli soru bankası, süreli deneme, kelime ve kalıplar, okuma parçaları, yanlış defteri ve plan takibi tek yerde.</p>
+  <p class="by">Hazırlayan: Tümerkan Çimen</p>
   <img class="hs hs-pill" src="img/ay-isigi.webp" alt="" aria-hidden="true" width="736" height="1308" loading="lazy">
   <img class="hs hs-dot" src="img/palmiye.webp" alt="" aria-hidden="true" width="736" height="1307" loading="lazy">
+</div>
 </header>
-<nav class="tabs"><div class="inner" id="tabs">
-  <a href="#ana" data-v="ana">Ana sayfa</a>
-  <a href="#sozluk" data-v="sozluk">Sözlük</a>
-  <a href="#okuma" data-v="okuma">Okuma</a>
-  <a href="#sinav" data-v="sinav">Sınav</a>
-  <a href="#kelime" data-v="kelime">Kelime &amp; Kalıplar</a>
-  <a href="#dilbilgisi" data-v="dilbilgisi">Dil Bilgisi</a>
-  <a href="#strateji" data-v="strateji">Stratejiler</a>
-  <a href="#kalip" data-v="kalip">Kalıp Avcısı</a>
-  <a href="#banka" data-v="banka">Soru Bankası</a>
-  <a href="#alistirma" data-v="alistirma">Alıştırma</a>
-  <a href="#oyunlar" data-v="oyunlar">Oyunlar</a>
-  <a href="#yanlis" data-v="yanlis">Yanlış Defteri</a>
-  <a href="#takip" data-v="takip">Plan &amp; Takip</a>
-</div></nav>
-<main>
+<nav class="tabs" aria-label="Ana sekmeler"><div class="tabs-wrap"><div class="inner" id="tabs" role="tablist">
+  <a href="#ana" data-v="ana" role="tab">Ana sayfa</a>
+  <a href="#banka" data-v="banka" role="tab">Soru Bankası</a>
+  <a href="#deneme" data-v="deneme" role="tab">Deneme Sınavı</a>
+  <a href="#okuma" data-v="okuma" role="tab">Okuma</a>
+  <a href="#kelime" data-v="kelime" role="tab">Kelime &amp; Kalıplar</a>
+  <a href="#sozluk" data-v="sozluk" role="tab">Sözlük</a>
+  <a href="#dilbilgisi" data-v="dilbilgisi" role="tab">Dil Bilgisi</a>
+  <a href="#strateji" data-v="strateji" role="tab">Stratejiler</a>
+  <a href="#kalip" data-v="kalip" role="tab">Kalıp Avcısı</a>
+  <a href="#alistirma" data-v="alistirma" role="tab">Alıştırma</a>
+  <a href="#oyunlar" data-v="oyunlar" role="tab">Oyunlar</a>
+  <a href="#yanlis" data-v="yanlis" role="tab">Yanlış Defteri</a>
+  <a href="#sinav" data-v="sinav" role="tab">Sınav Yapısı</a>
+  <a href="#takip" data-v="takip" role="tab">Plan &amp; Takip</a>
+</div></div></nav>
+<main id="mainContent">
 
-<!-- SINAV -->
-<section class="view" id="v-ana">
+<section class="view" id="v-ana" aria-label="Ana sayfa">
   <div id="homeBox"></div>
 </section>
-<section class="view" id="v-sozluk">
+
+<section class="view" id="v-deneme" aria-label="Süreli Deneme Sınavı">
+  <h2>Süreli Deneme Sınavı</h2>
+  <div id="mockBox"></div>
+</section>
+
+<section class="view" id="v-sozluk" aria-label="Sözlük">
   <h2>Sözlük</h2>
   <div id="dictBox"></div>
 </section>
-<section class="view" id="v-okuma">
+
+<section class="view" id="v-okuma" aria-label="Okuma parçaları">
   <h2>Okuma parçaları</h2>
   <div id="readBox"></div>
 </section>
-<section class="view" id="v-sinav">
+
+<section class="view" id="v-sinav" aria-label="Sınavın yapısı">
   <h2>Sınavın yapısı</h2>
   <p class="lead">80 soru, 180 dakika, beş seçenek. Her doğru 1,25 puan; yanlış doğruyu götürmez.</p>
   <div class="card">
@@ -79,67 +89,70 @@
   </div>
   <div class="grid">
     <div class="card"><h3>Süre bütçesi</h3><p class="small muted">Soru başına ortalama 2 dk 15 sn düşer. Kelime ve dil bilgisi sorularını hızlı geçip zamanı okumaya ayırmak gerekir.</p><table id="timeTable"></table></div>
-    <div class="card"><h3>Deneme 1 — Tam sınav</h3>
-      <p class="small muted">Anında doğru/yanlış, canlı puan takibi.</p>
-      <a class="btn small" href="deneme1.html">Denemeye başla →</a>
+    <div class="card"><h3>Tam deneme sınavları</h3>
+      <p class="small muted">Süreli 80 soruluk dinamik YDS denemesi veya sabit Deneme 1.</p>
+      <div class="row" style="margin-top:8px">
+        <a class="btn small" href="#deneme">Süreli Deneme →</a>
+        <a class="btn ghost small" href="deneme1.html">Deneme 1 →</a>
+      </div>
     </div>
     <div class="card"><h3>Kaynaklarım</h3>
-      <p class="small muted">ÖSYM'nin resmî çıkmış soru kitapçıkları. Kendi seçtiğin kaynakları aşağıdan ekleyebilirsin.</p>
+      <p class="small muted">Çalışma arşivleri ve kendi seçtiğin bağlantılar.</p>
       <div id="sources"></div>
       <div class="row" style="margin-top:10px">
-        <input type="text" id="srcName" placeholder="Kaynak adı" style="flex:1 1 160px">
-        <input type="text" id="srcUrl" placeholder="Bağlantı (isteğe bağlı)" style="flex:1 1 160px">
-        <button class="btn small" id="srcAdd">Ekle</button>
+        <input type="text" id="srcName" placeholder="Kaynak adı" aria-label="Kaynak adı" style="flex:1 1 160px">
+        <input type="text" id="srcUrl" placeholder="Bağlantı (isteğe bağlı)" aria-label="Kaynak bağlantısı" style="flex:1 1 160px">
+        <button type="button" class="btn small" id="srcAdd">Ekle</button>
       </div>
     </div>
   </div>
 </section>
 
 <!-- KELİME -->
-<section class="view" id="v-kelime">
+<section class="view" id="v-kelime" aria-label="Kelime ve Kalıplar">
   <h2>Kelime &amp; Kalıplar</h2>
-  <p class="lead">Bağlaçlar, harf-i cerli fiiller ve sınavda sık geçen akademik kelimeler. Bildiklerini işaretle; kart modunda yalnız bilmediklerin gelir.</p>
+  <p class="lead">1.000'den fazla akademik kelime, harf-i cerli fiil, edat ve bağlaç. Bildiklerini işaretle; kart modunda aralıklı tekrar ile çalış.</p>
   <div class="row" style="margin-bottom:10px">
-    <input type="search" id="vSearch" placeholder="Arapça ya da Türkçe ara…" style="flex:1 1 220px">
-    <button class="btn ghost" id="vMode">Kart moduna geç</button>
+    <input type="search" id="vSearch" placeholder="Arapça ya da Türkçe ara…" aria-label="Kelime ara" style="flex:1 1 220px">
+    <button type="button" class="btn ghost" id="vMode">Kart moduna geç</button>
   </div>
-  <div class="chips" id="vCats"></div>
-  <div class="card" style="padding:10px 16px" id="vProgress"></div>
+  <div class="chips" id="vCats" role="group" aria-label="Kelime kategorileri"></div>
+  <div class="card" style="padding:12px 16px" id="vProgress"></div>
   <div id="vList" class="card"></div>
   <div id="vFlash" style="display:none">
-    <div class="card flash" id="flashCard"></div>
-    <div class="row" style="justify-content:center">
-      <button class="btn bad" id="fAgain">Tekrar et</button>
-      <button class="btn" id="fKnow">Biliyorum</button>
+    <div class="card flash" id="flashCard" tabindex="0" role="button" aria-label="Kelime kartı, anlamı görmek için dokun"></div>
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <button type="button" class="btn bad" id="fAgain">Tekrar et</button>
+      <button type="button" class="btn" id="fKnow">Biliyorum</button>
     </div>
   </div>
 </section>
 
 <!-- DİL BİLGİSİ -->
-<section class="view" id="v-dilbilgisi">
+<section class="view" id="v-dilbilgisi" aria-label="Dil bilgisi konuları">
   <h2>Dil bilgisi konuları</h2>
-  <p class="lead">Boşluk doldurma ve cloze sorularında en çok işe yarayan konular. Her konuda kural, örnek ve sınav ipucu var.</p>
+  <p class="lead">Boşluk doldurma ve cloze sorularında en çok işe yarayan 13 temel konu. Her konuda kural, örnek ve sınav ipucu var.</p>
   <div id="gList"></div>
 </section>
 
 <!-- STRATEJİ -->
-<section class="view" id="v-strateji">
+<section class="view" id="v-strateji" aria-label="Soru tipi stratejileri">
   <h2>Soru tipi stratejileri</h2>
   <p class="lead">Kitapçıktaki sırayla her bölüm için çözüm yolu.</p>
   <div id="sList"></div>
 </section>
 
 <!-- KALIP AVCISI -->
-<section class="view" id="v-kalip">
+<section class="view" id="v-kalip" aria-label="Kalıp Avcısı">
   <h2>Kalıp Avcısı</h2>
-  <p class="lead">Fiili gör, harf-i ceri hatırla. Bağlacı gör, ilişkiyi tanı. Veriler 15 gerçek ÖSYM Arapça YDS sınavından (2018–2025) sayılmış sıklıklardır.</p>
-  <div class="tip">Bunlar ilk eleme içindir: kalıbı tanı, adayı bul, sonra cümleye bir kez bakıp doğrula. ÖSYM bazen aynı fiille başka bir harf-i cer sorar. <b>Çift kalıplı</b> işaretli fiillere özellikle dikkat.</div>
-  <div class="chips" id="kTabs" style="margin-top:12px"></div>
+  <p class="lead">Fiili gör, harf-i ceri hatırla. Bağlacı gör, ilişkiyi tanı. Sınav sıklıklarına göre öncelikli tekrar.</p>
+  <div class="tip">Bunlar ilk eleme içindir: kalıbı tanı, adayı bul, sonra cümleye bir kez bakıp doğrula. <b>Çift kalıplı</b> işaretli fiillere özellikle dikkat.</div>
+  <div class="chips" id="kTabs" style="margin-top:12px" role="group" aria-label="Kalıp Avcısı sekmeleri"></div>
   <div id="kListe">
-    <div class="card" style="padding:10px 16px" id="kProg"></div>
+    <div class="card" style="padding:12px 16px" id="kProg"></div>
     <div class="row" style="margin-bottom:10px">
-      <input type="search" id="kSearch" placeholder="Fiil, harf-i cer ya da Türkçe ara…" style="flex:1 1 220px">
-      <button class="btn ghost" id="kMode">Kart moduna geç</button>
+      <input type="search" id="kSearch" placeholder="Fiil, harf-i cer ya da Türkçe ara…" aria-label="Kalıp ara" style="flex:1 1 220px">
+      <button type="button" class="btn ghost" id="kMode">Kart moduna geç</button>
     </div>
     <div class="chips" id="kFilters"></div>
     <div class="card" id="kItems"></div>
@@ -147,88 +160,89 @@
   </div>
   <div id="kRef" style="display:none"><div id="kRefBox"></div></div>
   <div id="kKel" style="display:none">
-    <div class="tip small" style="margin-bottom:10px">ÖSYM'nin 15 sınavında en çok geçen kelime ve fiiller. Sıra: önce kaç sınavda çıktığı, eşitlikte toplam geçiş. Üst sıralardakiler hemen her sınavda karşına çıkar.</div>
+    <div class="tip small" style="margin-bottom:10px">Sınavlarda en çok geçen kelime ve fiiller. Üst sıralardakiler hemen her sınavda karşına çıkar.</div>
     <div class="chips" id="kwSet"></div>
-    <div class="card" style="padding:10px 16px" id="kwProg"></div>
+    <div class="card" style="padding:12px 16px" id="kwProg"></div>
     <div class="row" style="margin-bottom:10px">
-      <input type="search" id="kwSearch" placeholder="Arapça ya da Türkçe ara…" style="flex:1 1 220px">
-      <button class="btn ghost" id="kwMode">Kart moduna geç</button>
+      <input type="search" id="kwSearch" placeholder="Arapça ya da Türkçe ara…" aria-label="Sık kelime ara" style="flex:1 1 220px">
+      <button type="button" class="btn ghost" id="kwMode">Kart moduna geç</button>
     </div>
     <div class="chips" id="kwFil"></div>
     <div class="card" id="kwItems"></div>
     <div id="kwFlash" style="display:none"></div>
   </div>
   <div id="kSik" style="display:none">
-    <div class="card small" style="margin-bottom:10px">Harf-i cer sorularında fiil soru kökünde, harf-i cer şıkta olur. Bu yüzden en iyi kanıt, edatların <b>şıkta</b> sütunudur: من, على, في, إلى, عن ve لـ / بـ en çok şık olarak çıkanlar. Fiil + harf-i cer çiftleri ise çoğunlukla parçaların içinde geçtiği için onlar için "metinde" sayısı daha anlamlıdır.</div>
+    <div class="card small" style="margin-bottom:10px">Harf-i cer sorularında fiil soru kökünde, harf-i cer şıkta olur. En çok şık olarak çıkanlar: <span class="ar">من، على، في، إلى، عن، لـ، بـ</span>.</div>
     <div class="chips" id="kSikType"></div>
-    <div class="card" id="kTop" style="padding:10px 16px"></div>
+    <div class="card" id="kTop" style="padding:12px 16px"></div>
     <div class="chips" id="kSikTag"></div>
     <div class="chips" id="kSikSort"></div>
     <div class="card" id="kSikList"></div>
   </div>
-  <div class="card small muted">Kaynak: Enes Özdemir, <a href="https://drive.google.com/file/d/1HWG4GFZgQ6BvR6d5k3pvrFDUdv-V3AQG/view" target="_blank" rel="noopener">Arapça YDS (2018–2025) – ÖSYM'nin En Çok Kullandığı Kelime, Fiil, Edat ve Bağlaçlar</a>. Dosyanın kendi notuna göre 2022–2025 sınavları taranmış görüntü olduğu için OCR ile okunmuştur; sayılar yaklaşık. Kısaltmalar: "Şıkta" = 1–3 kelimelik kısa cevap şıklarında geçme sayısı.</div>
 </section>
 
 <!-- SORU BANKASI -->
-<section class="view" id="v-banka">
+<section class="view" id="v-banka" aria-label="Seviyeli soru bankası">
   <h2>Seviyeli soru bankası</h2>
-  <p class="lead">A1'den C1'e her seviyede YDS tarzı sorular; Deneme 1'deki 80 çıkmış soru da aynı biçimde buraya işlendi (kaynağı soru başlığında yazar). Her soruda cümle analizi, adım adım çözüm, şık şık değerlendirme ve "Bu şık neden doğru?" açıklaması var.</p>
+  <p class="lead">A1'den C1'e 1.000'den fazla seviyeli soru. Her soruda Türkçe çözüm; gramer ve çeviri sorularında adım adım analiz ve konu bağlantısı.</p>
   <div id="bToday"></div>
   <div id="lvPath"></div>
-  <div class="chips" id="bLv"></div>
-  <div class="chips" id="bCat"></div>
-  <div id="bBox"></div>
-  <div class="card" id="genBox" style="display:none">
-    <h3>Claude'a yeni soru ürettir</h3>
-    <p class="small muted">Seçtiğin seviye ve türde, aynı açıklama biçiminde yeni sorular yazar. Sorular bu tarayıcıda saklanır, yanlışların deftere düşer.</p>
-    <div class="row">
-      <select id="gLv" style="flex:1 1 130px"></select>
-      <select id="gCat" style="flex:1 1 150px"></select>
-      <select id="gN" style="flex:0 1 110px"><option value="3">3 soru</option><option value="5" selected>5 soru</option><option value="8">8 soru</option></select>
-    </div>
-    <div class="row" style="margin-top:10px"><button class="btn" id="genBtn">Soru üret</button><button class="btn ghost small" id="genClear">Üretilenleri sil</button></div>
-    <div class="small muted" id="genMsg" style="margin-top:8px"></div>
+  <div class="toggle-row" id="bTools">
+    <label class="sw-label"><input type="checkbox" id="hSwitch" checked> Harekeli göster <span class="small muted">(harekeli sorularda)</span></label>
   </div>
-  <div class="card small muted" id="genOff">Yeni soru üretme özelliği bu görünümde kullanılamıyor. Sayfayı claude.ai'de açınca çalışır.</div>
+  <div class="chips" id="bLv" role="group" aria-label="Seviye seçimi"></div>
+  <div class="chips" id="bCat" role="group" aria-label="Soru türü seçimi"></div>
+  <div id="bBox"></div>
+  <div class="card" id="genBox" style="display:none" hidden>
+    <h3>Yeni soru üret</h3>
+    <div class="row">
+      <select id="gLv" aria-label="Seviye" style="flex:1 1 130px"></select>
+      <select id="gCat" aria-label="Tür" style="flex:1 1 150px"></select>
+      <select id="gN" aria-label="Adet" style="flex:0 1 110px"><option value="3">3 soru</option><option value="5" selected>5 soru</option><option value="8">8 soru</option></select>
+    </div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn" id="genBtn">Soru üret</button><button type="button" class="btn ghost small" id="genClear">Üretilenleri sil</button></div>
+    <div class="small muted" id="genMsg" style="margin-top:8px" aria-live="polite"></div>
+  </div>
 </section>
 
 <!-- ALIŞTIRMA -->
-<section class="view" id="v-alistirma">
+<section class="view" id="v-alistirma" aria-label="Alıştırma">
   <h2>Alıştırma</h2>
-  <p class="lead">YDS biçiminde özgün sorular. Yanlış yaptığın soru otomatik olarak yanlış defterine düşer.</p>
-  <div class="chips" id="qCats"></div>
+  <p class="lead">Kategoriye göre tüm ana banka soruları. Yanlış yaptığın soru otomatik olarak yanlış defterine düşer.</p>
+  <div class="chips" id="qCats" role="group" aria-label="Alıştırma kategorileri"></div>
   <div id="qBox"></div>
 </section>
 
 <!-- OYUNLAR -->
-<section class="view" id="v-oyunlar">
+<section class="view" id="v-oyunlar" aria-label="Oyunlar">
   <h2>Oyunlar</h2>
   <p class="lead">Kelime ve cümle yapısını oyunla pekiştir. Oyunlar önce henüz "biliyorum" demediğin kelimeleri kullanır.</p>
   <div id="gameBox"></div>
 </section>
 
 <!-- YANLIŞ -->
-<section class="view" id="v-yanlis">
+<section class="view" id="v-yanlis" aria-label="Yanlış defteri">
   <h2>Yanlış defteri</h2>
-  <p class="lead">Alıştırmadaki yanlışların buraya gelir. Çıkmış sorulardan ya da denemelerden kendi yanlışlarını da ekleyebilirsin.</p>
+  <p class="lead">Alıştırmadaki, soru bankasındaki ve denemelerdeki yanlışların buraya gelir. Kendi yanlışlarını da ekleyebilirsin.</p>
   <div class="card">
     <h3>Elle ekle</h3>
     <div class="row" style="margin-bottom:8px">
-      <select id="wType" style="flex:1 1 160px"></select>
-      <input type="text" id="wSrc" placeholder="Nereden? (örn. 2024-YDS/1, s. 23)" style="flex:2 1 200px">
+      <select id="wType" aria-label="Soru türü" style="flex:1 1 160px"></select>
+      <input type="text" id="wSrc" placeholder="Nereden? (örn. Deneme 1, s. 23)" aria-label="Kaynak notu" style="flex:2 1 200px">
     </div>
-    <textarea id="wText" class="ar" placeholder="Soru / cümle"></textarea>
-    <textarea id="wNote" placeholder="Neden yanlış yaptım? Doğrusu ne?" style="margin-top:8px"></textarea>
-    <div style="margin-top:8px"><button class="btn" id="wAdd">Deftere ekle</button></div>
+    <textarea id="wText" class="ar" placeholder="Soru / cümle" aria-label="Arapça soru veya cümle"></textarea>
+    <textarea id="wNote" placeholder="Neden yanlış yaptım? Doğrusu ne?" aria-label="Açıklama notu" style="margin-top:8px"></textarea>
+    <div style="margin-top:8px"><button type="button" class="btn" id="wAdd">Deftere ekle</button></div>
   </div>
-  <div class="chips" id="wFilter"></div>
+  <div class="chips" id="wFilter" role="group" aria-label="Yanlış defteri filtresi"></div>
   <div id="wList"></div>
 </section>
 
 <!-- TAKİP -->
-<section class="view" id="v-takip">
+<section class="view" id="v-takip" aria-label="Plan ve Takip">
   <h2>Plan &amp; Takip</h2>
   <div class="grid" id="statGrid"></div>
+  <div class="card" id="goalCard"></div>
   <div class="card" id="rozetCard"></div>
   <div class="card" id="accCard" style="display:none"></div>
   <div class="card" id="notifyBox"></div>
@@ -236,61 +250,75 @@
   <div class="card">
     <h3>Son 10 gün planı</h3>
     <p class="small muted">Sınava kalan son günler için. Tamamladığın günü işaretle.</p>
-    <label class="small muted" style="display:block;margin:8px 0">Sınav tarihi (YDS) <input type="date" id="exDate" style="max-width:190px;margin-inline-start:6px"></label>
+    <div id="planDateMsg" class="small" style="margin:6px 0 8px"></div>
     <div id="planList"></div>
   </div>
   <div class="card">
     <h3>Deneme kaydı</h3>
-    <p class="small muted">Her bölümde kaç doğru yaptığını gir; puanı ve en zayıf bölümü hesaplar.</p>
+    <p class="small muted">Süreli deneme sonuçların otomatik eklenir; kağıt denemelerini de buradan elle girebilirsin.</p>
     <div class="row" style="margin-bottom:8px">
-      <input type="date" id="dDate" style="flex:1 1 150px">
-      <input type="text" id="dName" placeholder="Deneme adı (örn. 2023-YDS/1)" style="flex:2 1 200px">
+      <input type="date" id="dDate" aria-label="Deneme tarihi" style="flex:1 1 150px">
+      <input type="text" id="dName" placeholder="Deneme adı (örn. 2027-YDS Deneme 1)" aria-label="Deneme adı" style="flex:2 1 200px">
     </div>
     <div class="sec-inputs" id="dInputs"></div>
-    <div style="margin-top:10px"><button class="btn" id="dAdd">Kaydet</button></div>
+    <div style="margin-top:10px"><button type="button" class="btn" id="dAdd">Kaydet</button></div>
     <div id="dList" style="margin-top:12px"></div>
   </div>
-  <div class="card">
-    <h3>Yedek</h3>
-    <p class="small muted">İlerlemen bu tarayıcıda saklanır. Başka cihaza taşımak için yedeği kopyala, diğer cihazda yapıştırıp yükle.</p>
-    <div class="row"><button class="btn ghost" id="bCopy">Yedeği kopyala</button><button class="btn ghost" id="bLoadShow">Yedek yükle</button></div>
-    <div id="bLoadBox" style="display:none;margin-top:8px"><textarea id="bText" placeholder="Yedek metnini buraya yapıştır"></textarea><button class="btn small" id="bLoad" style="margin-top:6px">Yükle</button></div>
+  <div class="card" id="backupCard">
+    <h3>Yedekle / Geri yükle</h3>
+    <p class="small muted">İlerlemen bu tarayıcıda saklanır. Dosya olarak indirip başka cihaza taşıyabilir veya geri yükleyebilirsin.</p>
+    <div id="iosWarn" class="tip small" style="display:none"></div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="btn" id="bDown">Yedek indir (.json)</button>
+      <label class="btn ghost" for="bFile" style="margin:0">Dosyadan geri yükle</label>
+      <input type="file" id="bFile" accept=".json,application/json" style="display:none">
+    </div>
+    <details style="margin-top:12px">
+      <summary class="small">Metin olarak kopyala / yapıştır</summary>
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="btn ghost small" id="bCopy">Yedeği panoya kopyala</button>
+        <button type="button" class="btn ghost small" id="bLoadShow">Metin yapıştır</button>
+      </div>
+      <div id="bLoadBox" style="display:none;margin-top:8px">
+        <textarea id="bText" placeholder="Yedek JSON metnini buraya yapıştır" aria-label="Yedek metni"></textarea>
+        <button type="button" class="btn small" id="bLoad" style="margin-top:6px">Yükle</button>
+      </div>
+    </details>
   </div>
+  <p class="small muted" id="appVer" style="text-align:center;margin:8px 0 0"></p>
 </section>
-<section class="view" id="v-gizlilik">
+
+<!-- GİZLİLİK -->
+<section class="view" id="v-gizlilik" aria-label="Gizlilik politikası">
   <h2>Gizlilik politikası</h2>
-  <p class="small muted">Son güncelleme: 15 Kasım 2026</p>
+  <p class="small muted">Son güncelleme: 12 Aralık 2026</p>
   <div class="card">
     <h3>Kısaca</h3>
-    <p>Bu site hesap açmadan kullanılabilir. Hesap açmadığında ilerlemen (yanlış defteri, rozetler, seri, denemeler) yalnızca bu cihazın tarayıcısında saklanır, bize ulaşmaz. Hesap açarsan ya da liderlik tablosuna katılırsan aşağıda yazılan veriler bir veri servisinde saklanır.</p>
+    <p>Bu uygulama hesap açmadan kullanılabilir. Hesap açmadığında ilerlemen (yanlış defteri, rozetler, seri, denemeler) yalnızca bu cihazın tarayıcısında saklanır, bize ulaşmaz. Hesap açarsan ya da liderlik tablosuna katılırsan aşağıda yazılan veriler bulut veri servisinde saklanır.</p>
     <h3>Veri sorumlusu ve iletişim</h3>
-    <p>Siteyi işleten kişi: Tümerkan Çimen. İletişim: <span id="gzMail"></span></p>
+    <p>Uygulamayı işleten kişi: Tümerkan Çimen. İletişim: <span id="gzMail"></span></p>
     <h3>Hangi veriler, ne için?</h3>
     <ul>
-      <li><b>Hesap açarsan:</b> e-posta adresin ve şifren (şifre servis tarafından şifrelenmiş olarak tutulur, bizim göremeyeceğimiz biçimde). Google ile girersen Google'ın bildirdiği e-posta adresi. Amaç: giriş yapmanı sağlamak.</li>
-      <li><b>Cihazlar arası eşleşme:</b> yanlış defterin, çözdüğün sorulara ait sonuçlar, bilinen kelimeler, rozetlerin, günlük çalışma sayıların, deneme kayıtların ve site ayarların. Amaç: ilerlemeni cihazların arasında aynı tutmak.</li>
-      <li><b>Liderlik tablosuna katılırsan:</b> seçtiğin takma ad, bu haftaki doğru sayın, toplam doğru sayın, en uzun serin ve rozet sayın. Bunlar herkese açık sıralamada görünür. Gerçek adın ve e-postan gösterilmez. Amaç: sıralamayı göstermek.</li>
-      <li><b>Ziyaret istatistiği:</b> site, kişisel veri toplamayan GoatCounter ile sayfa görüntüleme sayısını ölçer.</li>
+      <li><b>Hesap açarsan:</b> e-posta adresin ve şifren (şifre şifrelenmiş olarak tutulur). Amaç: giriş yapmanı sağlamak.</li>
+      <li><b>Cihazlar arası eşleşme:</b> yanlış defterin, soru ve okuma sonuçların, bilinen kelimeler, aralıklı tekrar planın, rozetlerin, günlük çalışma sayıların, deneme kayıtların ve sınav hedef ayarların. Amaç: ilerlemeni cihazların arasında aynı tutmak.</li>
+      <li><b>Liderlik tablosu ve doğrulama:</b> seçtiğin takma ad, <b>çözdüğün soruların kimlikleri (örn. q12, b5) ile doğru/yanlış durumu ve zaman damgası</b> (yalnızca senin hesabına görünür), bu haftaki doğrulanmış doğru sayın, toplam doğrulanmış doğru sayın ve en uzun serin. Gerçek adın ve e-postan gösterilmez. Amaç: adil sıralama oluşturmak ve hileyi önlemek.</li>
+      <li><b>Ziyaret istatistiği:</b> site, kişisel veri ve çerez kullanmayan GoatCounter ile genel sayfa görüntüleme sayısını ölçer.</li>
     </ul>
     <h3>Hukuki sebep</h3>
-    <p>Hesap ve eşleşme için açık rızan (hesap açarken verdiğin onay) ve hizmeti sunmak için veri işlemenin gerekli olması. Onayını hesabını silerek geri çekebilirsin.</p>
+    <p>Hesap, eşleşme ve liderlik verileri için açık rızan (hesap açarken verdiğin onay) ve hizmeti sunmak için veri işlemenin gerekli olması. Onayını hesabını silerek geri çekebilirsin.</p>
     <h3>Verilerin nerede saklanır?</h3>
-    <p>Hesap, eşleşme ve liderlik verileri Supabase altyapısında saklanır. Sunucu yurt dışında olabilir, bu yüzden verilerin yurt dışına aktarılması söz konusudur. Google ile giriş yaparsan giriş işlemi Google'ın hizmetleri üzerinden yürür. Verilerini satmayız, reklam için kullanmayız.</p>
+    <p>Hesap, eşleşme ve liderlik verileri Supabase altyapısında saklanır (yurt dışı aktarımı içerebilir). Verilerini satmayız, reklam için kullanmayız.</p>
     <h3>Ne kadar süre saklanır?</h3>
-    <p>Hesabını silene kadar. Hesabı silmek için Plan &amp; Takip sayfasındaki Hesap kartında "Hesabımı ve bulut verilerimi sil" düğmesini kullan. Bu işlem e-postanı, buluttaki ilerleme kopyanı ve liderlik kaydını kalıcı olarak siler. Hesap açmadan kullandıysan verilerin yalnızca cihazındadır; tarayıcı verilerini silerek kaldırabilirsin.</p>
-    <h3>Haklarını</h3>
-    <p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi kapsamında verilerinin işlenip işlenmediğini öğrenme, düzeltilmesini ya da silinmesini isteme ve işlemeye itiraz etme haklarına sahipsin. Silme işlemini kendin hesabından yapabilirsin; diğer talepler için yukarıdaki adrese yazabilirsin.</p>
-    <h3>Takma adlar</h3>
-    <p>Uygunsuz bulunan takma adlar sıralamadan kaldırılabilir. Bildirim için sayfanın altındaki Görüş ve öneri bölümünü kullan.</p>
-    <h3>Çocuklar</h3>
-    <p>Site çocuklara yönelik değildir. 18 yaşından küçükler hesap açmadan önce velisinin onayını almalıdır.</p>
-    <h3>Değişiklikler</h3>
-    <p>Bu metin değişirse bu sayfada güncellenir.</p>
+    <p>Hesabını silene kadar. Plan &amp; Takip sayfasındaki Hesap kartından "Hesabımı ve bulut verilerimi sil" düğmesiyle e-postanı, buluttaki ilerlemeni, çözülen soru kimliklerini ve liderlik kaydını kalıcı olarak silebilirsin.</p>
+    <h3>Hakların</h3>
+    <p>6698 sayılı KVKK'nın 11. maddesi kapsamındaki tüm hakların için yukarıdaki iletişim adresinden ulaşabilirsin.</p>
   </div>
 </section>
 </main>
+
+<footer class="site-foot">
 <p class="small muted" style="text-align:center;margin:16px 0"><a href="#gizlilik">Gizlilik politikası</a></p>
-<section class="feedback" id="gorus">
+<section class="feedback" id="gorus" aria-label="Görüş ve öneriler">
   <div class="box">
     <h2>Görüş ve Önerileriniz</h2>
     <p>Hatalı bir soru, eksik bir konu ya da eklenmesini istediğiniz bir bölüm mü var? Bize e-postayla yazın; her mesajı okuyup kütüphaneyi buna göre güncelliyoruz.</p>
@@ -303,47 +331,48 @@
     </div>
   </div>
 </section>
-<script src="js/feedback.js"></script>
-<div class="toast" id="toast"></div>
-<nav class="bnav" id="bnav" aria-label="Ana gezinme">
-  <a href="#ana" data-v="ana"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Ana</span></a>
-  <a href="#kelime" data-v="kelime"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 7h6"/></svg><span>Kelime</span></a>
-  <a href="#banka" data-v="banka"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span>Sorular</span></a>
-  <a href="#oyunlar" data-v="oyunlar"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11.5h.01M18.5 13.5h.01"/></svg><span>Oyunlar</span></a>
-  <a href="#takip" data-v="takip"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Takip</span></a>
-  <button type="button" id="moreBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Diğer</span></button>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="bnav" id="bnav" aria-label="Alt gezinme">
+  <a href="#ana" data-v="ana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Ana</span></a>
+  <a href="#banka" data-v="banka"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span>Sorular</span></a>
+  <a href="#kelime" data-v="kelime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 7h6"/></svg><span>Kelime</span></a>
+  <a href="#okuma" data-v="okuma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span>Okuma</span></a>
+  <a href="#takip" data-v="takip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Takip</span></a>
+  <button type="button" id="moreBtn" aria-haspopup="dialog" aria-controls="moreSheet" aria-label="Diğer bölümler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Diğer</span></button>
 </nav>
+
 <div class="sheet" id="moreSheet" hidden>
   <div class="sheet-bg" data-close></div>
   <div class="sheet-panel" role="dialog" aria-label="Diğer bölümler">
     <div class="sheet-grip"></div>
-    <a href="#sozluk">Sözlük</a><a href="#okuma">Okuma parçaları</a><a href="#sinav">Sınav</a><a href="#dilbilgisi">Dil Bilgisi</a><a href="#strateji">Stratejiler</a>
-    <a href="#kalip">Kalıp Avcısı</a><a href="#alistirma">Alıştırma</a><a href="#yanlis">Yanlış Defteri</a><a href="#gizlilik">Gizlilik</a>
+    <div class="sheet-grp">Çalış</div>
+    <a href="#deneme">Süreli Deneme Sınavı</a>
+    <a href="#alistirma">Alıştırma (Kategori)</a>
+    <a href="#dilbilgisi">Dil Bilgisi Konuları</a>
+    <a href="#strateji">Soru Tipi Stratejileri</a>
+    <a href="#oyunlar">Oyunlar</a>
+    <div class="sheet-grp">Araçlar</div>
+    <a href="#sozluk">Sözlük</a>
+    <a href="#kalip">Kalıp Avcısı</a>
+    <a href="#yanlis">Yanlış Defteri</a>
+    <a href="#sinav">Sınav Yapısı ve Kaynaklar</a>
+    <div class="sheet-grp">Hesap</div>
+    <a href="#takip">Plan, Yedek &amp; Hesap</a>
+    <a href="#gizlilik">Gizlilik Politikası</a>
   </div>
 </div>
 
-
-<script src="js/data/V.js"></script>
-<script src="js/data/G.js"></script>
-<script src="js/data/S.js"></script>
-<script src="js/data/PAS.js"></script>
-<script src="js/data/Q.js"></script>
-<script src="js/data/B.js"></script>
-<script src="js/data/KD.js"></script>
-<script src="js/data/KW.js"></script>
+<!-- Yalnızca ilk açılışta gereken hafif betikler; büyük veri ve özellik modülleri ekrana girince yüklenir -->
+<script src="js/data/META.js"></script>
+<script src="js/loader.js"></script>
 <script src="js/app.js"></script>
-<script src="js/features/dict.js"></script>
-<script src="js/features/tts.js"></script>
-<script src="js/features/gloss.js"></script>
-<script src="js/features/notify.js"></script>
-<script src="js/features/reading.js"></script>
-<script src="js/data/R.js"></script>
-<script data-goatcounter="https://tumerkancimen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="js/feedback.js"></script>
 <script src="js/sw-register.js"></script>
-<!-- ===== Görsel cila (yalnızca ek; veri ve mantığa dokunmaz) ===== -->
 <script src="js/reveal.js"></script>
-
 <script src="js/account-handoff.js"></script>
-
+<script data-goatcounter="https://tumerkancimen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

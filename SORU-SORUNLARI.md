@@ -83,7 +83,17 @@ Betikten geçen sorular arasından her 30 soruda 1 seçilen 30 soru Arapça iml�
 
 ---
 
-## 6. Onay Bekleyen Düzeltme Önerileri
+## 6. Tüm Banka Okumasında Tespit Edilen Ek Cevap Anahtarı ve Cloze Kaymaları (`lv-belirsiz.md` ile uyumlu)
+
+883 sorunun tamamı Görev 1 & Görev 2 sırasında tek tek okunduğunda aşağıdaki ek kaynak sorunları tespit edilmiş, mevcut sorulara dokunulmadan `lv-belirsiz.md` listesine işlenmiş ve ilgili açıklamalarda şeffafça belirtilmiştir:
+- **Cloze parça/numara/anahtar kaymaları:** `q516`–`q518`, `q524`, `q533`–`q541`, `q543`, `q545`–`q549`, `q554`–`q560`, `q574`–`q592`, `q594`–`q610` (toplam ~60 cloze sorusunda parça kesilmesi, boşluk numarası kayması veya şık-anahtar uyumsuzluğu; ayrıntılar `lv-belirsiz.md` tablosunda).
+- **Çeviri/Kelime anahtar şüpheleri:** `q443` (`إذا` vs `إذْ`), `q481` (kökte 2 boşluk, şıklarda tek kelime), `q697`, `q701`, `q702`.
+- **Paragraf cevap anahtarı çelişkileri (11 soru):** `q799`, `q800` (`q794` tekrarı), `q801` (`q795` tekrarı), `q802`, `q812`, `q813`, `q815`, `q816`, `q817`, `q821`, `q822` ve yapısal pürüzlü `q837`.
+- **Ek mükerrer soru:** `q873` ↔ `q882`.
+
+---
+
+## 7. Onay Bekleyen Düzeltme Önerileri
 
 1. `q743`–`q793` için `stemTr: true` ve `q27`, `q29`, `q692`–`q742` için `tr: true` **sadece görüntüleme bayrağı** eklenmesine onay veriyor musun? *(Soru metni ve kimliği değişmez, Türkçe metinler düzgün soldan sağa görünür.)*
 2. Kitap yönergesi karışmış 5 soru (`q415`, `q611`, `q692`, `q743`, `q794`), editör notlu 2 soru (`q881`, `q882`), tekrarlayan şıklı 2 soru (`q520`, `q531`) ve Farsça `ی` içeren 3 soru (`q550`, `q553`, `q557`) nasıl düzeltilsin?

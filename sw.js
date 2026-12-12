@@ -1,7 +1,7 @@
 // Aibic YDS Arapça - service worker
 // İçerik güncellemesi: sayfa için önce internet denenir, yoksa önbellek kullanılır.
 // Uygulama kabuğunu (simge, manifest) değiştirirsen CACHE_VERSION'ı artır.
-const CACHE_VERSION = 'v25';
+const CACHE_VERSION = 'v26';
 const SHELL_CACHE = 'yds-shell-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'yds-runtime-' + CACHE_VERSION;
 
@@ -21,6 +21,8 @@ const SHELL_FILES = [
   './fonts/source-sans-3-var-latin.woff2',
   './fonts/source-serif-4-var-latin-ext.woff2',
   './fonts/source-serif-4-var-latin.woff2',
+  './js/data/META.js',
+  './js/loader.js',
   './js/feedback.js',
   './js/app.js',
   './js/reveal.js',
@@ -40,6 +42,8 @@ const SHELL_FILES = [
   './js/features/gloss.js',
   './js/features/notify.js',
   './js/features/reading.js',
+  './js/features/mock-exam.js',
+  './js/features/games.js',
   './js/data/R.js',
   './icons/icon-192.png',
   './icons/favicon-48.png',
