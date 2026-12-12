@@ -189,7 +189,7 @@ function renderQ(){
 }
 function answer(q,i){
   if(qAns!==null)return;qAns=i;
-  const res=st('qres',{});const ok=i===q.a;res[q.id]=ok?'ok':'bad';act(ok);
+  const res=st('qres',{});const ok=i===q.a;res[q.id]=ok?'ok':'bad';srsUpdate(q.id,ok);act(ok);setTimeout(renderPath,0);
   if(!ok){const w=st('wrongs',[]);if(!w.some(x=>x.qid===q.id))w.unshift({qid:q.id,type:q.c,src:'Alıştırma',text:(q.pi!==undefined?PAS[q.pi]+'\n\n':'')+q.s,note:`Doğru cevap: ${LET[q.a]}) ${q.o[q.a]}\n${q.e}`,date:new Date().toISOString().slice(0,10)});}
   save();
   document.querySelectorAll('#qBox .opt').forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
@@ -276,13 +276,92 @@ const gen=()=>st('genQ',[]);
 function bPool(){return [...B,...gen()].filter(q=>(bLv==='all'||q.lv===bLv)&&(bCat==='all'||q.c===bCat));}
 function chipRow(el,items,cur,cb){el.innerHTML=items.map(([k,n])=>`<button class="chip ${cur===k?'on':''}" data-c="${k}">${n}</button>`).join('');el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>cb(b.dataset.c));}
 function renderBChips(){
-  chipRow($('#bLv'),[['all','Tüm seviyeler'],...Object.entries(LV).map(([k,n])=>[k,`${k} · ${n}`])],bLv,c=>{bLv=c;bStart();});
+  chipRow($('#bLv'),[['all','Tüm seviyeler'],...Object.entries(LV).map(([k,n])=>[k,`${k} · ${n}`])],bLv,c=>{if(c!=='all'){const a=lvStats();const i=a.findIndex(x=>x.k===c);if(!lvUnlocked(a,i)){toast('Önce '+a[i-1].k+' seviyesini tamamla');return;}}bLv=c;bStart();});
   const cats=[...new Set([...B,...gen()].map(q=>q.c))];
   chipRow($('#bCat'),[['all','Tüm türler'],...Object.entries(BT).filter(([k])=>cats.includes(k))],bCat,c=>{bCat=c;bStart();});
   $('#gLv').innerHTML=Object.entries(LV).map(([k,n])=>`<option value="${k}" ${k===(bLv==='all'?'B1':bLv)?'selected':''}>${k} · ${n}</option>`).join('');
   $('#gCat').innerHTML=Object.entries(BT).map(([k,n])=>`<option value="${k}" ${k===(bCat==='all'?'kelime':bCat)?'selected':''}>${n}</option>`).join('');
 }
-function bStart(){bOrder=bPool().map(q=>q.id);bPos=0;bAns=null;renderBChips();renderB();}
+/* ---------- seviye yolu (A1 → C1) ---------- */
+const PATH_PASS=0.6; // bir sonraki seviyeyi açmak için gereken doğru oranı
+function lvStats(){
+  const res=st('bres',{});
+  return Object.keys(LV).map(k=>{
+    const qs=[...B,...gen()].filter(q=>q.lv===k);
+    const ok=qs.filter(q=>res[q.id]==='ok').length;
+    const seen=qs.filter(q=>res[q.id]).length;
+    return {k,n:qs.length,ok,seen,pct:qs.length?ok/qs.length:0};
+  });
+}
+function lvUnlocked(arr,i){
+  if(i===0)return true;
+  if(st('lvSkip',{})[arr[i].k])return true;
+  return arr[i-1].n>0&&arr[i-1].pct>=PATH_PASS;
+}
+function renderPath(){
+  const el=$('#lvPath');if(!el)return;
+  const arr=lvStats();
+  const skip=st('lvSkip',{});
+  const cur=arr.findIndex((s,i)=>lvUnlocked(arr,i)&&s.pct<1);
+  el.innerHTML=`<div class="path">${arr.map((s,i)=>{
+    const open=lvUnlocked(arr,i);
+    const done=s.n>0&&s.pct>=1;
+    const need=Math.max(0,Math.ceil(PATH_PASS*s.n)-s.ok);
+    const st_=done?'done':!open?'lock':(i===cur?'cur':'open');
+    const foot=done?'Tamamlandı':!open?`Açmak için ${arr[i-1].k}'de %${Math.round(PATH_PASS*100)} doğru`:(need>0&&i<arr.length-1?`Sonraki seviye için ${need} doğru daha`:`${s.ok}/${s.n} doğru`);
+    return `<button class="pnode ${st_}" data-lv="${s.k}" ${open?'':'data-locked="1"'} aria-label="${s.k} ${LV[s.k]}">
+      <span class="pk">${s.k}</span><span class="pn">${LV[s.k]}</span>
+      <span class="pbar"><i style="width:${Math.round(s.pct*100)}%"></i></span>
+      <span class="pc">${s.ok}/${s.n}</span><span class="pf">${foot}</span></button>`;}).join('')}</div>
+  <p class="small muted" style="margin:6px 2px 0">Her seviyede soruların %${Math.round(PATH_PASS*100)}'ini doğru çözünce bir sonraki seviye açılır. <a href="#" id="lvSkipLink">Kilitli seviyeyi yine de aç</a></p>`;
+  el.querySelectorAll('.pnode').forEach(b=>b.onclick=()=>{
+    if(b.dataset.locked){toast('Önce bir önceki seviyeyi tamamla');return;}
+    bLv=b.dataset.lv;bStart();$('#bBox').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  renderToday();
+  const sk=$('#lvSkipLink');
+  if(sk)sk.onclick=e=>{e.preventDefault();const i=arr.findIndex((s,j)=>!lvUnlocked(arr,j));if(i<0){toast('Tüm seviyeler zaten açık');return;}skip[arr[i].k]=1;save();renderPath();toast(arr[i].k+' seviyesi açıldı');};
+}
+/* ---------- bugün: günlük hedef, aralıklı tekrar, zayıf konu ---------- */
+const SRS_INT=[1,2,4,7,15,30]; // gün; yanlış → 1 gün sonra, her doğruda aralık uzar
+const GOALS=[10,20,30,50];
+function srsUpdate(id,ok){
+  const m=st('srs',{});const t=today();const e=m[id];
+  if(!ok){m[id]={b:0,d:addDays(t,SRS_INT[0])};return;}
+  if(!e)return;
+  const b=e.b+1;
+  if(b>=SRS_INT.length){delete m[id];return;}
+  m[id]={b,d:addDays(t,SRS_INT[b])};
+}
+function srsDue(){
+  const m=st('srs',{});const t=today();
+  return Object.keys(m).filter(id=>m[id].d<=t&&findB(id));
+}
+function weakCat(){
+  const res=st('bres',{});const c={};
+  [...B,...gen()].forEach(q=>{const r=res[q.id];if(!r)return;const o=c[q.c]||(c[q.c]={n:0,ok:0});o.n++;if(r==='ok')o.ok++;});
+  const arr=Object.entries(c).filter(([k,o])=>o.n>=5).map(([k,o])=>({k,n:o.n,pct:o.ok/o.n})).sort((a,b)=>a.pct-b.pct);
+  return arr.length&&arr[0].pct<0.6?arr[0]:null;
+}
+function renderToday(){
+  const el=$('#bToday');if(!el)return;
+  const goal=st('goal',20);const n=streakInfo().todayN;const pct=Math.min(100,Math.round(n/goal*100));
+  const due=srsDue();const w=weakCat();
+  el.innerHTML=`<div class="card today">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Bugün</h3><span class="small muted">Günlük hedef: <button class="mark" id="goalBtn" title="Hedefi değiştir">${goal} soru</button></span></div>
+    <div class="gbar" role="progressbar" aria-valuenow="${n}" aria-valuemax="${goal}"><i style="width:${pct}%"></i></div>
+    <div class="small muted" style="margin:4px 0 10px">${n>=goal?'Hedef tamam, eline sağlık.':`${n}/${goal} soru çözdün; ${goal-n} soru kaldı.`}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      ${due.length?`<button class="btn" id="srsGo">Tekrar zamanı: ${due.length} soru</button>`:`<span class="pill">Bugün tekrar yok</span>`}
+      ${w?`<button class="btn ghost" id="weakGo">Zayıf konu: ${esc(BT[w.k]||w.k)} (%${Math.round(w.pct*100)})</button>`:''}
+    </div>
+    <p class="small muted" style="margin:8px 0 0">Yanlış yaptığın sorular 1, 2, 4, 7, 15 ve 30 gün arayla yeniden önüne gelir.</p>
+  </div>`;
+  $('#goalBtn').onclick=()=>{const i=GOALS.indexOf(goal);mem.goal=GOALS[(i+1)%GOALS.length];save();renderToday();};
+  const sg=$('#srsGo');if(sg)sg.onclick=()=>{bLv='all';bCat='all';bOrder=srsDue();bPos=0;bAns=null;renderBChips();renderB();$('#bBox').scrollIntoView({behavior:'smooth',block:'start'});};
+  const wg=$('#weakGo');if(wg)wg.onclick=()=>{bLv='all';bCat=w.k;bStart();$('#bBox').scrollIntoView({behavior:'smooth',block:'start'});};
+}
+function bStart(){bOrder=bPool().map(q=>q.id);bPos=0;bAns=null;renderBChips();renderB();renderPath();}
 function findB(id){return B.find(q=>q.id===id)||gen().find(q=>q.id===id);}
 function renderB(){
   const box=$('#bBox');
@@ -300,7 +379,7 @@ function renderB(){
 }
 function bAnswer(q,oi){
   if(bAns!==null)return;bAns=oi;const ok=oi===q.a;
-  const res=st('bres',{});res[q.id]=ok?'ok':'bad';act(ok);
+  const res=st('bres',{});res[q.id]=ok?'ok':'bad';srsUpdate(q.id,ok);act(ok);setTimeout(renderPath,0);
   const corrL=LET[bShuf.indexOf(q.a)];
   if(!ok){const w=st('wrongs',[]);if(!w.some(x=>x.qid===q.id))w.unshift({qid:q.id,type:q.c==='rabit'?'dilb':q.c,src:'Soru bankası '+q.lv,text:q.s,note:`Doğru cevap: ${q.o[q.a]}\n${q.k}`,date:new Date().toISOString().slice(0,10)});}
   save();

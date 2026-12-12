@@ -30,6 +30,19 @@ Bu bölüm ilk eleme içindir: kalıbı tanı, adayı bul, sonra cümleye bir ke
 - Resmî sınav bilgisi ve çıkmış sorular için ÖSYM'nin sayfalarına bakın.
 - Bu proje ÖSYM veya YÖK ile bağlantılı değildir.
 
+## Seviye yolu ve günlük çalışma
+
+- **Seviye yolu:** Soru bankası A1'den C1'e ilerler. Bir seviyede soruların %60'ı doğru çözülünce sıradaki seviye açılır (eşik `js/app.js` içinde `PATH_PASS`). İstersen kilitli seviyeyi elle açabilirsin.
+- **Bugün kartı:** Günlük soru hedefi (10/20/30/50), aralıklı tekrar (yanlış sorular 1-2-4-7-15-30 gün arayla geri gelir) ve zayıf konu uyarısı.
+
+## Dosya yapısı
+
+- `index.html`: sayfa iskeleti
+- `css/`: `style.css` (ana tasarım), `cila.css` (sonradan eklenen cilalar)
+- `js/app.js`: uygulama mantığı
+- `js/data/`: veri dosyaları (`Q.js` çıkmış sorular, `B.js` soru bankası, `KW.js`/`KD.js` kalıp verileri, `V.js` kelimeler, `PAS.js` paragraf verisi, `G.js`, `S.js`). Yeni soru eklemek için ilgili dosyaya ekleme yapman yeterli.
+- `sw.js`: çevrimdışı önbellek. Dosya eklersen `SHELL_FILES` listesine ekle ve `CACHE_VERSION`'ı artır.
+
 ## Kullanım
 
-Depoyu indirmeye gerek yok. Tüm uygulama tek dosyadır (`index.html`). Kendi bilgisayarına indirip çift tıklayarak da açabilirsin.
+Canlı adreste doğrudan açılır. Dosyalar ayrı olduğu için yerelde çalıştırmak istersen küçük bir sunucu gerekir (`python3 -m http.server`).
