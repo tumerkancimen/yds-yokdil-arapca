@@ -9,6 +9,8 @@
   const LVS=['A2','B1','B2','C1'];
   let fLv='all',fTip='all';      // liste süzgeçleri
   let cur=null,pos=0,ans=null,sess=[]; // açık parça, soru sırası, o sorunun cevabı, oturum sonuçları
+  let trOpen=new Set(); // Türkçesi açık cümleler (parça içi indeks)
+  const SPLIT=/(?<=[^.][.؟!])\s+/;
 
   function injectCss(){
     if(document.getElementById('rd-css'))return;
@@ -26,6 +28,12 @@
 #readBox .rd-text{background:var(--gold-soft);border-radius:10px;padding:10px 14px;margin:0 0 12px}
 #readBox .rd-text .ar{margin:0 0 6px;font-size:1.28em;line-height:2.1;text-align:right}
 #readBox .rd-text .ar:last-child{margin-bottom:0}
+#readBox .rd-text .sent{cursor:pointer;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#readBox .rd-text .sent.has-tr:hover{background:var(--accent-soft)}
+#readBox .rd-text .sent.open{background:var(--accent-soft)}
+#readBox .rd-text .rd-tr{display:block;direction:ltr;text-align:left;font-family:inherit;font-size:.9rem;line-height:1.5;color:var(--muted);border-inline-start:3px solid var(--accent);background:var(--paper);border-radius:6px;padding:6px 10px;margin:2px 0 8px}
+#readBox .rd-text .rd-tr[hidden]{display:none}
+#readBox .rd-trbtn{font-size:.82rem;padding:4px 10px;margin:0 0 8px}
 #readBox .rd-title{font-family:var(--ar);direction:rtl;text-align:right;font-size:1.5rem;line-height:1.6;margin:4px 0 0}
 #readBox .rd-q{direction:rtl;text-align:right;font-family:var(--ar);font-size:1.2rem;line-height:1.9;margin:4px 0 10px}
 #readBox .rd-opt .rd-o{flex:1;direction:rtl;text-align:right;font-family:var(--ar);font-size:1.15rem;line-height:1.8}
@@ -75,14 +83,54 @@
   /* ---------- parça ---------- */
   function openPassage(id){
     const p=data().find(x=>x.id===id);if(!p)return;
-    cur=p;pos=0;ans=null;sess=[];renderQ();top();
+    cur=p;pos=0;ans=null;sess=[];trOpen=new Set();renderQ();top();
   }
   function passageHtml(p){
     return `<div class="rd-head"><button class="btn ghost" id="rdBack">‹ Liste</button><span class="small muted">${pos<p.q.length?`Soru ${pos+1} / ${p.q.length}`:'Özet'}</span></div>
     <div class="card"><div class="rd-meta"><span class="pill gold">${esc(p.lv)}</span><span class="pill">${esc(TIPAD[p.tip]||p.tip)}</span></div>
     <h3 class="rd-title ar" style="font-size:1.4rem">${esc(p.t)}</h3>
     <div class="rd-label">${esc(LABEL[p.tip]||LABEL.okuma)}</div>
-    <div class="rd-text">${p.p.split('\n').map(x=>`<p class="ar">${esc(x)}</p>`).join('')}</div>`;
+    ${p.tr?'<button class="btn ghost rd-trbtn" id="rdTrAll" type="button"></button>':''}
+    <div class="rd-text" id="rdText">${textHtml(p)}</div>`;
+  }
+  /* Cümle bölme kuralı R.js'teki tr dizisiyle bire bir aynı olmalı. tr yoksa/sayı tutmuyorsa özellik kapalı. */
+  function trOk(p){
+    if(!p||!Array.isArray(p.tr))return false;
+    let n=0;p.p.split('\n').forEach(x=>{n+=x.split(SPLIT).length;});
+    return n===p.tr.length;
+  }
+  function textHtml(p){
+    const ok=trOk(p);let n=0;
+    return p.p.split('\n').map(par=>{
+      const inner=par.split(SPLIT).map(s=>{
+        if(!ok)return esc(s);
+        const i=n++,on=trOpen.has(i);
+        return `<span class="sent has-tr${on?' open':''}" data-i="${i}">${esc(s)}</span><span class="rd-tr" data-t="${i}"${on?'':' hidden'}>${esc(p.tr[i])}</span>`;
+      }).join(' ');
+      return `<p class="ar">${inner}</p>`;
+    }).join('');
+  }
+  function syncTrBtn(){
+    const bt=document.getElementById('rdTrAll');if(!bt||!cur)return;
+    bt.textContent=trOpen.size>=cur.tr.length?'Türkçesini gizle':'Türkçesini göster';
+  }
+  function setSent(i,on){
+    const b=box();if(!b)return;
+    const s=b.querySelector('.sent[data-i="'+i+'"]'),t=b.querySelector('.rd-tr[data-t="'+i+'"]');
+    if(!s||!t)return;
+    if(on){trOpen.add(i);}else{trOpen.delete(i);}
+    s.classList.toggle('open',on);t.hidden=!on;
+  }
+  function bindTr(){
+    const tx=document.getElementById('rdText'),bt=document.getElementById('rdTrAll');
+    if(!tx||!trOk(cur))return;
+    tx.addEventListener('click',e=>{
+      const s=e.target.closest&&e.target.closest('.sent');if(!s)return;
+      const sel=window.getSelection&&window.getSelection();
+      if(sel&&!sel.isCollapsed&&String(sel).trim())return; /* seçim/kopyalama engellenmesin */
+      const i=+s.dataset.i;setSent(i,!trOpen.has(i));syncTrBtn();
+    });
+    if(bt){bt.onclick=()=>{const on=trOpen.size<cur.tr.length;cur.tr.forEach((_,i)=>setSent(i,on));syncTrBtn();};syncTrBtn();}
   }
   function renderQ(){
     const b=box(),p=cur;if(!b||!p)return;
@@ -93,6 +141,7 @@
     ${q.o.map((o,i)=>`<button class="opt rd-opt" data-o="${i}"><span class="L">${LET[i]})</span><span class="rd-o">${esc(o)}</span></button>`).join('')}
     <div id="rdExp"></div></div>`;
     document.getElementById('rdBack').onclick=renderList;
+    bindTr();
     b.querySelectorAll('.rd-opt').forEach(x=>x.onclick=()=>answer(+x.dataset.o));
   }
   function answer(oi){

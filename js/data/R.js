@@ -5,6 +5,15 @@
   "tip": "okuma",
   "t": "يوم سارة",
   "p": "اسمي سارة وأنا طالبة في المدرسة. أستيقظُ كلَّ يومٍ في الساعة السادسة صباحًا. أغسلُ وجهي ثم آكلُ الفطور مع أمي وأبي وأخي الصغير. بعد ذلك أذهب إلى المدرسة بالحافلة لأن مدرستي بعيدة عن بيتي.\nفي المدرسة أدرس العربية والرياضيات والعلوم، وأحبّ حصّة العلوم كثيرًا. أرجع إلى البيت في الساعة الثالثة بعد الظهر وأتناول الغداء مع أسرتي. في المساء أكتب واجباتي ثم أقرأ قصةً قبل النوم.",
+  "tr": [
+   "Adım Sara ve ben okulda öğrenciyim.",
+   "Her gün sabah saat altıda uyanırım.",
+   "Yüzümü yıkar, sonra annem, babam ve küçük kardeşimle kahvaltı ederim.",
+   "Ardından okula otobüsle giderim, çünkü okulum evimden uzaktır.",
+   "Okulda Arapça, matematik ve fen dersleri görürüm; fen dersini çok severim.",
+   "Öğleden sonra saat üçte eve döner ve ailemle öğle yemeği yerim.",
+   "Akşam ödevlerimi yazar, sonra uyumadan önce bir hikâye okurum."
+  ],
   "q": [
    {
     "s": "ما الفكرة الرئيسة لهذا النص؟",
@@ -90,6 +99,14 @@
   "tip": "okuma",
   "t": "في الحديقة العامة",
   "p": "في مدينتنا حديقةٌ كبيرةٌ اسمها «حديقة الورد». تفتحُ الحديقةُ أبوابَها في الثامنة صباحًا وتُغلقُها في الثامنة مساءً. فيها أشجارٌ عاليةٌ وزهورٌ جميلةٌ وبحيرةٌ صغيرةٌ.\nيأتي الأطفال إلى الحديقة بعد الظهر ليلعبوا بالكرة، ويجلس الكبار على المقاعد ويشربون الشاي. في يوم السبت يبيع بعض الناس الفواكه والعصائر عند البوابة. أنا أزور الحديقة مع صديقي كلَّ أسبوعٍ، ونمشي حول البحيرة ساعةً كاملةً.",
+  "tr": [
+   "Şehrimizde adı «Gül Parkı» olan büyük bir park var.",
+   "Park kapılarını sabah sekizde açar, akşam sekizde kapatır.",
+   "İçinde yüksek ağaçlar, güzel çiçekler ve küçük bir göl vardır.",
+   "Çocuklar öğleden sonra top oynamak için parka gelir; büyükler ise banklara oturup çay içer.",
+   "Cumartesi günü bazı insanlar kapıda meyve ve meyve suyu satar.",
+   "Ben her hafta arkadaşımla parkı ziyaret ederim ve göl çevresinde tam bir saat yürürüz."
+  ],
   "q": [
    {
     "s": "ما موضوع هذا النص؟",
@@ -175,6 +192,13 @@
   "tip": "okuma",
   "t": "القراءة عادة مفيدة",
   "p": "القراءة من أفضل العادات التي يمكن أن يكتسبها الإنسان في حياته. فمن يقرأ كلَّ يومٍ ولو نصف ساعةٍ يتعلّم كلماتٍ جديدةً ويتعرّف إلى أفكارٍ لم يكن يعرفها. ويرى كثيرٌ من المختصين أنّ القراءة تُحسّن الذاكرة وتقوّي القدرة على التركيز.\nولكي تصبح القراءة عادةً دائمةً، يُنصح القارئ بأن يختار في البداية كتبًا قصيرةً تناسب اهتماماته، وأن يخصّص لها وقتًا ثابتًا كلّ يومٍ، وألّا يُجبرَ نفسه على إنهاء كتابٍ لا يعجبه. وبعد أسابيع قليلةٍ سيشعر بأنّ القراءة صارت جزءًا من يومه، لا عبئًا ثقيلًا عليه.",
+  "tr": [
+   "Okumak, insanın hayatında edinebileceği en iyi alışkanlıklardan biridir.",
+   "Her gün yarım saat de olsa okuyan kişi yeni kelimeler öğrenir ve daha önce bilmediği fikirlerle tanışır.",
+   "Birçok uzman, okumanın hafızayı güçlendirdiğini ve odaklanma yetisini artırdığını düşünür.",
+   "Okumanın kalıcı bir alışkanlık hâline gelmesi için okura şunlar önerilir: başta ilgi alanlarına uygun kısa kitaplar seçmesi, her gün okumaya sabit bir vakit ayırması ve hoşuna gitmeyen bir kitabı bitirmeye kendini zorlamaması.",
+   "Birkaç hafta sonra okumanın, ağır bir yük değil, gününün bir parçası olduğunu hissedecektir."
+  ],
   "q": [
    {
     "s": "ما العنوان الأنسب لهذا النص؟",
@@ -260,6 +284,13 @@
   "tip": "haber",
   "t": "حملة لتنظيف الشاطئ",
   "p": "أعلنت بلديّةٌ في إحدى المدن الساحليّة عن بدء حملةٍ لتنظيف الشاطئ يوم السبت المقبل. وستبدأ الحملة في التاسعة صباحًا وتستمرّ حتى الظهر، وتشارك فيها مدارس الحيّ وعددٌ من الجمعيّات الأهليّة.\nوقال المنظِّمون إنّ البلديّة ستوفّر القفّازات والأكياس لجميع المتطوّعين، وإنّ المشاركين الصغار سيحصلون على هدايا رمزيّةٍ. كما ستُنصَب في نهاية الحملة خيمةٌ لتقديم العصير والحلوى للجميع. ودعت البلديّة السكّان إلى المشاركة وإلى عدم ترك القمامة على الرمال بعد انتهاء الحملة.",
+  "tr": [
+   "Kıyı şehirlerinden birinde belediye, önümüzdeki cumartesi günü sahili temizleme kampanyası başlatacağını duyurdu.",
+   "Kampanya sabah dokuzda başlayıp öğlene kadar sürecek; mahalle okulları ve bazı sivil toplum kuruluşları da katılacak.",
+   "Organizatörler, belediyenin tüm gönüllülere eldiven ve çöp torbası sağlayacağını, küçük katılımcılara da sembolik hediyeler verileceğini söyledi.",
+   "Ayrıca kampanyanın sonunda herkese meyve suyu ve tatlı ikram edilecek bir çadır kurulacak.",
+   "Belediye, halkı katılmaya ve kampanya bittikten sonra çöpleri kumların üzerinde bırakmamaya çağırdı."
+  ],
   "q": [
    {
     "s": "ما موضوع هذا الخبر؟",
@@ -345,6 +376,14 @@
   "tip": "okuma",
   "t": "رحلة إلى الجبل",
   "p": "قرّر أحمد وأصدقاؤه أن يقضوا يوم العطلة في الجبل. استيقظوا باكرًا وحملوا في حقائبهم الماء والطعام والخريطة. في الطريق قال أحمد إنّ السماء صافيةٌ ولن تمطرَ، لكنّ صديقه خالدًا قال إنّه يفضّل أن يأخذ معه معطفًا لأنّ الجوّ في الجبل بارد.\nوبعد ساعتين من المشي وصلوا إلى قمّة الجبل. هناك بدأت الغيوم تتجمّع فجأةً وهبّت رياحٌ باردةٌ. لبس خالدٌ معطفه وهو يبتسم، أمّا أحمد فارتجف من البرد وندم لأنّه لم يسمع نصيحة صديقه.",
+  "tr": [
+   "Ahmet ve arkadaşları tatil gününü dağda geçirmeye karar verdi.",
+   "Erkenden kalktılar ve çantalarına su, yiyecek ve harita koydular.",
+   "Yolda Ahmet, gökyüzünün açık olduğunu ve yağmur yağmayacağını söyledi; ancak arkadaşı Halid, dağda hava soğuk olduğu için yanına bir palto almayı tercih ettiğini söyledi.",
+   "İki saatlik yürüyüşün ardından dağın zirvesine ulaştılar.",
+   "Orada bulutlar birdenbire toplanmaya başladı ve soğuk bir rüzgâr esti.",
+   "Halid gülümseyerek paltosunu giydi; Ahmet ise soğuktan titredi ve arkadaşının öğüdünü dinlemediğine pişman oldu."
+  ],
   "q": [
    {
     "s": "ما العنوان الأنسب لهذه القصّة؟",
@@ -430,6 +469,12 @@
   "tip": "haber",
   "t": "مسارات خاصّة للدرّاجات",
   "p": "أطلقت بلديّةُ إحدى المدن مشروعًا تجريبيًّا يهدف إلى تخصيص مساراتٍ خاصّةٍ للدرّاجات الهوائيّة في الشوارع الرئيسة، وذلك للحدّ من الازدحام المروريّ وتقليل تلوّث الهواء. وسيشمل المشروع في مرحلته الأولى ثلاثة شوارع فقط، على أن يُقيَّم بعد ستّة أشهرٍ قبل اتّخاذ قرارٍ بتوسيعه.\nوأوضح مسؤولٌ في البلديّة أنّ المسارات الجديدة ستُفصَل عن الطريق بحواجزَ صغيرةٍ لحماية راكبي الدرّاجات، وأنّ المشروع لن يُلغيَ مواقف السيّارات كلَّها بل سيقلّصها في بعض المواضع. وفي المقابل، عبّر بعض أصحاب المحلّات عن قلقهم من أن يؤثّر ذلك في وصول الزبائن إلى متاجرهم، فوعدت البلديّة بعقد لقاءاتٍ معهم قبل أيّ توسيعٍ للمشروع.",
+  "tr": [
+   "Bir şehrin belediyesi, ana caddelerde bisikletler için özel yollar ayırmayı amaçlayan bir pilot proje başlattı; amaç, trafik sıkışıklığını azaltmak ve hava kirliliğini düşürmektir.",
+   "Proje ilk aşamada yalnızca üç caddeyi kapsayacak ve genişletilmesine karar verilmeden önce altı ay sonra değerlendirilecek.",
+   "Belediyeden bir yetkili, yeni yolların bisiklet sürücülerini korumak için küçük bariyerlerle yoldan ayrılacağını ve projenin otomobil park yerlerinin tamamını kaldırmayacağını, bazı noktalarda yalnızca azaltacağını belirtti.",
+   "Buna karşılık bazı esnaf, bunun müşterilerin dükkânlarına ulaşmasını etkileyebileceği endişesini dile getirdi; belediye de projenin herhangi bir genişletilmesinden önce onlarla görüşmeler yapacağına söz verdi."
+  ],
   "q": [
    {
     "s": "ما العنوان الأنسب لهذا الخبر؟",
@@ -515,6 +560,13 @@
   "tip": "okuma",
   "t": "النوم قبل الامتحان",
   "p": "يظنّ كثيرٌ من الطلاب أنّ السهر الطويل قبل الامتحان يزيد من فرص النجاح، غير أنّ المختصّين في التربية يؤكّدون أنّ العكس هو الصحيح في الغالب. فالدماغ يحتاج إلى النوم الكافي ليثبّت المعلومات التي تعلّمها الإنسان خلال النهار، ومن لا ينام جيّدًا يجد صعوبةً في تذكّر ما قرأه. ولذلك يُنصح الطالب بأن يوزّع مراجعته على عدّة أيّامٍ بدلًا من أن يؤجّلها إلى الليلة الأخيرة.\nولا يعني هذا أنّ السهر ممنوعٌ تمامًا في كلّ حالٍ، فقد يحتاج الطالب أحيانًا إلى ساعةٍ إضافيّةٍ من المراجعة، لكنّه لا ينبغي أن يجعل ذلك عادةً. فالتعلّم الجيّد يقوم على التنظيم والصبر، لا على الجهد الأخير المتعِب.",
+  "tr": [
+   "Birçok öğrenci, sınavdan önce uzun süre uykusuz kalmanın başarı şansını artırdığını sanır; oysa eğitim uzmanları çoğu zaman tersinin doğru olduğunu vurgular.",
+   "Çünkü beyin, insanın gün boyunca öğrendiği bilgileri pekiştirmek için yeterli uykuya ihtiyaç duyar; iyi uyumayan kişi okuduklarını hatırlamakta zorlanır.",
+   "Bu yüzden öğrenciye, tekrarını son geceye bırakmak yerine birkaç güne yaymak tavsiye edilir.",
+   "Bu, her durumda uykusuz kalmanın tamamen yasak olduğu anlamına gelmez; öğrencinin zaman zaman fazladan bir saatlik tekrara ihtiyacı olabilir, ancak bunu alışkanlık hâline getirmemelidir.",
+   "Çünkü iyi öğrenme, yorucu son dakika gayretine değil, düzen ve sabra dayanır."
+  ],
   "q": [
    {
     "s": "ما الفكرة الرئيسة لهذا النص؟",
@@ -600,6 +652,13 @@
   "tip": "haber",
   "t": "حملة لترشيد المياه في المدارس",
   "p": "بدأت مدارس إحدى المناطق حملةً لترشيد استهلاك المياه تحت شعار «قطرةٌ اليوم... حياةٌ غدًا». وتقوم الحملة على فكرةٍ بسيطةٍ، هي أن يتولّى التلاميذ بأنفسهم مراقبة صنابير المياه في مدارسهم وتسجيل أيّ تسريبٍ يلاحظونه في دفترٍ خاصٍّ.\nوقد لاحظ القائمون على الحملة أنّ إصلاح الصنابير المعطّلة وحده خفّض استهلاك المياه في بعض المدارس بمقدارٍ ملحوظٍ، من دون أن تُنفَقَ مبالغُ كبيرةٌ. وتخطّط الإدارة في المرحلة المقبلة لإقامة مسابقةٍ بين الصفوف، ينال الصفُّ الأكثرُ التزامًا فيها شهادةَ تقديرٍ. ويأمل المنظِّمون أن تتحوّل هذه الممارسات من مجرّد حملةٍ مؤقّتةٍ إلى سلوكٍ دائمٍ في الحياة اليوميّة للتلاميذ.",
+  "tr": [
+   "Bir bölgedeki okullar, «Bugün bir damla... yarın bir hayat» sloganıyla su tüketimini azaltmaya yönelik bir kampanya başlattı.",
+   "Kampanya basit bir fikre dayanıyor: öğrenciler, okullarındaki su musluklarını kendileri gözetleyecek ve fark ettikleri her sızıntıyı özel bir deftere kaydedecek.",
+   "Kampanyayı yürütenler, bozuk muslukların onarılmasının tek başına bazı okullarda su tüketimini gözle görülür ölçüde düşürdüğünü, üstelik bunun için büyük paralar harcanmadığını fark etti.",
+   "Yönetim, bir sonraki aşamada sınıflar arasında bir yarışma düzenlemeyi planlıyor; bu yarışmada en çok uyum gösteren sınıf takdir belgesi alacak.",
+   "Organizatörler, bu uygulamaların geçici bir kampanya olmaktan çıkıp öğrencilerin günlük hayatında kalıcı bir davranışa dönüşmesini umuyor."
+  ],
   "q": [
    {
     "s": "ما العنوان الأنسب لهذا الخبر؟",
@@ -685,6 +744,13 @@
   "tip": "okuma",
   "t": "تعلّم لغة جديدة",
   "p": "يعتقد بعض الناس أنّ تعلّم لغةٍ أجنبيّةٍ يحتاج إلى موهبةٍ خاصّةٍ، وأنّ من لم يولد بهذه الموهبة سيفشل مهما بذل من جهدٍ. غير أنّ التجربة تدلّ على أنّ الاستمرار أهمّ من الموهبة. فمن يخصّص عشرين دقيقةً كلّ يومٍ لتعلّم اللغة يتقدّم بسرعةٍ أكبر ممّن يدرس ثلاث ساعاتٍ في يومٍ واحدٍ ثمّ ينقطع أسبوعًا كاملًا.\nكما أنّ الخوف من الخطأ من أكبر العوائق، لأنّ المتعلّم الذي لا يتكلّم خشيةَ أن يخطئ يحرم نفسه من أفضل وسيلةٍ للتحسّن. والأخطاء في الحقيقة جزءٌ طبيعيٌّ من الطريق، ومن يتعلّم منها يصل إلى هدفه قبل من يتجنّبها.",
+  "tr": [
+   "Bazı insanlar, yabancı dil öğrenmenin özel bir yetenek gerektirdiğini ve bu yetenekle doğmayanın ne kadar çaba harcarsa harcasın başarısız olacağını düşünür.",
+   "Oysa deneyim, sürekliliğin yetenekten daha önemli olduğunu gösterir.",
+   "Her gün yirmi dakikasını dil öğrenmeye ayıran kişi, tek günde üç saat çalışıp sonra bir hafta boyunca ara veren kişiden daha hızlı ilerler.",
+   "Ayrıca hata yapma korkusu en büyük engellerden biridir; çünkü hata yapmaktan çekindiği için konuşmayan öğrenen, gelişmenin en iyi yolundan kendini mahrum bırakır.",
+   "Aslında hatalar yolun doğal bir parçasıdır; onlardan ders çıkaran kişi, onlardan kaçınandan önce hedefine ulaşır."
+  ],
   "q": [
    {
     "s": "ما الفكرة الرئيسة لهذا النص؟",
@@ -770,6 +836,13 @@
   "tip": "okuma",
   "t": "الآلة والمترجم",
   "p": "يتساءل كثيرون في السنوات الأخيرة عمّا إذا كانت برامج الترجمة الآليّة ستُغني عن المترجمين البشريّين. والواقع أنّ هذه البرامج حقّقت تقدّمًا كبيرًا في ترجمة الجمل البسيطة والنصوص التقنيّة ذات الصيغ المتكرّرة، حتى صار بإمكان المرء أن يفهم مضمون رسالةٍ مكتوبةٍ بلغةٍ لا يعرفها في ثوانٍ معدودةٍ.\nغير أنّ الأمر يختلف حين يتعلّق بنصٍّ أدبيٍّ أو خطابٍ مشحونٍ بالإيحاءات الثقافيّة، إذ لا يكفي نقل الألفاظ من لغةٍ إلى أخرى، بل لا بدّ من إدراك ما يختبئ وراءها من أسلوبٍ ونبرةٍ وسياقٍ. ولهذا يرى أهل الاختصاص أنّ الآلة أداةٌ مساعدةٌ تُسرّع العمل، وأنّ المترجم الماهر هو الذي يراجع ناتجها بعينٍ ناقدةٍ ويصحّح ما فاتها.\nوربّما تغيّر دور المترجم في المستقبل من ناقلٍ للكلمات إلى مراجعٍ ومحرّرٍ، لكنّ حاجة الناس إلى فهمٍ بشريٍّ دقيقٍ للمعنى لن تزول قريبًا.",
+  "tr": [
+   "Son yıllarda birçok kişi, makine çevirisi programlarının insan çevirmenlerin yerini alıp almayacağını merak ediyor.",
+   "Gerçek şu ki bu programlar, basit cümlelerin ve kalıpları tekrar eden teknik metinlerin çevirisinde büyük ilerleme kaydetti; öyle ki kişi, bilmediği bir dilde yazılmış bir mesajın içeriğini birkaç saniyede anlayabiliyor.",
+   "Ancak söz konusu edebî bir metin ya da kültürel çağrışımlarla yüklü bir söylem olduğunda durum farklıdır; zira sözcükleri bir dilden diğerine aktarmak yetmez, bunların ardında gizlenen üslubu, tonu ve bağlamı kavramak şarttır.",
+   "Bu nedenle uzmanlar, makinenin işi hızlandıran yardımcı bir araç olduğunu, usta çevirmenin ise onun çıktısını eleştirel bir gözle gözden geçirip kaçırdıklarını düzelten kişi olduğunu düşünür.",
+   "Belki gelecekte çevirmenin rolü, kelime aktaran kişiden gözden geçiren ve düzelten kişiye doğru değişecek; ancak insanların, anlamı doğru kavrayabilen insan anlayışına duyduğu ihtiyaç yakında sona ermeyecek."
+  ],
   "q": [
    {
     "s": "ما الفكرة الرئيسة لهذا النص؟",
@@ -855,6 +928,13 @@
   "tip": "haber",
   "t": "رقمنة المكتبة العامّة",
   "p": "أعلنت إدارة مكتبةٍ عامّةٍ في إحدى المدن عن خطّةٍ لرقمنة مجموعتها من الكتب القديمة والدوريّات النادرة على مدى أربع سنواتٍ. وأوضح القائمون على المشروع أنّ الغاية ليست استبدال الورق بالشاشة، بل حفظ الأصول الهشّة من التلف وإتاحة محتواها لعددٍ أكبر من الباحثين دون أن يُضطرّوا إلى السفر.\nوسيُمنع تصوير المواد الأكثر هشاشةً بالأجهزة العاديّة، إذ ستُنقل إلى مختبرٍ خاصٍّ يوفّر إضاءةً مناسبةً ودرجة حرارةٍ ثابتةً. وأشار المسؤولون إلى أنّ المشروع يواجه تحدّيًا غير تقنيٍّ، هو أنّ بعض الكتب لا تزال محميّةً بحقوق النشر، ممّا يستدعي التفاوض مع أصحاب الحقوق قبل نشرها على الشبكة. ومن المتوقّع أن تُتاح الدفعة الأولى من المواد للجمهور بعد عامٍ من بدء العمل، على أن تُستكمل البقيّة تدريجيًّا.",
+  "tr": [
+   "Bir şehirdeki halk kütüphanesinin yönetimi, eski kitap ve nadir süreli yayın koleksiyonunu dört yıl içinde dijitalleştirme planı açıkladı.",
+   "Proje yürütücüleri, amacın kâğıdın yerine ekranı koymak olmadığını, kırılgan asıl nüshaları yıpranmaktan korumak ve içeriklerini, seyahat etmek zorunda kalmadan daha çok araştırmacının kullanımına sunmak olduğunu belirtti.",
+   "En kırılgan materyalin sıradan cihazlarla fotoğraflanması yasaklanacak; bu materyaller, uygun aydınlatma ve sabit sıcaklık sağlayan özel bir laboratuvara götürülecek.",
+   "Yetkililer, projenin teknik olmayan bir zorlukla karşı karşıya olduğunu, bazı kitapların hâlâ telif hakkı koruması altında bulunduğunu ve bu nedenle internette yayımlanmadan önce hak sahipleriyle müzakere edilmesi gerektiğini belirtti.",
+   "Materyalin ilk bölümünün, çalışmaların başlamasından bir yıl sonra kamuoyuna açılması bekleniyor; geri kalanı kademeli olarak tamamlanacak."
+  ],
   "q": [
    {
     "s": "ما العنوان الأنسب لهذا الخبر؟",
@@ -940,6 +1020,13 @@
   "tip": "okuma",
   "t": "فنّ الإصغاء",
   "p": "يُعدّ الإصغاء من أصعب مهارات التواصل وأقلّها حظًّا من التعليم، فنحن نتعلّم الكلام منذ الصغر ونتدرّب عليه في المدرسة، أمّا الإصغاء فنفترض أنّه يأتي من تلقاء نفسه. والحقيقة أنّ كثيرًا من الناس يستمعون وفي أذهانهم جوابٌ جاهزٌ ينتظر لحظة الكلام، فلا يسمعون في الواقع إلّا ما يؤيّد رأيهم.\nأمّا المُصغي الحقيقيّ فيؤجّل حكمه حتى يكتمل ما يقوله محدّثه، ويطرح أسئلةً توضّح ما غمض عليه بدل أن يفترض ما لم يُقَل. وقد يبدو هذا الأسلوب بطيئًا في أوّل الأمر، لكنّه يوفّر وقتًا طويلًا فيما بعدُ، لأنّه يقلّل سوء الفهم الذي يضطرّ الطرفين إلى تكرار الحديث وتصحيحه. ولعلّ أبلغ دليلٍ على قيمة الإصغاء أنّ الناس يميلون إلى الوثوق بمن يشعرهم بأنّه فهمهم، أكثر من ميلهم إلى الوثوق بمن يتكلّم ببلاغةٍ.",
+  "tr": [
+   "Dinlemek, iletişim becerilerinin en zorlarından biridir ve eğitimde en az pay alan becerilerdendir; çünkü konuşmayı küçüklükten öğrenir ve okulda üzerine çalışırız, dinlemenin ise kendiliğinden geldiğini varsayarız.",
+   "Gerçek şu ki birçok insan, kafasında konuşma sırasını bekleyen hazır bir cevapla dinler; bu yüzden aslında yalnızca kendi görüşünü destekleyen şeyleri duyar.",
+   "Gerçek dinleyen ise karşısındakinin sözü bitene kadar hükmünü erteler ve söylenmeyeni varsaymak yerine kendisine kapalı kalan noktaları açıklığa kavuşturacak sorular sorar.",
+   "Bu yöntem başta yavaş görünebilir, ancak sonradan uzun süre kazandırır; çünkü iki tarafı konuşmayı tekrarlamaya ve düzeltmeye zorlayan yanlış anlamayı azaltır.",
+   "Dinlemenin değerinin belki de en güçlü kanıtı, insanların kendilerini anladığını hissettiren kişiye, güzel konuşan kişiye olduğundan daha çok güvenme eğiliminde olmasıdır."
+  ],
   "q": [
    {
     "s": "ما العنوان الأنسب لهذا النص؟",
