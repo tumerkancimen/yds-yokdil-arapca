@@ -13,15 +13,21 @@ try { esbuild = require('esbuild'); } catch (_) {}
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
-for (const name of ['index.html', 'deneme1.html', 'manifest.webmanifest', 'sw.js', 'css', 'fonts', 'js', 'img', 'icons']) {
+for (const name of ['index.html', 'deneme1.html', 'manifest.webmanifest', 'sw.js', 'version.json', 'css', 'fonts', 'js', 'img', 'icons']) {
   const src = path.join(ROOT, name);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(OUT, name), { recursive: true });
 }
 
-if (APP_VERSION) {
+let buildMeta = { version: APP_VERSION || '1.0.0', code: 0 };
+try {
+  const vj = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8'));
+  buildMeta = { version: APP_VERSION || vj.version || '1.0.0', code: Number(vj.code) || 0 };
+} catch (_) {}
+
+{
   const idxPath = path.join(OUT, 'index.html');
   let html = fs.readFileSync(idxPath, 'utf8');
-  html = html.replace('</head>', `<script>window.__APP_VERSION__=${JSON.stringify(APP_VERSION)};</script>\n</head>`);
+  html = html.replace('</head>', `<script>window.__APP_VERSION__=${JSON.stringify(buildMeta.version)};window.__APP_BUILD__=${JSON.stringify(buildMeta)};</script>\n</head>`);
   fs.writeFileSync(idxPath, html);
 }
 

@@ -1761,15 +1761,41 @@ window.addEventListener('online',()=>{accQueue();flushAnswerQueue();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){accQueue();flushAnswerQueue();}});
 (function(){const g=$('#gzMail');if(g){const m='iletisim'+'@'+'tumerkancimen.com';g.innerHTML='<a href="mailto:'+m+'">'+m+'</a>';}})();
 
+/* ---------- Android APK sessiz sürüm kontrolü ---------- */
+async function checkApkUpdate(force){
+  const isNative=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+  if(!force&&(!isNative||!navigator.onLine))return;
+  const el=$('#updBanner');if(!el)return;
+  const localBuild=window.__APP_BUILD__||{code:0,version:window.__APP_VERSION__||''};
+  let ctl=null,t=null;
+  try{
+    if(typeof AbortController!=='undefined'){ctl=new AbortController();t=setTimeout(()=>ctl.abort(),5000);}
+    const r=await fetch('https://tumerkancimen.com/yds-yokdil-arapca/version.json?t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined});
+    if(!r.ok)return;
+    const j=await r.json();
+    const rCode=Number(j&&j.code)||0;
+    const rVer=String((j&&j.version)||'').trim();
+    const apk=String((j&&j.apk)||'').trim();
+    if(!rCode||rCode<=Number(localBuild.code||0))return;
+    if(!/^https:\/\/github\.com\/tumerkancimen\/yds-yokdil-arapca\/releases\//.test(apk))return;
+    try{if(!force&&sessionStorage.getItem('yds-upd-skip')===rVer)return;}catch(e){}
+    el.innerHTML=`<span><b>Yeni sürüm hazır</b>${rVer?` <span class="small muted">(v${esc(rVer)})</span>`:''}</span><span class="upd-acts"><a class="upd-go" href="${esc(apk)}" target="_blank" rel="noopener">Güncelle ↗</a><button type="button" class="upd-x" id="updClose" aria-label="Güncelleme uyarısını kapat">×</button></span>`;
+    el.hidden=false;
+    const cb=$('#updClose');
+    if(cb)cb.onclick=()=>{el.hidden=true;try{sessionStorage.setItem('yds-upd-skip',rVer);}catch(e){}};
+  }catch(e){}finally{if(t)clearTimeout(t);}
+}
+
 function renderAll(){renderStats();renderPlan();renderExams();renderWrongs();renderProfile(true);route();}
 
 checkBadges(true);
 lbHashLogin();
 if(LB_ON()&&acc())setTimeout(()=>{syncNow();flushAnswerQueue();},1200);
+setTimeout(()=>{checkApkUpdate(false);},2500);
 
 /* ---------- dış modüller için API ---------- */
 window.YDS=Object.assign(window.YDS||{},{
-  st,save,esc,toast,$,buzz,today,act,findB,trackAnswer,
+  st,save,esc,toast,$,buzz,today,act,findB,trackAnswer,checkApkUpdate,
   allVocab:buildAllVocab,
   get B(){return ensureB();},
   get Q(){return ensureQ();},
