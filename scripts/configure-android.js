@@ -21,8 +21,14 @@ if (fs.existsSync(manifestPath)) {
   } else {
     m = m.replace(/<application\b/, '<application android:allowBackup="false"');
   }
+  // 9:16 dikey telefon düzeni kilidi
+  if (/android:screenOrientation="[^"]*"/.test(m)) {
+    m = m.replace(/android:screenOrientation="[^"]*"/g, 'android:screenOrientation="portrait"');
+  } else {
+    m = m.replace(/<activity\b/, '<activity android:screenOrientation="portrait"');
+  }
   fs.writeFileSync(manifestPath, m);
-  console.log('AndroidManifest.xml güncellendi (POST_NOTIFICATIONS + allowBackup=false).');
+  console.log('AndroidManifest.xml güncellendi (POST_NOTIFICATIONS + allowBackup=false + screenOrientation=portrait).');
 }
 
 // 2) android/app/build.gradle: versionCode & versionName

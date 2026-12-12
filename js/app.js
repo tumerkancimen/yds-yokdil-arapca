@@ -3,6 +3,7 @@
 'use strict';
 
 /* ---------- depolama ---------- */
+if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){document.body.classList.add('cap-native');}
 const KEY='yds-arapca-v1';
 let mem={};
 function load(){try{const s=localStorage.getItem(KEY);if(s)mem=JSON.parse(s)||{};}catch(e){mem={};}}
