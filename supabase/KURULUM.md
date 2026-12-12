@@ -1,9 +1,9 @@
 # Hesap, eşleşme ve liderlik tablosunu açma
 
-> **Durum (15 Kasım 2026): kurulum tamamlandı, sistem çalışıyor.**
-> Supabase projesi kurulu, SQL çalıştırıldı, adres ayarları yapıldı, anahtar `index.html`'e yazıldı.
+> **Durum (12 Aralık 2026): kurulum tamamlandı, sistem çalışıyor.**
+> Supabase projesi kurulu, sunucu doğrulamalı liderlik göçü (`2026-12-sunucu-dogrulama.sql`) çalıştırıldı, adres ayarları yapıldı.
 > E-posta gönderimi **Brevo** üzerinden: sunucu `smtp-relay.brevo.com`, port 587, kullanıcı adı
-> `c354be001@smtp-brevo.com`, gönderen `tcimen.jo@gmail.com` (Brevo'da doğrulanmış).
+> `c354be001@smtp-brevo.com`, gönderen **`Aibic YDS Arapça <iletisim@tumerkancimen.com>`** (`tumerkancimen.com` alan adı Cloudflare DNS üzerinde DKIM & DMARC ile doğrulandı; gelen yanıtlar Cloudflare Email Routing ile `tcimen.jo@gmail.com` adresine yönlendiriliyor).
 > Ücretsiz plan: günde 300 e-posta. Uçtan uca test edildi (kayıt → onay postası → giriş → eşleşme → hesap silme).
 > Gmail SMTP denendi ve olmadı (`535 BadCredentials`); Brevo ile değiştirildi.
 > Aşağısı, ileride yeniden kurman ya da başka bir projeye taşıman gerekirse diye duruyor.

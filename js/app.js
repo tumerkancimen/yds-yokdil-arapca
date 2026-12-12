@@ -77,64 +77,6 @@ const TIME=[['Sözcük + dil bilgisi (1–16)','20 dk'],['Cloze (17–26)','15 d
 if($('#formatTable'))$('#formatTable').innerHTML=SECTIONS.map(s=>`<tr><td class="num">${s.r}</td><td>${s.name}</td><td class="num">${s.n}</td></tr>`).join('');
 if($('#timeTable'))$('#timeTable').innerHTML=TIME.map(t=>`<tr><td>${t[0]}</td><td class="num">${t[1]}</td></tr>`).join('');
 
-/* ---------- kaynaklar ---------- */
-const OFFICIAL=[
-  {n:'2024-YDS/1 Arapça soru kitapçığı',u:'https://dokuman.osym.gov.tr/pdfdokuman/2024/YDS-1/arp_ydd24032024.pdf'},
-  {n:'2023-YDS/1 Arapça soru kitapçığı',u:'https://dokuman.osym.gov.tr/pdfdokuman/2023/YDS-1/arapca09042023.pdf'},
-  {n:'2016-YDS Sonbahar Arapça soru kitapçığı',u:'https://dokuman.osym.gov.tr/pdfdokuman/2016/YDSSONBAHAR/2016_YDS_Sonbahar_Arapca.pdf'}
-];
-const DRIVE_ROOT='https://drive.google.com/drive/folders/12ESaYJdv1y7-oEeibYfdzwcJ4YqdYjAa';
-const DRIVE=[
-  ['Kelimeler',[
-    ['YDS Arapça Kelimeler 2015-2017','1WINxcQhaKbV2ZdTuIBL8Au1nvxC1RXyh'],
-    ['YDS Arapça 2018 İlkbahar Kelimeler','1U4P-lwmHUdJQplu13VsN4OfUoAKyXMh-'],
-    ['YDS Arapça 2018 Sonbahar Kelimeler','1CGkXw2wDd8K04X-CL0C6Zm2iyrMeqwB5'],
-    ['YDS Arapça 2021 İlkbahar Kelimeler','1Xx-IXHMnqBUw5tQalAqvQWWZDVLd2xej'],
-    ['Yıllara Göre YDS AR Kelimeler (117 s.)','1Q859J9ObXOK4BPuoPyWgLCepUvhxHl4S'],
-    ['YDS AR Türkçe Açıklamalı 1616 Kelime (67 s.)','12ljtgDV7FfW_rZJddq9K3W0cmFthGJWW'],
-    ['2 Bin Arapça YDS-YÖKDİL Kelimesi','18tcFLeAqlPtZnmS6okiWeriCAHmu3YYE'],
-    ['Eş Anlamlı Kelime Tabloları (11 s.)','1-K0fjFetnZfhU6E_kJmjgTBMYBxsYHPd'],
-    ['Basın Dili Kelime ve Kavramlar (16 s.)','1eeMORE9cQLjU4UN0mEaD0ZIiEjHP3QaK'],
-    ['Arapça-Türkçe Basın Medya Sözlüğü (4500 kelime)','1jzh4SVDs-PZumKUi1tLPTITaFr-Qssaz']]],
-  ['YDS Arapça Notlar',[
-    ['Edat, Bağlaç, Kalıp İfade','1xHdYaBrA1cIRiJJRFF55-J2t1bWakT5c'],
-    ['İsm-i Mevsul','18R1PoiHXP3Ox6zXf0wsDA5LLtuPJmh5M']]],
-  ['Gramer',[
-    ['1. Emsile Ders Notu','182omq8iLIJGt-WlKXPr2OwlAnjLWOYnR'],
-    ['2. Bina Ders Notu','1Uw0i9elBSlZnD41McoSSurTGZh5GtZDD'],
-    ['3. Maksud Ders Notu','1JebAM2hcAAwKlXMk6j6QaJCX_35wcQh4'],
-    ['4. Avamil Ders Notu','1k-1JkEvcZjFDiSiKZt1nJyLbPsKySuBq'],
-    ['Nahvî Özet Tablo (1 s.)','1jr_cxcloiYdXs9clyTnVYC0Msitji11P'],
-    ['Sarfî Özet Tablo (1 s.)','1nRXuqho_J_LyOwPob7CjtODa20D61Kq7'],
-    ['Belâgat İlmi (1 s.)','1IJAolSWRaE0_2VQHtX8WRX7feRnso6Df']]],
-  ['Okuma: Modern Metinler',[
-    ['Modern Metinler Arşivi','1U0wbkV54sjTTpDgy1z_qJk3hlwOxHJyN'],
-    ['Arapça Modern Metinler 1','1RTuxuQK2Pe2FH3826UepezLKXJVdrIFp']]]
-];
-const YANDEX=[
-  ['Kelimeler',[
-    ['YDS AR. Kelimeler (67 s.)','https://yadi.sk/i/OsX-AnzgB0oX7w'],
-    ['YDS AR. Kelimeler (117 s.)','https://yadi.sk/i/2LE7lVErPdMl5A'],
-    ['Harf-i Cerli Fiiller (406 s.)','https://yadi.sk/i/H95HemvbHPFP_w']]],
-  ['Soru bankaları',[
-    ['YDS AR. Soru Bankası (128 s.)','https://yadi.sk/i/t1Sn9ki9wjKRiA'],
-    ['YDS AR. Soru Bankası (619 s.)','https://yadi.sk/i/Yc3GIvVjLddhZQ']]],
-  ['Basın Arapçası',[
-    ['Basın Arapçası (370 s.)','https://yadi.sk/i/gpN8YClUsj58WQ'],
-    ['Arapça Basın Sözlüğü (4500 kelime)','https://yadi.sk/i/icvLo3TjVWJ7FQ']]]
-];
-function renderSources(){
-  const box=$('#sources');if(!box)return;
-  const mine=st('sources',[]);
-  const li=(s,i,own)=>`<div class="vocab" style="padding:10px 0"><div class="vocab-foot" style="width:100%"><span>${s.u?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>`:esc(s.n)} ${own?'<span class="pill gold">benim</span>':'<span class="pill">çıkmış</span>'}</span>${own?`<button type="button" class="mark" data-del="${i}">Sil</button>`:''}</div></div>`;
-  const drv=DRIVE.map(([g,L])=>`<details class="topic" style="margin:8px 0 0;box-shadow:none"><summary><span>${esc(g)} <span class="muted small">(${L.length})</span></span></summary><div class="body">${L.map(([n,id])=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">${esc(n)}</a></div>`).join('')}</div></details>`).join('');
-  box.innerHTML=OFFICIAL.map((s,i)=>li(s,i,false)).join('')+mine.map((s,i)=>li(s,i,true)).join('')+
-    `<h3 style="margin:14px 0 4px">Yandex Disk arşivi</h3>`+YANDEX.map(([g,L])=>`<details class="topic" style="margin:8px 0 0;box-shadow:none"><summary><span>${esc(g)} <span class="muted small">(${L.length})</span></span></summary><div class="body">${L.map(([n,u])=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></div>`).join('')}</div></details>`).join('')+
-    `<h3 style="margin:14px 0 4px">Google Drive çalışma arşivi</h3><div class="small"><a href="${DRIVE_ROOT}" target="_blank" rel="noopener">Klasörü Drive'da aç ↗</a></div>`+drv;
-  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{mine.splice(+b.dataset.del,1);save();renderSources();});
-}
-if($('#srcAdd'))$('#srcAdd').onclick=()=>{const n=$('#srcName').value.trim();if(!n)return;let u=$('#srcUrl').value.trim();if(u&&!/^https?:\/\//.test(u))u='https://'+u;st('sources',[]).push({n,u});save();$('#srcName').value='';$('#srcUrl').value='';renderSources();};
-
 /* ---------- birleşik kelime ve kalıp havuzu (Görev 16: V + KW + KD = 1.000+) ---------- */
 const VCATS={
   akad:'Akademik kelimeler',
@@ -1054,7 +996,7 @@ function renderPlacement(){
 }
 
 /* ---------- yönlendirme + tembel betik yükleme (Görev 9) ---------- */
-const VIEWS=['ana','deneme','sozluk','okuma','sinav','kelime','dilbilgisi','strateji','kalip','banka','alistirma','oyunlar','yanlis','takip','gizlilik'];
+const VIEWS=['ana','deneme','sozluk','okuma','sinav','kelime','dilbilgisi','strateji','kalip','banka','alistirma','oyunlar','yanlis','takip','profil','gizlilik'];
 const ROUTE_SCRIPTS={
   banka:['js/data/Q.js','js/data/B.js','js/data/PAS.js','js/data/G.js','js/features/tts.js','js/features/gloss.js'],
   alistirma:['js/data/Q.js','js/data/PAS.js','js/data/G.js','js/features/tts.js','js/features/gloss.js'],
@@ -1093,8 +1035,9 @@ async function route(){
   if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'});
 
   if(v==='ana'){renderHome();return;}
-  if(v==='sinav'){renderSources();return;}
+  if(v==='sinav'){return;}
   if(v==='yanlis'){renderWrongs();return;}
+  if(v==='profil'){renderProfile(true);renderAcc(true);renderLB(true);return;}
 
   const need=ROUTE_SCRIPTS[v];
   if(need&&window.YDS_LOAD){
@@ -1183,8 +1126,17 @@ function renderHome(){
       </div>
     </div>`;
 
+  const sAcc=acc();
+  const pName=profileName();
+  const homeProfCard=sAcc
+    ?(!pName
+      ?`<div class="card home-prof prof-prompt"><div><b>Hoş geldin! Adını belirle</b><div class="small muted">E-postan doğrulandı, profilinde görünecek adını yaz.</div></div><a class="btn small" href="#profil">Adımı yaz</a></div>`
+      :`<div class="card home-prof"><div class="row" style="gap:10px;align-items:center"><span class="prof-avatar" aria-hidden="true">${esc(profileInitial(pName,sAcc.email))}</span><div><b>Merhaba, ${esc(pName)}</b><div class="small muted">${esc(sAcc.email||'')}</div></div></div><a class="btn ghost small" href="#profil">Profilim</a></div>`)
+    :`<div class="card home-prof"><div><b>Profil &amp; Hesap</b><div class="small muted">E-posta ile kaydol, adını belirle ve ilerlemeni cihazlar arasında eşitle.</div></div><a class="btn ghost small" href="#profil">Profil</a></div>`;
+
   el.innerHTML=`
   ${iosCard}
+  ${homeProfCard}
   ${welcomeOrStats}
   ${dateBanner}
   <div class="card today">
@@ -1203,7 +1155,7 @@ function renderHome(){
   <div class="tiles">
     ${tile('#banka','soru','Soru bankası','A1–C1 · 1.000+ soru')}
     ${tile('#deneme','deneme','Süreli Deneme','80 soru · 180 dk')}
-    ${tile('#okuma','okuma','Okuma parçaları','A1–C1 + BM Haber')}
+    ${tile('#okuma','okuma','Okuma parçaları','26 metin · Tıkla-çevir')}
     ${tile('#kelime','kelime','Kelime & Kalıp','1.000+ kelime · SRS')}
     ${tile('#kalip','kalip','Kalıp Avcısı','Fiil, edat, refleks')}
     ${tile('#yanlis','yanlis','Yanlış defteri',wr?wr+' kayıt':'Henüz boş')}
@@ -1362,11 +1314,103 @@ async function lbReq(path,opt,token){
 }
 function lbMk(j,old){
   const u=j.user,o=old||{};
+  const um=(u&&u.user_metadata)||{};
   return {access:j.access_token,refresh:j.refresh_token,
     exp:+j.expires_at||(Math.floor(Date.now()/1000)+(+j.expires_in||3600)-30),
-    uid:u?u.id:(o.uid||null),email:u?(u.email||''):(o.email||''),anon:u?!!u.is_anonymous:!!o.anon};
+    uid:u?u.id:(o.uid||null),email:u?(u.email||''):(o.email||''),
+    name:(um.full_name||um.name||o.name||''),
+    anon:u?!!u.is_anonymous:!!o.anon};
 }
-let accMsg='',accBad=false,accMode='in',accConsent=false,recoverMode=false,syncMsg='';
+let accMsg='',accBad=false,accMode='in',accConsent=false,recoverMode=false,syncMsg='',profEdit=false,profMsg='',profBad=false;
+function profileName(){const s=acc();return String(mem.profileName||(s&&s.name)||'').trim();}
+function profileInitial(n,em){const t=String(n||em||'A').trim();return (t[0]||'A').toUpperCase();}
+function readCount(){return Object.values(mem.rRead||{}).filter(Boolean).length;}
+async function saveProfileName(raw){
+  const clean=String(raw||'').trim().replace(/\s+/g,' ');
+  if(clean.length<2||clean.length>40){profMsg='Adın 2 ile 40 karakter arasında olmalı.';profBad=true;renderProfile(true);return false;}
+  profMsg='Kaydediliyor...';profBad=false;renderProfile(true);
+  mem.profileName=clean;save();
+  const s=acc();
+  if(s){
+    try{
+      const tok=await lbToken(false);
+      if(tok){
+        await lbReq('/auth/v1/user',{method:'PUT',body:JSON.stringify({data:{full_name:clean}})},tok);
+        const curS=lbSess();if(curS){curS.name=clean;lbSetSess(curS);}
+      }
+    }catch(e){}
+  }
+  profEdit=false;profMsg='';profBad=false;
+  renderProfile(true);renderHome();renderLB(false);
+  toast('Hoş geldin, '+clean+'!');
+  return true;
+}
+function renderProfile(force){
+  const el=$('#profileCard');if(!el)return;
+  if(!force&&busyInput(el))return;
+  const s=acc();
+  const name=profileName();
+  const si=streakInfo();
+  const solved=uniqCorrect();
+  const words=knownN();
+  const reads=readCount();
+  const msgHtml=profMsg?`<div class="small" id="pMsg" style="margin-top:8px;color:${profBad?'var(--bad)':'var(--muted)'}" aria-live="polite">${esc(profMsg)}</div>`:'';
+  const statsHtml=`<div class="prof-stats">
+    <div class="prof-stat"><b>${solved}</b><span>Doğru soru</span></div>
+    <div class="prof-stat"><b>${si.cur}</b><span>Günlük seri</span></div>
+    <div class="prof-stat"><b>${words}</b><span>Bilinen kelime</span></div>
+    <div class="prof-stat"><b>${reads}</b><span>Okunan metin</span></div>
+  </div>`;
+  if(s&&!name){
+    el.innerHTML=`<div class="prof-prompt">
+      <h3 style="margin-top:0">Hoş geldin! Adını belirle</h3>
+      <p class="small muted" style="margin:0 0 10px">E-postan (<b>${esc(s.email||'')}</b>) doğrulandı. Profilinde görünecek adını yaz:</p>
+      <div class="row">
+        <input type="text" id="pNameIn" maxlength="40" autocomplete="name" placeholder="Adın (örn. Tümerkan)" aria-label="Adın" style="flex:1 1 200px">
+        <button type="button" class="btn" id="pNameSave">Adımı kaydet</button>
+      </div>
+      ${msgHtml}
+    </div>${statsHtml}`;
+    const inp=$('#pNameIn'),btn=$('#pNameSave');
+    const go=()=>{if(inp)saveProfileName(inp.value);};
+    if(btn)btn.onclick=go;
+    if(inp)inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};
+    return;
+  }
+  if(s&&name){
+    const lbNick=mem.lb&&mem.lb.on?mem.lb.nick:'';
+    const editHtml=profEdit?`<div class="row" style="margin-top:12px">
+      <input type="text" id="pNameIn" maxlength="40" autocomplete="name" value="${esc(name)}" placeholder="Adın" aria-label="Adın" style="flex:1 1 200px">
+      <button type="button" class="btn small" id="pNameSave">Kaydet</button>
+      <button type="button" class="btn small ghost" id="pNameCancel">İptal</button>
+    </div>${msgHtml}`:'';
+    el.innerHTML=`<div class="prof-head">
+      <div class="prof-avatar" aria-hidden="true">${esc(profileInitial(name,s.email))}</div>
+      <div class="prof-info">
+        <b>${esc(name)}</b>
+        <small>${esc(s.email||'')}</small>
+        ${lbNick?`<small>Liderlik takma adı: <b>${esc(lbNick)}</b></small>`:''}
+      </div>
+      ${profEdit?'':'<button type="button" class="btn small ghost" id="pEditBtn">Adı düzenle</button>'}
+    </div>
+    ${editHtml}
+    ${statsHtml}`;
+    const eb=$('#pEditBtn');if(eb)eb.onclick=()=>{profEdit=true;profMsg='';renderProfile(true);const i=$('#pNameIn');if(i){i.focus();i.select();}};
+    const cb=$('#pNameCancel');if(cb)cb.onclick=()=>{profEdit=false;profMsg='';renderProfile(true);};
+    const sb=$('#pNameSave'),inp=$('#pNameIn');
+    const go=()=>{if(inp)saveProfileName(inp.value);};
+    if(sb)sb.onclick=go;
+    if(inp)inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};
+    return;
+  }
+  el.innerHTML=`<div class="prof-head">
+    <div class="prof-avatar" aria-hidden="true">?</div>
+    <div class="prof-info">
+      <b>Misafir profili</b>
+      <small>Aşağıdan e-posta ile hesap açtıktan sonra adını belirleyebilir ve ilerlemeni tüm cihazlarında eşitleyebilirsin.</small>
+    </div>
+  </div>${statsHtml}`;
+}
 async function lbToken(allowAnon){
   const now=Math.floor(Date.now()/1000);let s=lbSess();
   if(s&&s.exp>now+60)return s.access;
@@ -1453,9 +1497,11 @@ function renderLB(force){
   if(!force&&busyInput(el))return;
   const c=mem.lb;
   if(!c||!c.on){
+    const pn=profileName();
+    const sug=pn&&nickOk(pn.slice(0,16))?pn.slice(0,16):'';
     el.innerHTML=`<h3>Liderlik tablosu</h3>
     <p class="small muted">Sıralama puanları sunucu tarafından her benzersiz soruda bir kez doğrulanır. Takma adın dışında hiçbir bilgin gösterilmez.</p>
-    <div class="row"><input type="text" id="lbNick" maxlength="16" placeholder="Takma ad (3-16 karakter)" aria-label="Takma ad" style="flex:1 1 180px"><button type="button" class="btn" id="lbJoin">Katıl</button></div>
+    <div class="row"><input type="text" id="lbNick" maxlength="16" value="${esc(sug)}" placeholder="Takma ad (3-16 karakter)" aria-label="Takma ad" style="flex:1 1 180px"><button type="button" class="btn" id="lbJoin">Katıl</button></div>
     <div class="small" id="lbMsg" style="margin-top:8px;color:var(--bad)" aria-live="polite"></div>`;
     $('#lbJoin').onclick=async()=>{
       const n=$('#lbNick').value.trim().replace(/\s+/g,' ');const msg=$('#lbMsg');
@@ -1530,7 +1576,7 @@ function mergeMem(L,R,first){
     if((k==='qres'||k==='bres'||k==='rres')&&isObj(a)&&isObj(b)){
       v=Object.assign({},b,a);
       Object.keys(v).forEach(id=>{if(a[id]==='ok'||b[id]==='ok')v[id]='ok';});
-    }else if((k==='known'||k==='kwKnown'||k==='kalipKnown'||k==='lvSkip')&&isObj(a)&&isObj(b)){
+    }else if((k==='known'||k==='kwKnown'||k==='kalipKnown'||k==='lvSkip'||k==='rRead')&&isObj(a)&&isObj(b)){
       v=Object.assign({},b,a);
     }else if(k==='act'&&isObj(a)&&isObj(b)){
       v={};
@@ -1577,12 +1623,12 @@ async function syncNow(){
     }
     mem._sync={uid:s.uid,at:new Date().toISOString()};persist();
     syncMsg='Son eşleşme: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
-    if(localChanged){checkBadges(true);renderStats();renderPlan();renderExams();renderWrongs();}
+    if(localChanged){checkBadges(true);renderStats();renderPlan();renderExams();renderWrongs();renderProfile(false);renderHome();}
   }catch(e){
     syncMsg=(e&&e.status===401)?'Oturum geçersiz, yeniden giriş yap.':'Eşleşme şu an yapılamadı, internet gelince yeniden denenecek.';
   }
   syncBusy=false;
-  renderAcc(false);
+  renderAcc(false);renderProfile(false);
   if(syncAgain){syncAgain=false;accQueue();}
 }
 
@@ -1598,22 +1644,34 @@ function accErr(e){
 }
 async function accAdopt(s,old){
   if(old&&old.anon&&old.access&&mem.lb&&mem.lb.on){try{await lbReq('/rest/v1/rpc/delete_score',{method:'POST',body:'{}'},old.access);}catch(e){}}
-  lbSetSess(s);accMsg='';accBad=false;recoverMode=false;
+  lbSetSess(s);accMsg='';accBad=false;recoverMode=false;profEdit=false;
   await syncNow();
+  if(s&&s.name&&!mem.profileName){mem.profileName=s.name;save();}
+  else if(mem.profileName&&s&&!s.name){
+    try{const tok=await lbToken(false);if(tok){await lbReq('/auth/v1/user',{method:'PUT',body:JSON.stringify({data:{full_name:mem.profileName}})},tok);s.name=mem.profileName;lbSetSess(s);}}catch(e){}
+  }
   await flushAnswerQueue();
-  checkBadges(true);lbRows=null;renderBadges();toast('Giriş yapıldı');
+  checkBadges(true);lbRows=null;renderBadges();renderProfile(true);renderHome();
+  if(!profileName()){
+    if(location.hash!=='#profil')location.hash='#profil';
+    else route();
+    setTimeout(()=>{const i=$('#pNameIn');if(i)i.focus();},120);
+    toast('Giriş yapıldı — şimdi adını belirle');
+  }else{
+    toast('Hoş geldin, '+profileName()+'!');
+  }
 }
 async function accSignIn(em,pw){const old=lbSess();const j=await lbReq('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em,password:pw})});await accAdopt(lbMk(j),old);}
 async function accSignUp(em,pw){
   const old=lbSess();
   const j=await lbReq('/auth/v1/signup?redirect_to='+encodeURIComponent(siteUrl()),{method:'POST',body:JSON.stringify({email:em,password:pw})});
   if(j&&j.access_token){await accAdopt(lbMk(j),old);return;}
-  accMode='in';accSay('Onay e-postası gönderildi. Gelen kutunu kontrol edip bağlantıya tıkladıktan sonra giriş yap.');renderAcc(true);
+  accMode='in';accSay('Onay e-postası gönderildi. Gelen kutundaki bağlantıya tıkladığında hesabın açılacak ve adını belirleyebileceksin.');renderAcc(true);
 }
 async function accSignOut(wipe){
   const s=lbSess();if(s&&s.access){try{await lbReq('/auth/v1/logout',{method:'POST'},s.access);}catch(e){}}
-  lbSetSess(null);delete mem._sync;syncMsg='';
-  if(wipe){Object.keys(mem).forEach(k=>{delete mem[k];});Object.keys(_snap).forEach(k=>{delete _snap[k];});persist();renderAll();}else persist();
+  lbSetSess(null);delete mem._sync;syncMsg='';profEdit=false;profMsg='';
+  if(wipe){Object.keys(mem).forEach(k=>{delete mem[k];});Object.keys(_snap).forEach(k=>{delete _snap[k];});persist();renderAll();}else{persist();renderProfile(true);renderHome();}
   lbRows=null;renderBadges();toast(wipe?'Çıkış yapıldı, bu cihazdaki veriler silindi':'Çıkış yapıldı');
 }
 function renderAcc(force){
@@ -1647,7 +1705,7 @@ function renderAcc(force){
     $('#aOutWipe').onclick=()=>{if(confirm('Çıkış yapılacak ve bu cihazdaki yerel veriler silinecek. Devam edilsin mi?'))accSignOut(true);};
     $('#aDel').onclick=async()=>{
       if(!confirm('Hesabın ve buluttaki tüm verilerin kalıcı olarak silinecek. Devam edilsin mi?'))return;
-      try{await lbFetch('/rest/v1/rpc/delete_account',{method:'POST',body:'{}'},'acc');lbSetSess(null);delete mem._sync;mem.lb=null;mem._ansQ=[];syncMsg='';persist();lbRows=null;accMsg='Hesabın silindi.';accBad=false;renderBadges();toast('Hesabın silindi');}
+      try{await lbFetch('/rest/v1/rpc/delete_account',{method:'POST',body:'{}'},'acc');lbSetSess(null);delete mem._sync;delete mem.profileName;mem.lb=null;mem._ansQ=[];syncMsg='';profEdit=false;persist();lbRows=null;accMsg='Hesabın silindi.';accBad=false;renderBadges();renderProfile(true);renderHome();toast('Hesabın silindi');}
       catch(e){accSay('Hesap silinemedi, biraz sonra tekrar dene.',true);}
     };
     return;
@@ -1685,7 +1743,8 @@ async function lbHashLogin(){
   const raw=(location.hash||'').replace(/^#/,'');
   if(!/(^|&)(access_token|error_description)=/.test(raw))return;
   const p=new URLSearchParams(raw);
-  history.replaceState(null,'',location.pathname+location.search+'#takip');
+  history.replaceState(null,'',location.pathname+location.search+'#profil');
+  route();
   if(!LB_ON())return;
   if(p.get('error_description')){accMsg='Giriş tamamlanamadı: '+p.get('error_description').replace(/\+/g,' ');accBad=true;renderAcc(true);return;}
   const old=lbSess();
@@ -1702,7 +1761,7 @@ window.addEventListener('online',()=>{accQueue();flushAnswerQueue();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){accQueue();flushAnswerQueue();}});
 (function(){const g=$('#gzMail');if(g){const m='iletisim'+'@'+'tumerkancimen.com';g.innerHTML='<a href="mailto:'+m+'">'+m+'</a>';}})();
 
-function renderAll(){renderStats();renderPlan();renderExams();renderWrongs();renderSources();route();}
+function renderAll(){renderStats();renderPlan();renderExams();renderWrongs();renderProfile(true);route();}
 
 checkBadges(true);
 lbHashLogin();

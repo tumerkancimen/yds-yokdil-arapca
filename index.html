@@ -56,6 +56,7 @@
   <a href="#yanlis" data-v="yanlis" role="tab">Yanlış Defteri</a>
   <a href="#sinav" data-v="sinav" role="tab">Sınav Yapısı</a>
   <a href="#takip" data-v="takip" role="tab">Plan &amp; Takip</a>
+  <a href="#profil" data-v="profil" role="tab">Profil</a>
 </div></div></nav>
 <main id="mainContent">
 
@@ -94,15 +95,6 @@
       <div class="row" style="margin-top:8px">
         <a class="btn small" href="#deneme">Süreli Deneme →</a>
         <a class="btn ghost small" href="deneme1.html">Deneme 1 →</a>
-      </div>
-    </div>
-    <div class="card"><h3>Kaynaklarım</h3>
-      <p class="small muted">Çalışma arşivleri ve kendi seçtiğin bağlantılar.</p>
-      <div id="sources"></div>
-      <div class="row" style="margin-top:10px">
-        <input type="text" id="srcName" placeholder="Kaynak adı" aria-label="Kaynak adı" style="flex:1 1 160px">
-        <input type="text" id="srcUrl" placeholder="Bağlantı (isteğe bağlı)" aria-label="Kaynak bağlantısı" style="flex:1 1 160px">
-        <button type="button" class="btn small" id="srcAdd">Ekle</button>
       </div>
     </div>
   </div>
@@ -244,9 +236,7 @@
   <div class="grid" id="statGrid"></div>
   <div class="card" id="goalCard"></div>
   <div class="card" id="rozetCard"></div>
-  <div class="card" id="accCard" style="display:none"></div>
   <div class="card" id="notifyBox"></div>
-  <div class="card" id="lbCard" style="display:none"></div>
   <div class="card">
     <h3>Son 10 gün planı</h3>
     <p class="small muted">Sınava kalan son günler için. Tamamladığın günü işaretle.</p>
@@ -288,6 +278,14 @@
   <p class="small muted" id="appVer" style="text-align:center;margin:8px 0 0"></p>
 </section>
 
+<!-- PROFİL -->
+<section class="view" id="v-profil" aria-label="Profil ve Hesap">
+  <h2>Profil</h2>
+  <div class="card" id="profileCard"></div>
+  <div class="card" id="accCard" style="display:none"></div>
+  <div class="card" id="lbCard" style="display:none"></div>
+</section>
+
 <!-- GİZLİLİK -->
 <section class="view" id="v-gizlilik" aria-label="Gizlilik politikası">
   <h2>Gizlilik politikası</h2>
@@ -299,7 +297,7 @@
     <p>Uygulamayı işleten kişi: Tümerkan Çimen. İletişim: <span id="gzMail"></span></p>
     <h3>Hangi veriler, ne için?</h3>
     <ul>
-      <li><b>Hesap açarsan:</b> e-posta adresin ve şifren (şifre şifrelenmiş olarak tutulur). Amaç: giriş yapmanı sağlamak.</li>
+      <li><b>Hesap açarsan:</b> e-posta adresin, şifren (şifrelenmiş olarak tutulur) ve profilde belirlediğin adın. Amaç: giriş yapmanı ve profilini kişiselleştirmeni sağlamak.</li>
       <li><b>Cihazlar arası eşleşme:</b> yanlış defterin, soru ve okuma sonuçların, bilinen kelimeler, aralıklı tekrar planın, rozetlerin, günlük çalışma sayıların, deneme kayıtların ve sınav hedef ayarların. Amaç: ilerlemeni cihazların arasında aynı tutmak.</li>
       <li><b>Liderlik tablosu ve doğrulama:</b> seçtiğin takma ad, <b>çözdüğün soruların kimlikleri (örn. q12, b5) ile doğru/yanlış durumu ve zaman damgası</b> (yalnızca senin hesabına görünür), bu haftaki doğrulanmış doğru sayın, toplam doğrulanmış doğru sayın ve en uzun serin. Gerçek adın ve e-postan gösterilmez. Amaç: adil sıralama oluşturmak ve hileyi önlemek.</li>
       <li><b>Ziyaret istatistiği:</b> site, kişisel veri ve çerez kullanmayan GoatCounter ile genel sayfa görüntüleme sayısını ölçer.</li>
@@ -309,7 +307,7 @@
     <h3>Verilerin nerede saklanır?</h3>
     <p>Hesap, eşleşme ve liderlik verileri Supabase altyapısında saklanır (yurt dışı aktarımı içerebilir). Verilerini satmayız, reklam için kullanmayız.</p>
     <h3>Ne kadar süre saklanır?</h3>
-    <p>Hesabını silene kadar. Plan &amp; Takip sayfasındaki Hesap kartından "Hesabımı ve bulut verilerimi sil" düğmesiyle e-postanı, buluttaki ilerlemeni, çözülen soru kimliklerini ve liderlik kaydını kalıcı olarak silebilirsin.</p>
+    <p>Hesabını silene kadar. Profil sayfasındaki Hesap kartından "Hesabımı ve bulut verilerimi sil" düğmesiyle e-postanı, profil adını, buluttaki ilerlemeni, çözülen soru kimliklerini ve liderlik kaydını kalıcı olarak silebilirsin.</p>
     <h3>Hakların</h3>
     <p>6698 sayılı KVKK'nın 11. maddesi kapsamındaki tüm hakların için yukarıdaki iletişim adresinden ulaşabilirsin.</p>
   </div>
@@ -358,9 +356,10 @@
     <a href="#sozluk">Sözlük</a>
     <a href="#kalip">Kalıp Avcısı</a>
     <a href="#yanlis">Yanlış Defteri</a>
-    <a href="#sinav">Sınav Yapısı ve Kaynaklar</a>
+    <a href="#sinav">Sınav Yapısı</a>
     <div class="sheet-grp">Hesap</div>
-    <a href="#takip">Plan, Yedek &amp; Hesap</a>
+    <a href="#profil">Profil &amp; Hesap</a>
+    <a href="#takip">Plan, Takip &amp; Yedek</a>
     <a href="#gizlilik">Gizlilik Politikası</a>
   </div>
 </div>
@@ -372,7 +371,6 @@
 <script src="js/feedback.js"></script>
 <script src="js/sw-register.js"></script>
 <script src="js/reveal.js"></script>
-<script src="js/account-handoff.js"></script>
 <script data-goatcounter="https://tumerkancimen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
