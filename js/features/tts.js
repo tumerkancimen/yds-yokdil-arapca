@@ -14,8 +14,8 @@
   let warned=false,curBtn=null,token=0,voices=[];
 
   const css=document.createElement('style');
-  css.textContent='.tts-btn{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;width:36px;height:36px;padding:0;margin:0 6px;flex:0 0 auto;vertical-align:middle;border:1px solid var(--line);border-radius:50%;background:var(--accent-soft,transparent);color:var(--accent);cursor:pointer;-webkit-tap-highlight-color:transparent}'
-   +'.tts-btn:active{transform:scale(.94)}.tts-btn.on{background:var(--accent);color:var(--paper,#fff);border-color:var(--accent)}'
+  css.textContent='.tts-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;width:44px;height:44px;padding:0;margin:0 6px;flex:0 0 auto;vertical-align:middle;border:1px solid var(--line);border-radius:50%;background:var(--accent-soft,transparent);color:var(--accent);cursor:pointer;-webkit-tap-highlight-color:transparent}'
+   +'.tts-btn:active{transform:scale(.94)}.tts-btn.on{background:var(--accent);color:var(--on-accent,#fff);border-color:var(--accent)}'
    +'.tts-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}';
   document.head.appendChild(css);
 
@@ -24,9 +24,9 @@
   function pickVoice(){
     return voices.find(v=>/^ar[-_]SA$/i.test(v.lang))||voices.find(v=>/^ar([-_]|$)/i.test(v.lang))||null;
   }
-  function warn(){
-    if(warned)return;warned=true;
-    if(Y.toast)Y.toast('Cihazda Arapça ses bulunamadı. Ayarlar > Dil > Metin okuma bölümünden Arapça sesi yükle.');
+  function warn(force){
+    if(warned&&!force)return;warned=true;
+    if(Y.toast)Y.toast('Telefonunda Arapça ses paketi yok; Ayarlar → Dil → Metin okuma bölümünden Arapça sesi yükle.');
   }
   function clean(t){
     return String(t||'')
@@ -37,7 +37,8 @@
   }
   function setBtn(b,on){
     if(!b)return;b.classList.toggle('on',on);b.innerHTML=on?ICON_STOP:ICON_PLAY;
-    b.setAttribute('aria-label',on?'Durdur':'Dinle');
+    b.setAttribute('aria-label',on?'Sesli okumayı durdur':'Arapça dinle');
+    b.setAttribute('aria-pressed',on?'true':'false');
   }
   function stop(){
     token++;
@@ -46,23 +47,31 @@
   }
   function speak(text,btn){
     const t=clean(text);
-    if(!SS||!UT){warn();return;}
+    if(!SS||!UT){warn(true);return;}
     stop();if(!t)return;
     loadVoices();
     const my=token,v=pickVoice();
-    if(!v&&voices.length)warn();
+    if(!v){
+      warn(true);
+      if(voices.length)return;
+    }
     const u=new UT(t);
-    u.lang=v?v.lang:(voices.length?'ar':'ar-SA');
+    u.lang=v?v.lang:'ar-SA';
     if(v)u.voice=v;
     u.rate=0.85;u.pitch=1;
+    let started=false;
+    u.onstart=()=>{started=true;};
     u.onend=()=>{if(my===token&&curBtn){setBtn(curBtn,false);curBtn=null;}};
     u.onerror=e=>{
       if(my!==token)return;
       if(curBtn){setBtn(curBtn,false);curBtn=null;}
-      if(!e||(e.error!=='canceled'&&e.error!=='interrupted'))warn();
+      if(!e||(e.error!=='canceled'&&e.error!=='interrupted'))warn(true);
     };
     if(btn){curBtn=btn;setBtn(btn,true);}
-    try{SS.speak(u);}catch(e){if(btn){setBtn(btn,false);curBtn=null;}warn();}
+    try{
+      SS.speak(u);
+      setTimeout(()=>{if(my===token&&!started&&!pickVoice()){stop();warn(true);}},1500);
+    }catch(e){if(btn){setBtn(btn,false);curBtn=null;}warn(true);}
   }
   function textOf(el){
     const c=el.cloneNode(true);c.querySelectorAll('.tts-btn').forEach(x=>x.remove());return c.textContent;

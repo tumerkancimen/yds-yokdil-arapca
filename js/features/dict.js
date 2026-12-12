@@ -223,7 +223,12 @@
       const q=inp.value.trim();
       if(!q){idle();return;}
       const L=search(q);
-      if(!L.length){info.textContent='';res.innerHTML='<div class="empty">“'+esc(q)+'” için sonuç bulunamadı.<div class="small" style="margin-top:6px">Sözlük yalnızca uygulamadaki kelime ve kalıpları içerir.</div></div>';return;}
+      if(!L.length){
+        const extUrl='https://www.almaany.com/tr/dict/ar-tr/'+encodeURIComponent(q)+'/';
+        info.textContent='';
+        res.innerHTML='<div class="empty">“'+esc(q)+'” için uygulama sözlüğünde sonuç bulunamadı.<div class="small" style="margin-top:8px"><a class="btn ghost small" href="'+esc(extUrl)+'" target="_blank" rel="noopener noreferrer">Almaany Arapça–Türkçe sözlükte ara ↗</a></div></div>';
+        return;
+      }
       info.textContent=L.length>MAX?L.length+' sonuç; ilk '+MAX+' gösteriliyor.':L.length+' sonuç';
       res.innerHTML=L.slice(0,MAX).map(card).join('');
     }

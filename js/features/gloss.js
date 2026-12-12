@@ -29,7 +29,8 @@ ${ZONES.split(',').map(z=>z+' .ar,'+z+' .q-stem,'+z+' .opt').join(',')}{-webkit-
     if(r&&(r.tr||r.ar)){
       bar.innerHTML=`<span class="g-ar ar">${esc(r.ar||word)}</span><div class="g-tr">${esc(r.tr||'')}</div>`+((r.tur||r.not)?`<div class="g-m">${[r.tur,r.not].filter(Boolean).map(esc).join(' · ')}</div>`:'');
     }else{
-      bar.innerHTML=`<span class="g-ar ar">${esc(word)}</span><div class="g-tr">Sözlükte yok</div><div class="g-m"><a href="#sozluk" id="glossSearch">Sözlükte ara</a></div>`;
+      const extUrl='https://www.almaany.com/tr/dict/ar-tr/'+encodeURIComponent(word)+'/';
+      bar.innerHTML=`<span class="g-ar ar">${esc(word)}</span><div class="g-tr">Uygulama sözlüğünde bulunamadı</div><div class="g-m"><a href="#sozluk" id="glossSearch">Sözlükte ara</a> · <a href="${esc(extUrl)}" target="_blank" rel="noopener noreferrer">Almaany'de bak ↗</a></div>`;
       const a=bar.querySelector('#glossSearch');
       a.onclick=()=>{try{sessionStorage.setItem('yds-dict-q',word);}catch(e){}
         setTimeout(()=>{hide();const i=document.querySelector('#v-sozluk input');if(i&&!i.value){i.value=word;i.dispatchEvent(new Event('input',{bubbles:true}));}},60);};
