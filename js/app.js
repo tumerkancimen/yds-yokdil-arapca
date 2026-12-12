@@ -1253,7 +1253,7 @@ async function lbHashLogin(){
 
 window.addEventListener('online',accQueue);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)accQueue();});
-(function(){const g=$('#gzMail');if(g){const m='tcimen.jo'+'@'+'gmail.com';g.innerHTML='<a href="mailto:'+m+'">'+m+'</a>';}})();
+(function(){const g=$('#gzMail');if(g){const m='iletisim'+'@'+'tumerkancimen.com';g.innerHTML='<a href="mailto:'+m+'">'+m+'</a>';}})();
 /*__TEST__*/
 checkBadges(true);
 lbHashLogin();

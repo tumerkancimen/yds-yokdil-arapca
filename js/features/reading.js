@@ -4,13 +4,14 @@
 (function(){'use strict';
   const Y=window.YDS;if(!Y)return;
   const esc=Y.esc,LET=['A','B','C','D','E'];
-  const LABEL={okuma:'Özgün, YDS tarzı hazırlanmış parça',haber:'Haber üslubunda özgün metin (gerçek haber değildir)'};
-  const TIPAD={okuma:'Okuma',haber:'Haber üslubu'};
+  const LABEL={okuma:'Özgün, YDS tarzı hazırlanmış parça',haber:'Haber üslubunda özgün metin (gerçek haber değildir)',modern:'Özgün, yapay zekâ destekli hazırlanmış modern metin'};
+  const TIPAD={okuma:'Okuma',haber:'Haber üslubu',modern:'Modern metin'};
   const LVS=['A2','B1','B2','C1'];
   let fLv='all',fTip='all';      // liste süzgeçleri
   let cur=null,pos=0,ans=null,sess=[]; // açık parça, soru sırası, o sorunun cevabı, oturum sonuçları
   let trOpen=new Set(); // Türkçesi açık cümleler (parça içi indeks)
   const SPLIT=/(?<=[^.][.؟!])\s+/;
+  const isRead=p=>!!p&&(!Array.isArray(p.q)||!p.q.length); // sorusuz metin (tip 'modern')
 
   function injectCss(){
     if(document.getElementById('rd-css'))return;
@@ -49,7 +50,13 @@
 #readBox .rd-dots i.ok{background:var(--ok)}
 #readBox .rd-dots i.bad{background:var(--bad)}
 #readBox .rd-btns{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
-@media (max-width:420px){#readBox .rd-text .ar{font-size:1.2em}}
+#readBox .rd-modern .rd-title{font-size:1.75rem;line-height:2.2;margin:6px 0 2px}
+#readBox .rd-modern .rd-text{padding:14px 16px}
+#readBox .rd-modern .rd-text .ar{font-size:1.5em;line-height:2.45;margin:0 0 12px;padding-top:.15em;overflow:visible}
+#readBox .rd-modern .rd-text .ar:last-child{margin-bottom:0}
+#readBox .rd-modern .rd-text .sent{padding:.12em 0}
+#readBox .rd-src{font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5;word-break:break-word}
+@media (max-width:420px){#readBox .rd-text .ar{font-size:1.2em}#readBox .rd-modern .rd-text .ar{font-size:1.38em}}
 `;
     document.head.appendChild(s);
   }
@@ -68,12 +75,13 @@
     const list=all.filter(p=>(fLv==='all'||p.lv===fLv)&&(fTip==='all'||p.tip===fTip));
     const tot=all.reduce((a,p)=>{const s=stat(p);a.ok+=s.ok;a.done+=s.done;a.n+=s.n;return a;},{ok:0,done:0,n:0});
     const chip=(k,cur_,txt,attr)=>`<button class="chip${cur_===k?' on':''}" data-${attr}="${k}">${txt}</button>`;
-    b.innerHTML=`<p class="lead">Seviyeli özgün parçalar: her parça için 4 soru ve Türkçe çözüm. Şu ana kadar ${tot.done}/${tot.n} soru cevaplandı, ${tot.ok} doğru.</p>
+    b.innerHTML=`<p class="lead">Seviyeli özgün parçalar: okuma ve haber üslubu parçalarında 4 soru ve Türkçe çözüm vardır; modern metinler yalnızca okumak içindir. Şu ana kadar ${tot.done}/${tot.n} soru cevaplandı, ${tot.ok} doğru.</p>
     <div class="chips">${chip('all',fLv,'Tümü','lv')}${LVS.map(l=>chip(l,fLv,l,'lv')).join('')}</div>
-    <div class="chips">${chip('all',fTip,'Tümü','tip')}${chip('okuma',fTip,'Okuma','tip')}${chip('haber',fTip,'Haber üslubu','tip')}</div>
+    <div class="chips">${chip('all',fTip,'Tümü','tip')}${chip('okuma',fTip,'Okuma','tip')}${chip('haber',fTip,'Haber üslubu','tip')}${chip('modern',fTip,'Modern metin','tip')}</div>
     ${list.length?list.map(p=>{const s=stat(p);
-      const stx=s.done===0?'Çözülmedi':(s.done<s.n?`${s.ok}/${s.n} doğru (${s.done} soru yapıldı)`:`${s.ok}/${s.n} doğru`);
-      const cls=s.done===0?'':(s.done<s.n?'part':'ok');
+      const rd=isRead(p);
+      const stx=rd?'Metin':s.done===0?'Çözülmedi':(s.done<s.n?`${s.ok}/${s.n} doğru (${s.done} soru yapıldı)`:`${s.ok}/${s.n} doğru`);
+      const cls=rd?'':s.done===0?'':(s.done<s.n?'part':'ok');
       return `<button class="rd-card" data-id="${esc(p.id)}"><span class="rd-t ar">${esc(p.t)}</span><span class="rd-meta"><span class="pill gold">${esc(p.lv)}</span><span class="pill">${esc(TIPAD[p.tip]||p.tip)}</span><span class="rd-st ${cls}">${stx}</span></span></button>`;}).join(''):'<div class="card empty">Bu süzgeçle eşleşen parça yok.</div>'}`;
     b.querySelectorAll('[data-lv]').forEach(x=>x.onclick=()=>{fLv=x.dataset.lv;renderList();});
     b.querySelectorAll('[data-tip]').forEach(x=>x.onclick=()=>{fTip=x.dataset.tip;renderList();});
@@ -85,13 +93,20 @@
     const p=data().find(x=>x.id===id);if(!p)return;
     cur=p;pos=0;ans=null;sess=[];trOpen=new Set();renderQ();top();
   }
+  function kaynakHtml(p){
+    const k=p&&p.kaynak;if(!k||typeof k!=='object'||!k.ad)return '';
+    const meta=[k.ad,k.tarih].filter(Boolean).map(esc).join(', ');
+    const u=/^https?:\/\//i.test(String(k.url||''))?String(k.url):'';
+    return `<div class="rd-src">Kaynak: ${meta}${u?`<br><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`:''}</div>`;
+  }
   function passageHtml(p){
-    return `<div class="rd-head"><button class="btn ghost" id="rdBack">‹ Liste</button><span class="small muted">${pos<p.q.length?`Soru ${pos+1} / ${p.q.length}`:'Özet'}</span></div>
-    <div class="card"><div class="rd-meta"><span class="pill gold">${esc(p.lv)}</span><span class="pill">${esc(TIPAD[p.tip]||p.tip)}</span></div>
+    const rd=isRead(p);
+    return `<div class="rd-head"><button class="btn ghost" id="rdBack">‹ Liste</button>${rd?'':`<span class="small muted">${pos<p.q.length?`Soru ${pos+1} / ${p.q.length}`:'Özet'}</span>`}</div>
+    <div class="card${rd?' rd-modern':''}"><div class="rd-meta"><span class="pill gold">${esc(p.lv)}</span><span class="pill">${esc(TIPAD[p.tip]||p.tip)}</span></div>
     <h3 class="rd-title ar" style="font-size:1.4rem">${esc(p.t)}</h3>
     <div class="rd-label">${esc(LABEL[p.tip]||LABEL.okuma)}</div>
     ${p.tr?'<button class="btn ghost rd-trbtn" id="rdTrAll" type="button"></button>':''}
-    <div class="rd-text" id="rdText">${textHtml(p)}</div>`;
+    <div class="rd-text" id="rdText">${textHtml(p)}</div>${kaynakHtml(p)}`;
   }
   /* Cümle bölme kuralı R.js'teki tr dizisiyle bire bir aynı olmalı. tr yoksa/sayı tutmuyorsa özellik kapalı. */
   function trOk(p){
@@ -132,8 +147,21 @@
     });
     if(bt){bt.onclick=()=>{const on=trOpen.size<cur.tr.length;cur.tr.forEach((_,i)=>setSent(i,on));syncTrBtn();};syncTrBtn();}
   }
+  /* Sorusuz metin: başlık, etiket, Arapça metin (cümleye dokununca Türkçe), kaynak (varsa), alt düğmeler. */
+  function renderText(){
+    const b=box(),p=cur;if(!b||!p)return;
+    const pool=data().filter(x=>isRead(x)&&(fLv==='all'||x.lv===fLv));
+    const ix=pool.findIndex(x=>x.id===p.id),nx=ix>=0&&ix<pool.length-1?pool[ix+1]:null;
+    b.innerHTML=passageHtml(p)+`
+    <div class="rd-btns"><button class="btn ghost" id="rdList">Listeye dön</button>${nx?'<button class="btn" id="rdNx">Sonraki metin</button>':''}</div></div>`;
+    document.getElementById('rdBack').onclick=renderList;
+    document.getElementById('rdList').onclick=()=>{renderList();top();};
+    const nb=document.getElementById('rdNx');if(nb)nb.onclick=()=>openPassage(nx.id);
+    bindTr();
+  }
   function renderQ(){
     const b=box(),p=cur;if(!b||!p)return;
+    if(isRead(p)){renderText();return;}
     if(pos>=p.q.length){renderSummary();return;}
     const q=p.q[pos];ans=null;
     b.innerHTML=passageHtml(p)+`
@@ -180,7 +208,7 @@
   }
 
   Y.hooks=Y.hooks||{};
-  Y.hooks.okuma=function(){injectCss();if(cur&&box()&&box().querySelector('.rd-opt,.rd-sum')){return;}renderList();};
+  Y.hooks.okuma=function(){injectCss();if(cur&&box()&&box().querySelector('.rd-opt,.rd-sum,.rd-modern')){return;}renderList();};
   /* #okuma ile doğrudan açılışta app.js route'u bu dosya ve R.js yüklenmeden çalışır; her şey yüklendikten sonra bir kez çiz. */
   window.addEventListener('load',()=>{if((location.hash||'')==='#okuma'&&box()&&!box().firstChild)Y.hooks.okuma();});
 })();

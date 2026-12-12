@@ -1,4 +1,4 @@
-(function(){var u='tcimen.jo',d='gmail.com',m=u+'@'+d,s='Aibic YDS Arapça – Görüş ve Öneri',$=function(i){return document.getElementById(i)};
+(function(){var u='iletisim',d='tumerkancimen.com',m=u+'@'+d,s='Aibic YDS Arapça – Görüş ve Öneri',$=function(i){return document.getElementById(i)};
 var o=$('fbOpts');if(!o)return;$('fbAddr').textContent=m;
 $('fbGmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(m)+'&su='+encodeURIComponent(s);
 $('fbApp').href='mailto:'+m+'?subject='+encodeURIComponent(s);

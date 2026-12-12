@@ -1105,5 +1105,137 @@
     ]
    }
   ]
+ },
+ {
+  "id": "r13",
+  "lv": "C1",
+  "tip": "modern",
+  "t": "الْمِسَاحَاتُ الْخَضْرَاءُ فِي الْمُدُنِ",
+  "p": "تُعَدُّ الْمِسَاحَاتُ الْخَضْرَاءُ مِنَ الْعَنَاصِرِ الْأَسَاسِيَّةِ فِي تَخْطِيطِ الْمُدُنِ الْحَدِيثَةِ، وَيُقْصَدُ بِهَا الْحَدَائِقُ الْعَامَّةُ وَالْمُتَنَزَّهَاتُ، وَالْأَشْجَارُ الْمُصْطَفَّةُ عَلَى جَانِبَيِ الطُّرُقِ، وَالْمِسَاحَاتُ الْمَزْرُوعَةُ دَاخِلَ الْأَحْيَاءِ السَّكَنِيَّةِ. وَقَدْ أَدْرَكَ الْمُخَطِّطُونَ أَنَّ الْمَدِينَةَ لَا تَقُومُ بِالْمَبَانِي وَالطُّرُقِ وَحْدَهَا، بَلْ تَحْتَاجُ كَذَلِكَ إِلَى أَمَاكِنَ يَلْتَقِي فِيهَا النَّاسُ وَيَسْتَرِيحُونَ.\nوَلِلْمِسَاحَاتِ الْخَضْرَاءِ فَوَائِدُ بِيئِيَّةٌ وَاضِحَةٌ، فَالنَّبَاتَاتُ تَمْتَصُّ ثَانِيَ أَكْسِيدِ الْكَرْبُونِ وَتُطْلِقُ الْأُكْسِجِينَ، وَالْأَشْجَارُ الْكَثِيفَةُ تُوَفِّرُ الظِّلَّ فَتُخَفِّفُ مِنْ حَرَارَةِ الصَّيْفِ. كَمَا أَنَّ التُّرْبَةَ الْمَكْشُوفَةَ تَمْتَصُّ مِيَاهَ الْأَمْطَارِ، وَيُقَلِّلُ ذَلِكَ مِنْ خَطَرِ تَجَمُّعِ الْمِيَاهِ فِي الشَّوَارِعِ. وَتُسَاهِمُ هَذِهِ الْمَسَاحَاتُ أَيْضًا فِي تَلْطِيفِ الْجَوِّ دَاخِلَ الْمَدِينَةِ.\nوَلَا تَقِلُّ الْفَوَائِدُ الصِّحِّيَّةُ وَالِاجْتِمَاعِيَّةُ أَهَمِّيَّةً عَنْ ذَلِكَ. فَالْحَدَائِقُ تُشَجِّعُ النَّاسَ عَلَى الْمَشْيِ وَمُمَارَسَةِ الرِّيَاضَةِ، وَتَمْنَحُ الْأَطْفَالَ مَكَانًا آمِنًا لِلَّعِبِ، وَتُتِيحُ لِلْجِيرَانِ فُرْصَةً لِلتَّعَارُفِ وَالتَّوَاصُلِ. وَيَرَى كَثِيرٌ مِنَ الْبَاحِثِينَ أَنَّ التَّعَرُّضَ لِلطَّبِيعَةِ يُخَفِّفُ مِنَ التَّوَتُّرِ وَيُحَسِّنُ الْمِزَاجَ.\nوَمَعَ ذَلِكَ تُوَاجِهُ الْمُدُنُ الْكَبِيرَةُ صُعُوبَةً فِي الْمُحَافَظَةِ عَلَى هَذِهِ الْمَسَاحَاتِ، لِأَنَّ ارْتِفَاعَ أَسْعَارِ الْأَرَاضِي وَالتَّوَسُّعَ الْعُمْرَانِيَّ يَدْفَعَانِ إِلَى الْبِنَاءِ عَلَى حِسَابِهَا. وَلِذَلِكَ يُنْصَحُ بِتَخْصِيصِ نِسْبَةٍ مِنَ الْأَرْضِ لِلْحَدَائِقِ عِنْدَ وَضْعِ الْخُطَطِ الْعُمْرَانِيَّةِ، وَبِزِرَاعَةِ الْأَسْطُحِ وَالْجُدْرَانِ حَيْثُ يَضِيقُ الْمَكَانُ. وَهَكَذَا تَصِيرُ الْمَدِينَةُ أَكْثَرَ جَمَالًا وَصِحَّةً وَقُدْرَةً عَلَى احْتِضَانِ سُكَّانِهَا.",
+  "tr": [
+   "Yeşil alanlar, modern şehirlerin planlanmasında temel unsurlardan sayılır; bunlarla kamu parkları ve gezinti alanları, yolların iki yanına dizilmiş ağaçlar ve yerleşim mahallelerinin içindeki ekili alanlar kastedilir.",
+   "Planlamacılar, bir şehrin yalnızca binalar ve yollarla ayakta durmadığını, insanların buluşup dinlenebileceği yerlere de ihtiyaç duyduğunu fark etmişlerdir.",
+   "Yeşil alanların çevresel yararları açıktır; bitkiler karbondioksiti emer ve oksijen salar, gür ağaçlar da gölge sağlayarak yaz sıcağını azaltır.",
+   "Ayrıca açıkta kalan toprak yağmur sularını emer ve bu, sokaklarda suyun birikme riskini azaltır.",
+   "Bu alanlar aynı zamanda şehrin içindeki havanın yumuşamasına katkıda bulunur.",
+   "Sağlık ve toplumsal yararlar da bunlardan önem bakımından geri kalmaz.",
+   "Parklar insanları yürüyüşe ve spor yapmaya teşvik eder, çocuklara oyun için güvenli bir yer sunar, komşulara da tanışma ve görüşme fırsatı verir.",
+   "Birçok araştırmacı, doğayla temas etmenin gerginliği azalttığını ve ruh halini iyileştirdiğini düşünür.",
+   "Bununla birlikte büyük şehirler bu alanları korumakta zorlanır; çünkü arazi fiyatlarının yükselmesi ve kentsel yayılma, onların aleyhine inşaat yapılmasına yol açar.",
+   "Bu yüzden imar planları yapılırken arazinin bir bölümünün parklara ayrılması, yerin dar olduğu yerlerde ise çatıların ve duvarların bitkilendirilmesi tavsiye edilir.",
+   "Böylece şehir daha güzel, daha sağlıklı ve sakinlerini kucaklamaya daha yetkin hale gelir."
+  ],
+  "q": []
+ },
+ {
+  "id": "r14",
+  "lv": "C1",
+  "tip": "modern",
+  "t": "التَّعْلِيمُ عَنْ بُعْدٍ: الْمَزَايَا وَالتَّحَدِّيَاتُ",
+  "p": "ظَهَرَ التَّعْلِيمُ عَنْ بُعْدٍ لِيُتِيحَ لِلطَّلَبَةِ مُتَابَعَةَ دُرُوسِهِمْ عَبْرَ الْإِنْتَرْنِتِ دُونَ الْحُضُورِ إِلَى الْقَاعَاتِ الدِّرَاسِيَّةِ. وَقَدِ ازْدَادَ الِاعْتِمَادُ عَلَيْهِ فِي السَّنَوَاتِ الْأَخِيرَةِ فِي كَثِيرٍ مِنَ الْجَامِعَاتِ وَالْمَدَارِسِ، وَصَارَ جُزْءًا مِنَ الْحَيَاةِ التَّعْلِيمِيَّةِ فِي بُلْدَانٍ عَدِيدَةٍ.\nوَمِنْ أَهَمِّ مَزَايَاهُ الْمُرُونَةُ فِي الْوَقْتِ وَالْمَكَانِ، إِذْ يَسْتَطِيعُ الطَّالِبُ أَنْ يَتَعَلَّمَ مِنْ بَيْتِهِ وَيُعِيدَ مُشَاهَدَةَ الدَّرْسِ الْمُسَجَّلِ كُلَّمَا احْتَاجَ إِلَى ذَلِكَ. كَمَا يُوَفِّرُ عَلَى الْمُتَعَلِّمِينَ مَشَقَّةَ التَّنَقُّلِ وَنَفَقَاتِهِ، وَيُتِيحُ لِمَنْ يَسْكُنُ بَعِيدًا عَنِ الْمُؤَسَّسَاتِ التَّعْلِيمِيَّةِ فُرْصَةَ الدِّرَاسَةِ. وَتَتَنَوَّعُ الْمَوَادُّ الْمُتَاحَةُ عَلَى الشَّبَكَةِ بَيْنَ مَقَاطِعَ مَرْئِيَّةٍ وَكُتُبٍ رَقْمِيَّةٍ وَتَمَارِينَ تَفَاعُلِيَّةٍ.\nغَيْرَ أَنَّ هَذَا النَّوْعَ مِنَ التَّعْلِيمِ يَصْطَدِمُ بِتَحَدِّيَاتٍ لَا يُمْكِنُ تَجَاهُلُهَا. فَالطَّالِبُ يَحْتَاجُ إِلَى جِهَازٍ مُنَاسِبٍ وَاتِّصَالٍ جَيِّدٍ بِالشَّبَكَةِ، وَلَيْسَ هَذَا مُتَوَفِّرًا لِلْجَمِيعِ. وَقَدْ يَشْعُرُ بَعْضُ الدَّارِسِينَ بِالْعُزْلَةِ وَقِلَّةِ التَّفَاعُلِ مَعَ زُمَلَائِهِمْ وَمُعَلِّمِيهِمْ. وَيَتَطَلَّبُ النَّجَاحُ فِيهِ قَدْرًا كَبِيرًا مِنَ الِانْضِبَاطِ الذَّاتِيِّ وَتَنْظِيمِ الْوَقْتِ، إِذْ لَا يُوجَدُ مَنْ يُرَاقِبُ الطَّالِبَ بِصُورَةٍ مُبَاشِرَةٍ.\nوَلِهَذَا يَرَى كَثِيرٌ مِنَ الْمُرَبِّينَ أَنَّ أَفْضَلَ صُورَةٍ لِلتَّعْلِيمِ عَنْ بُعْدٍ هِيَ الَّتِي تَجْمَعُ بَيْنَ الدُّرُوسِ الْمُسَجَّلَةِ وَاللِّقَاءَاتِ الْمُبَاشِرَةِ الَّتِي يَسْأَلُ فِيهَا الطَّالِبُ وَيُنَاقِشُ. وَمَعَ تَطَوُّرِ الْأَدَوَاتِ الرَّقْمِيَّةِ يَبْقَى دَوْرُ الْمُعَلِّمِ أَسَاسِيًّا فِي التَّوْجِيهِ وَالتَّشْجِيعِ.",
+  "tr": [
+   "Uzaktan eğitim, öğrencilerin derslerini internet üzerinden, sınıflara gitmeden takip edebilmesi için ortaya çıkmıştır.",
+   "Son yıllarda birçok üniversitede ve okulda ona dayanma artmış, birçok ülkede eğitim hayatının bir parçası haline gelmiştir.",
+   "Başlıca yararlarından biri zaman ve mekânda esnekliktir; zira öğrenci evinden öğrenebilir ve gerek duyduğunda kayıtlı dersi yeniden izleyebilir.",
+   "Ayrıca öğrencileri ulaşım zahmetinden ve masraflarından kurtarır, eğitim kurumlarından uzakta oturanlara öğrenim görme imkânı verir.",
+   "Ağda bulunan materyaller görüntülü kayıtlar, dijital kitaplar ve etkileşimli alıştırmalar olarak çeşitlenir.",
+   "Ne var ki bu tür eğitim, göz ardı edilemeyecek güçlüklerle karşılaşır.",
+   "Öğrencinin uygun bir cihaza ve ağa iyi bir bağlantıya ihtiyacı vardır; bu da herkes için mevcut değildir.",
+   "Bazı öğrenciler, arkadaşları ve öğretmenleriyle etkileşimin azlığı yüzünden yalnızlık hissedebilir.",
+   "Onda başarılı olmak büyük ölçüde öz disiplin ve zaman yönetimi gerektirir; çünkü öğrenciyi doğrudan denetleyen kimse yoktur.",
+   "Bu nedenle birçok eğitimci, uzaktan eğitimin en iyi biçiminin, kayıtlı dersler ile öğrencinin soru sorup tartışabildiği canlı görüşmeleri bir araya getiren biçim olduğunu düşünür.",
+   "Dijital araçlar geliştikçe öğretmenin rolü, yönlendirme ve cesaretlendirme bakımından temel olmaya devam eder."
+  ],
+  "q": []
+ },
+ {
+  "id": "r15",
+  "lv": "C1",
+  "tip": "modern",
+  "t": "الْمَكْتَبَاتُ فِي الْحَضَارَةِ الْإِسْلَامِيَّةِ",
+  "p": "كَانَتِ الْمَكْتَبَاتُ فِي الْحَضَارَةِ الْإِسْلَامِيَّةِ مِنْ أَبْرَزِ مَظَاهِرِ الِاهْتِمَامِ بِالْعِلْمِ وَالْمَعْرِفَةِ. فَلَمْ تَكُنْ مُجَرَّدَ أَمَاكِنَ لِحِفْظِ الْكُتُبِ، بَلْ كَانَتْ مَرَاكِزَ لِلْقِرَاءَةِ وَالنَّسْخِ وَالْمُنَاقَشَةِ وَلِقَاءِ الْعُلَمَاءِ. وَقَدْ وُجِدَتْ مِنْهَا أَنْوَاعٌ مُتَعَدِّدَةٌ، فَبَعْضُهَا كَانَ مُلْحَقًا بِالْمَسَاجِدِ وَالْمَدَارِسِ، وَبَعْضُهَا الْآخَرُ أَقَامَهُ الْخُلَفَاءُ وَالْأُمَرَاءُ فِي قُصُورِهِمْ، وَجَمَعَ كَثِيرٌ مِنَ الْعُلَمَاءِ كُتُبًا كَثِيرَةً فِي بُيُوتِهِمْ.\nوَكَانَ لِلْوَرَّاقِينَ دَوْرٌ مُهِمٌّ فِي إِثْرَاءِ هَذِهِ الْمَكْتَبَاتِ، فَقَدْ كَانُوا يَنْسَخُونَ الْكُتُبَ وَيَبِيعُونَهَا وَيُصَحِّحُونَ نُسَخَهَا. وَسَاعَدَ انْتِشَارُ صِنَاعَةِ الْوَرَقِ عَلَى تَيْسِيرِ تَدَاوُلِ الْكُتُبِ بَيْنَ النَّاسِ. وَقَدْ تُرْجِمَتْ إِلَى الْعَرَبِيَّةِ كُتُبٌ كَثِيرَةٌ مِنْ لُغَاتٍ أُخْرَى، فَأَصْبَحَتِ الْمَكْتَبَاتُ مَكَانًا يَجْتَمِعُ فِيهِ تُرَاثُ أُمَمٍ مُخْتَلِفَةٍ.\nوَكَانَ الْقَارِئُ يَجِدُ فِيهَا كُتُبًا فِي الدِّينِ وَاللُّغَةِ وَالطِّبِّ وَالْفَلَكِ وَغَيْرِهَا مِنَ الْعُلُومِ. وَكَانَ بَعْضُهَا يَضُمُّ فَهَارِسَ تُنَظِّمُ الْكُتُبَ بِحَسَبِ مَوْضُوعَاتِهَا، وَيَتَوَلَّى أَمْرَهَا خَازِنٌ يُشْرِفُ عَلَى شُؤُونِهَا وَيُعِينُ الْقُرَّاءَ. وَكَانَتِ الْأَوْقَافُ تُسْهِمُ فِي تَمْوِيلِ كَثِيرٍ مِنْهَا، فَيَسْتَفِيدُ مِنْهَا الطُّلَّابُ وَالْبَاحِثُونَ.\nوَاشْتُهِرَتْ مُدُنٌ كَثِيرَةٌ فِي الْعَالَمِ الْإِسْلَامِيِّ بِمَكْتَبَاتِهَا، وَمِنْهَا بَغْدَادُ وَقُرْطُبَةُ وَالْقَاهِرَةُ. وَكَانَتْ هَذِهِ الْمَكْتَبَاتُ تُعِينُ الطَّالِبَ وَالْأَدِيبَ وَالْفَقِيهَ عَلَى الْبَحْثِ وَالتَّأْلِيفِ. وَلَا يَزَالُ كَثِيرٌ مِنَ الْمَخْطُوطَاتِ الَّتِي كُتِبَتْ فِي تِلْكَ الْعُصُورِ مَحْفُوظًا فِي مَكْتَبَاتٍ حَوْلَ الْعَالَمِ إِلَى يَوْمِنَا هَذَا. وَهَكَذَا أَدَّتِ الْمَكْتَبَاتُ دَوْرًا كَبِيرًا فِي حِفْظِ الْمَعَارِفِ وَنَقْلِهَا مِنْ جِيلٍ إِلَى جِيلٍ.",
+  "tr": [
+   "İslam medeniyetindeki kütüphaneler, ilme ve bilgiye gösterilen ilginin en belirgin görünümlerinden biriydi.",
+   "Onlar yalnızca kitapların saklandığı yerler değil, okuma, istinsah, tartışma ve âlimlerle buluşma merkezleriydi.",
+   "Bunların çeşitli türleri vardı; kimi mescitlere ve medreselere bağlıydı, kimini halifeler ve emirler saraylarında kurmuştu, birçok âlim de evlerinde çok sayıda kitap toplamıştı.",
+   "Verrâkların bu kütüphanelerin zenginleşmesinde önemli bir rolü vardı; çünkü kitapları istinsah eder, satar ve nüshalarını tashih ederlerdi.",
+   "Kâğıt üretiminin yaygınlaşması da kitapların insanlar arasında dolaşımını kolaylaştırdı.",
+   "Başka dillerden Arapçaya çok sayıda kitap çevrildi; böylece kütüphaneler, farklı milletlerin mirasının bir araya geldiği yer oldu.",
+   "Okur orada din, dil, tıp, astronomi ve diğer ilimlere dair kitaplar bulurdu.",
+   "Bazılarında kitapları konularına göre düzenleyen fihristler bulunurdu; işlerini ise kütüphanenin işleyişini gözeten ve okurlara yardım eden bir hâzin yürütürdü.",
+   "Vakıflar, birçoğunun finansmanına katkıda bulunurdu; böylece öğrenciler ve araştırmacılar onlardan yararlanırdı.",
+   "İslam dünyasında birçok şehir kütüphaneleriyle ünlendi; Bağdat, Kurtuba ve Kahire bunlar arasındadır.",
+   "Bu kütüphaneler öğrenciye, edibe ve fakihe araştırma ve telif işlerinde yardımcı olurdu.",
+   "Bu çağlarda yazılmış el yazmalarının birçoğu bugün de dünyanın dört bir yanındaki kütüphanelerde korunmaktadır.",
+   "Böylece kütüphaneler, bilgilerin korunmasında ve kuşaktan kuşağa aktarılmasında büyük bir rol oynadı."
+  ],
+  "q": []
+ },
+ {
+  "id": "r16",
+  "lv": "C1",
+  "tip": "modern",
+  "t": "الْخَوَارِزْمِيُّ وَدَوْرُهُ فِي تَطَوُّرِ الرِّيَاضِيَّاتِ",
+  "p": "يُعَدُّ مُحَمَّدُ بْنُ مُوسَى الْخَوَارِزْمِيُّ مِنْ أَشْهَرِ الْعُلَمَاءِ الَّذِينَ أَسْهَمُوا فِي تَطَوُّرِ الرِّيَاضِيَّاتِ. عَمِلَ فِي مَدِينَةِ بَغْدَادَ خِلَالَ الْقَرْنِ التَّاسِعِ الْمِيلَادِيِّ، وَكَانَتْ هَذِهِ الْمَدِينَةُ آنَذَاكَ مَرْكَزًا مُهِمًّا لِلْعِلْمِ وَالتَّرْجَمَةِ. وَكَتَبَ فِي الْحِسَابِ وَالْجَبْرِ وَالْفَلَكِ وَالْجُغْرَافِيَا، فَكَانَ عَالِمًا مُتَعَدِّدَ الِاهْتِمَامَاتِ.\nوَأَشْهَرُ مُؤَلَّفَاتِهِ كِتَابٌ يَتَنَاوَلُ حَلَّ الْمُعَادَلَاتِ بِطَرِيقَةٍ مُنَظَّمَةٍ، وَيَحْمِلُ فِي عُنْوَانِهِ كَلِمَةَ «الْجَبْرِ». وَمِنْ هَذِهِ الْكَلِمَةِ انْتَقَلَ اسْمُ الْجَبْرِ إِلَى لُغَاتٍ كَثِيرَةٍ، فَأَصْبَحَ اسْمًا لِفَرْعٍ كَامِلٍ مِنْ فُرُوعِ الرِّيَاضِيَّاتِ. وَقَدْ قَصَدَ بِهِ أَنْ يَكُونَ نَافِعًا فِي شُؤُونِ النَّاسِ الْيَوْمِيَّةِ، كَالْمِيرَاثِ وَالتِّجَارَةِ. وَيَتَمَيَّزُ الْكِتَابُ بِأَنَّهُ يَشْرَحُ الْخُطُوَاتِ شَرْحًا وَاضِحًا، وَلِذَلِكَ بَقِيَ مَرْجِعًا لِلدَّارِسِينَ زَمَنًا طَوِيلًا.\nوَلِلْخَوَارِزْمِيِّ أَيْضًا مُؤَلَّفٌ فِي الْحِسَابِ شَرَحَ فِيهِ طَرِيقَةَ إِجْرَاءِ الْعَمَلِيَّاتِ الْحِسَابِيَّةِ بِالْأَرْقَامِ الْهِنْدِيَّةِ. ثُمَّ تُرْجِمَ هَذَا الْمُؤَلَّفُ إِلَى اللَّاتِينِيَّةِ، فَأَسْهَمَ فِي انْتِشَارِ هَذِهِ الْأَرْقَامِ فِي أُورُوبَّا. وَمِنِ اسْمِهِ أُخِذَتْ كَلِمَةُ «الْخَوَارِزْمِيَّةِ»، وَهِيَ تَعْنِي فِي عِلْمِ الْحَاسُوبِ سِلْسِلَةً مُنَظَّمَةً مِنَ الْخُطُوَاتِ لِحَلِّ مَسْأَلَةٍ مَا.\nوَهَكَذَا يَتَبَيَّنُ أَنَّ أَثَرَ الْخَوَارِزْمِيِّ لَا يَقْتَصِرُ عَلَى عَصْرِهِ، بَلْ يَمْتَدُّ إِلَى الْعُلُومِ الْحَدِيثَةِ الَّتِي تَعْتَمِدُ عَلَى الْجَبْرِ وَالْحِسَابِ. وَلِذَلِكَ يُذْكَرُ اسْمُهُ فِي كُتُبِ تَارِيخِ الْعُلُومِ بِوَصْفِهِ وَاحِدًا مِنْ أَبْرَزِ عُلَمَاءِ الرِّيَاضِيَّاتِ. وَيَصْعُبُ الْيَوْمَ تَخَيُّلُ الْحَاسُوبِ أَوِ الْهَاتِفِ الذَّكِيِّ دُونَ فِكْرَةِ الْخُطُوَاتِ الْمُنَظَّمَةِ الَّتِي ارْتَبَطَ بِهَا اسْمُهُ.",
+  "tr": [
+   "Muhammed bin Musa el-Hârizmî, matematiğin gelişmesine katkıda bulunan en ünlü âlimler arasında sayılır.",
+   "Miladi dokuzuncu yüzyılda Bağdat şehrinde çalıştı; bu şehir o dönemde ilim ve tercüme için önemli bir merkezdi.",
+   "Hesap, cebir, astronomi ve coğrafya alanlarında eser yazdı; ilgi alanı geniş bir âlimdi.",
+   "Eserlerinin en meşhuru, denklemlerin çözümünü düzenli bir yöntemle ele alan ve başlığında \"cebir\" sözcüğünü taşıyan kitaptır.",
+   "Bu sözcükten cebir adı pek çok dile geçti ve matematiğin bütün bir dalının adı oldu.",
+   "Kitabıyla, miras ve ticaret gibi insanların gündelik işlerinde faydalı olmayı amaçlamıştır.",
+   "Kitap, adımları açık biçimde anlatmasıyla dikkat çeker; bu yüzden uzun süre öğrenenler için bir başvuru kaynağı olarak kalmıştır.",
+   "Hârizmî'nin ayrıca, Hint rakamlarıyla aritmetik işlemlerin nasıl yapılacağını anlattığı bir hesap kitabı da vardır.",
+   "Daha sonra bu eser Latinceye çevrildi ve bu rakamların Avrupa'da yayılmasına katkıda bulundu.",
+   "Adı, «el-Hârizmiyye» sözcüğünün kaynağıdır; bu sözcük bilgisayar biliminde bir sorunu çözmek için izlenen düzenli adımlar dizisini (algoritmayı) ifade eder.",
+   "Böylece Hârizmî'nin etkisinin yalnızca kendi çağıyla sınırlı kalmadığı, cebire ve hesaba dayanan modern bilimlere kadar uzandığı anlaşılır.",
+   "Bu yüzden adı, bilimler tarihi kitaplarında matematiğin en önde gelen âlimlerinden biri olarak anılır.",
+   "Bugün bilgisayarı ya da akıllı telefonu, adının bağlandığı düzenli adımlar fikri olmadan hayal etmek zordur."
+  ],
+  "q": []
+ },
+ {
+  "id": "r17",
+  "lv": "C1",
+  "tip": "modern",
+  "t": "الِاسْتِخْدَامُ الْخَاطِئُ لِلْمُضَادَّاتِ الْحَيَوِيَّةِ",
+  "p": "تُعَدُّ الْمُضَادَّاتُ الْحَيَوِيَّةُ مِنْ أَهَمِّ الْأَدْوِيَةِ الَّتِي عَرَفَهَا الطِّبُّ الْحَدِيثُ، فَقَدْ أَنْقَذَتْ حَيَاةَ أَعْدَادٍ كَبِيرَةٍ مِنَ الْمَرْضَى الْمُصَابِينَ بِالْتِهَابَاتٍ بَكْتِيرِيَّةٍ. وَهِيَ أَدْوِيَةٌ تَعْمَلُ عَلَى قَتْلِ الْبَكْتِيرِيَا أَوْ إِيقَافِ نُمُوِّهَا، وَلَا تُؤَثِّرُ فِي الْفَيْرُوسَاتِ.\nوَمَعَ ذَلِكَ يُسِيءُ كَثِيرٌ مِنَ النَّاسِ اسْتِعْمَالَهَا، فَبَعْضُهُمْ يَتَنَاوَلُهَا عِنْدَ الْإِصَابَةِ بِالزُّكَامِ أَوِ الْإِنْفِلُونْزَا، مَعَ أَنَّ هَذِهِ الْأَمْرَاضَ تَنْتُجُ فِي الْغَالِبِ عَنْ فَيْرُوسَاتٍ لَا تَنْفَعُ مَعَهَا هَذِهِ الْأَدْوِيَةُ. وَيَتْرُكُ آخَرُونَ الْعِلَاجَ قَبْلَ انْتِهَاءِ الْمُدَّةِ الَّتِي حَدَّدَهَا الطَّبِيبُ لِأَنَّهُمْ شَعَرُوا بِالتَّحَسُّنِ. وَقَدْ يَسْتَعْمِلُ بَعْضُهُمْ بَقَايَا دَوَاءٍ سَابِقٍ أَوْ دَوَاءً وَصَفَهُ الطَّبِيبُ لِشَخْصٍ آخَرَ.\nوَيُؤَدِّي سُوءُ الِاسْتِعْمَالِ إِلَى مُشْكِلَةٍ خَطِيرَةٍ تُعْرَفُ بِمُقَاوَمَةِ الْبَكْتِيرِيَا لِلْمُضَادَّاتِ الْحَيَوِيَّةِ. فَحِينَ تَتَعَرَّضُ الْبَكْتِيرِيَا لِلدَّوَاءِ مِرَارًا دُونَ حَاجَةٍ، قَدْ تَكْتَسِبُ قُدْرَةً عَلَى الْبَقَاءِ، فَيَصِيرُ عِلَاجُهَا أَصْعَبَ مُسْتَقْبَلًا. وَيَعْنِي ذَلِكَ أَنَّ الْمُضَادَّاتِ قَدْ تَفْقِدُ فَعَالِيَّتَهَا عِنْدَمَا نَحْتَاجُ إِلَيْهَا حَقًّا.\nوَلِذَلِكَ يُنْصَحُ بِعَدَمِ تَنَاوُلِ هَذِهِ الْأَدْوِيَةِ إِلَّا بِتَوْصِيَةٍ مِنَ الطَّبِيبِ، وَبِإِكْمَالِ الْمُدَّةِ الَّتِي يُحَدِّدُهَا، وَبِالِامْتِنَاعِ عَنْ إِعْطَاءِ الدَّوَاءِ لِشَخْصٍ آخَرَ. وَلَا يَصِحُّ أَنْ يَضْغَطَ الْمَرِيضُ عَلَى الطَّبِيبِ لِيَصِفَ لَهُ مُضَادًّا حَيَوِيًّا إِذَا لَمْ يَرَ الطَّبِيبُ حَاجَةً إِلَى ذَلِكَ. وَإِذَا شَكَّ الْمَرِيضُ فِي حَاجَتِهِ إِلَيْهَا فَعَلَيْهِ أَنْ يَسْأَلَ الطَّبِيبَ أَوِ الصَّيْدَلِيَّ. وَبِذَلِكَ يَحْمِي الْإِنْسَانُ نَفْسَهُ وَيُحَافِظُ عَلَى فَعَالِيَّةِ هَذِهِ الْأَدْوِيَةِ لِلْآخَرِينَ.",
+  "tr": [
+   "Antibiyotikler, modern tıbbın tanıdığı en önemli ilaçlar arasında sayılır; bakteriyel enfeksiyonlara yakalanmış çok sayıda hastanın hayatını kurtarmıştır.",
+   "Bunlar bakterileri öldüren veya büyümesini durduran ilaçlardır; virüsler üzerinde etkili değildir.",
+   "Buna rağmen birçok kişi bunları yanlış kullanır; kimi, nezle ya da grip olduğunda bu ilaçları alır, oysa bu hastalıklar çoğunlukla bu ilaçların fayda etmediği virüslerden kaynaklanır.",
+   "Bazıları da iyileştiklerini hissettikleri için tedaviyi, doktorun belirlediği süre bitmeden bırakır.",
+   "Kimileri de eski bir ilacın artıklarını ya da doktorun başka biri için yazdığı ilacı kullanabilir.",
+   "Yanlış kullanım, bakterilerin antibiyotiklere direnç kazanması olarak bilinen ciddi bir soruna yol açar.",
+   "Bakteriler gereksiz yere defalarca ilaca maruz kaldığında hayatta kalma yeteneği kazanabilir ve bu da onların tedavisini ilerde zorlaştırır.",
+   "Bu, antibiyotiklerin gerçekten ihtiyaç duyduğumuzda etkinliğini yitirebileceği anlamına gelir.",
+   "Bu yüzden bu ilaçların doktor önerisi olmadan alınmaması, doktorun belirlediği sürenin tamamlanması ve ilacın bir başkasına verilmemesi tavsiye edilir.",
+   "Hasta, doktor gerek görmüyorsa ondan antibiyotik yazmasını ısrarla istememelidir.",
+   "Hasta ilaca ihtiyacı olup olmadığından şüphe ediyorsa doktora ya da eczacıya danışmalıdır.",
+   "Böylece insan hem kendini korur hem de bu ilaçların etkinliğini başkaları için muhafaza eder."
+  ],
+  "q": []
+ },
+ {
+  "id": "r18",
+  "lv": "C1",
+  "tip": "modern",
+  "t": "أَهَمِّيَّةُ النَّوْمِ لِلذَّاكِرَةِ",
+  "p": "يَظُنُّ كَثِيرٌ مِنَ النَّاسِ أَنَّ النَّوْمَ مُجَرَّدُ فَتْرَةِ رَاحَةٍ يَتَوَقَّفُ فِيهَا نَشَاطُ الدِّمَاغِ. غَيْرَ أَنَّ الدِّرَاسَاتِ الْحَدِيثَةِ تُبَيِّنُ أَنَّ الدِّمَاغَ يَظَلُّ نَشِيطًا أَثْنَاءَ النَّوْمِ، وَأَنَّهُ يُؤَدِّي فِيهِ أَعْمَالًا مُهِمَّةً تَتَّصِلُ بِالذَّاكِرَةِ وَالتَّعَلُّمِ.\nفَالْمَعْلُومَاتُ الَّتِي نَكْتَسِبُهَا خِلَالَ النَّهَارِ تَكُونُ فِي الْبِدَايَةِ هَشَّةً، وَقَدْ تُنْسَى بِسُرْعَةٍ إِذَا لَمْ تُثَبَّتْ. وَيَرَى الْبَاحِثُونَ أَنَّ النَّوْمَ يُسَاعِدُ الدِّمَاغَ عَلَى تَرْتِيبِ هَذِهِ الْمَعْلُومَاتِ وَرَبْطِهَا بِمَا تَعَلَّمَهُ الْإِنْسَانُ مِنْ قَبْلُ، فَتَصِيرُ أَكْثَرَ ثَبَاتًا فِي الذَّاكِرَةِ. وَتُسَمَّى هَذِهِ الْعَمَلِيَّةُ تَثْبِيتَ الذِّكْرَيَاتِ. وَتُشِيرُ الْأَبْحَاثُ إِلَى أَنَّ لِلنَّوْمِ مَرَاحِلَ مُتَعَاقِبَةً يَخْتَلِفُ فِيهَا نَشَاطُ الدِّمَاغِ مِنْ مَرْحَلَةٍ إِلَى أُخْرَى.\nوَلِهَذَا فَإِنَّ قِلَّةَ النَّوْمِ تَنْعَكِسُ سَلْبًا عَلَى الْأَدَاءِ الدِّرَاسِيِّ وَالْمِهْنِيِّ. فَالشَّخْصُ الَّذِي لَا يَنَامُ كِفَايَتَهُ يَجِدُ صُعُوبَةً فِي التَّرْكِيزِ، وَيَنْسَى الْأَشْيَاءَ بِسُهُولَةٍ، وَيَحْتَاجُ إِلَى وَقْتٍ أَطْوَلَ لِيَتَعَلَّمَ الْمَعْلُومَةَ الْجَدِيدَةَ. وَلَيْسَ الْمَقْصُودُ أَنَّ لَيْلَةً وَاحِدَةً مِنَ السَّهَرِ تَمْحُو كُلَّ مَا تَعَلَّمَهُ الْمَرْءُ، لَكِنَّ الْحِرْمَانَ الْمُتَكَرِّرَ مِنَ النَّوْمِ يُضْعِفُ الْقُدْرَةَ عَلَى التَّذَكُّرِ.\nوَيُسْتَحْسَنُ لِمَنْ يُرِيدُ تَقْوِيَةَ ذَاكِرَتِهِ أَنْ يَحْرِصَ عَلَى عَادَاتٍ بَسِيطَةٍ، مِثْلِ النَّوْمِ وَالِاسْتِيقَاظِ فِي مَوَاعِيدَ مُنْتَظِمَةٍ. وَيَنْبَغِي كَذَلِكَ تَجَنُّبُ الشَّاشَاتِ قَبْلَ النَّوْمِ بِوَقْتٍ كَافٍ، وَالِابْتِعَادُ عَنِ الْمُنَبِّهَاتِ كَالْقَهْوَةِ فِي الْمَسَاءِ. وَهَكَذَا يَسْتَطِيعُ الْإِنْسَانُ أَنْ يَسْتَفِيدَ مِنْ نَوْمِهِ لِيَحْفَظَ مَا تَعَلَّمَهُ وَيَسْتَرْجِعَهُ بِسُهُولَةٍ.",
+  "tr": [
+   "Birçok kişi uykunun, beynin faaliyetinin durduğu salt bir dinlenme dönemi olduğunu sanır.",
+   "Oysa yeni araştırmalar, beynin uyku sırasında etkin kalmaya devam ettiğini ve bu sırada hafıza ve öğrenmeyle ilgili önemli işler yaptığını gösterir.",
+   "Gün boyunca edindiğimiz bilgiler başlangıçta kırılgandır ve pekiştirilmezlerse çabuk unutulabilir.",
+   "Araştırmacılar, uykunun beynin bu bilgileri düzenlemesine ve insanın daha önce öğrendikleriyle ilişkilendirmesine yardımcı olduğunu, böylece bilgilerin hafızada daha kalıcı hale geldiğini düşünür.",
+   "Bu sürece anıların pekiştirilmesi denir.",
+   "Araştırmalar, uykunun art arda gelen evreleri olduğunu ve beynin etkinliğinin bir evreden diğerine değiştiğini gösterir.",
+   "Bu nedenle uykusuzluk, okul ve iş performansını olumsuz etkiler.",
+   "Yeterince uyumayan kişi odaklanmakta güçlük çeker, bir şeyleri kolayca unutur ve yeni bir bilgiyi öğrenmek için daha uzun zamana ihtiyaç duyar.",
+   "Kastedilen şey, bir gecelik uykusuzluğun insanın öğrendiği her şeyi sildiği değildir; ancak tekrarlayan uykusuzluk hatırlama yeteneğini zayıflatır.",
+   "Hafızasını güçlendirmek isteyen kişinin, düzenli saatlerde uyuyup uyanmak gibi basit alışkanlıklara özen göstermesi uygundur.",
+   "Ayrıca uykudan yeterince önce ekranlardan kaçınmak ve akşamları kahve gibi uyarıcılardan uzak durmak gerekir.",
+   "Böylece insan uykusundan yararlanarak öğrendiklerini aklında tutabilir ve kolayca geri çağırabilir."
+  ],
+  "q": []
  }
 ];
