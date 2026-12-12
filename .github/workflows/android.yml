@@ -1,16 +1,22 @@
-name: Android APK
+name: Android APK & AAB
 
 on:
   workflow_dispatch:
+    inputs:
+      create_release:
+        description: 'GitHub Release oluşturulsun mu?'
+        type: boolean
+        default: false
   push:
-    branches: [profesyonel-v2, main]
-    paths-ignore: ['README.md']
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['README.md', '*.md']
 
 permissions:
   contents: write
 
 jobs:
-  apk:
+  android:
     runs-on: ubuntu-latest
     env:
       KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
@@ -26,47 +32,120 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Sürüm bilgisini hazırla
+        id: ver
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          DATE_STR="$(date -u +%Y.%m.%d)"
+          VERSION_NAME="${DATE_STR}-${SHORT_SHA}"
+          VERSION_CODE="$((10000 + GITHUB_RUN_NUMBER))"
+          echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "APP_VERSION=$VERSION_NAME ($VERSION_CODE)"
+
       - run: npm ci
-      - run: npm run prepare:www
+      - run: APP_VERSION="${{ steps.ver.outputs.name }}" npm run prepare:www
       - run: npx cap add android
-      - name: Bildirim izni (POST_NOTIFICATIONS)
+
+      - name: AndroidManifest ve Gradle ayarları (izinler, allowBackup, SDK, sürüm)
         run: |
           M=android/app/src/main/AndroidManifest.xml
-          grep -q 'android.permission.POST_NOTIFICATIONS' "$M" || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n</manifest>#' "$M"
-          grep -n 'POST_NOTIFICATIONS' "$M"
+          grep -q 'android.permission.POST_NOTIFICATIONS' "$M" || \
+            sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n</manifest>#' "$M"
+          if grep -q 'android:allowBackup=' "$M"; then
+            sed -i 's/android:allowBackup="true"/android:allowBackup="false"/g' "$M"
+          else
+            sed -i 's/<application/<application android:allowBackup="false"/' "$M"
+          fi
+
+          G=android/app/build.gradle
+          sed -i "s/versionCode [0-9]\+/versionCode ${{ steps.ver.outputs.code }}/" "$G"
+          sed -i "s/versionName \"[^\"]*\"/versionName \"${{ steps.ver.outputs.name }}\"/" "$G"
+
+          V=android/variables.gradle
+          if [ -f "$V" ]; then
+            sed -i 's/minSdkVersion = [0-9]\+/minSdkVersion = 24/' "$V"
+            sed -i 's/compileSdkVersion = [0-9]\+/compileSdkVersion = 35/' "$V"
+            sed -i 's/targetSdkVersion = [0-9]\+/targetSdkVersion = 35/' "$V"
+          fi
+
+          # Durum çubuğu ve açılış ekranı yeşil arka plan teması
+          STYLES=android/app/src/main/res/values/styles.xml
+          if [ -f "$STYLES" ] && ! grep -q 'statusBarColor' "$STYLES"; then
+            sed -i 's#<item name="colorPrimaryDark">[^<]*</item>#<item name="colorPrimaryDark">\#081a13</item><item name="android:statusBarColor">\#081a13</item><item name="android:navigationBarColor">\#07140f</item>#' "$STYLES"
+          fi
+
       - run: npm run assets
       - run: npx cap sync android
-      - name: Debug APK (anahtar yoksa)
+
+      - name: Debug APK (imza anahtarı yoksa)
         if: env.HAS_KEY != 'true'
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
-      - name: Release APK derle
+
+      - name: Release APK ve AAB derle
         if: env.HAS_KEY == 'true'
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon
-      - name: APK imzala (kalıcı anahtar)
+        run: ./gradlew assembleRelease bundleRelease --no-daemon
+
+      - name: APK ve AAB imzala ve doğrula
         if: env.HAS_KEY == 'true'
         run: |
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aibic.jks"
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          UNSIGNED=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
-          "$BT/zipalign" -f -p 4 "$UNSIGNED" "$RUNNER_TEMP/aligned.apk"
-          "$BT/apksigner" sign --ks "$RUNNER_TEMP/aibic.jks" --ks-key-alias aibic \
+
+          # 1) APK hizalama, imzalama ve doğrulama
+          UNSIGNED_APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          "$BT/zipalign" -f -p 4 "$UNSIGNED_APK" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign \
+            --ks "$RUNNER_TEMP/aibic.jks" --ks-key-alias aibic \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD \
             --out aibic-yds-arapca.apk "$RUNNER_TEMP/aligned.apk"
-          "$BT/apksigner" verify --print-certs aibic-yds-arapca.apk | head -3
+          "$BT/apksigner" verify --verbose --print-certs aibic-yds-arapca.apk | tee apksigner-verify.txt
+
+          # 2) Play Store AAB imzalama ve doğrulama
+          UNSIGNED_AAB=$(ls android/app/build/outputs/bundle/release/*.aab | head -1)
+          cp "$UNSIGNED_AAB" aibic-yds-arapca.aab
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore "$RUNNER_TEMP/aibic.jks" \
+            -storepass:env KEYSTORE_PASSWORD -keypass:env KEYSTORE_PASSWORD \
+            aibic-yds-arapca.aab aibic
+          jarsigner -verify -verbose -certs aibic-yds-arapca.aab | tail -10 | tee aab-verify.txt
+
+          rm -f "$RUNNER_TEMP/aibic.jks"
+
       - name: Debug APK'yı adlandır
         if: env.HAS_KEY != 'true'
         run: cp android/app/build/outputs/apk/debug/app-debug.apk aibic-yds-arapca.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: aibic-yds-arapca-apk
-          path: aibic-yds-arapca.apk
-          if-no-files-found: error
-      - name: GitHub Release (imzalı sürüm)
+          path: |
+            aibic-yds-arapca.apk
+            apksigner-verify.txt
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
         if: env.HAS_KEY == 'true'
+        with:
+          name: aibic-yds-arapca-aab
+          path: |
+            aibic-yds-arapca.aab
+            aab-verify.txt
+          if-no-files-found: error
+
+      - name: GitHub Release (yalnızca v* etiketi veya manuel onayda)
+        if: env.HAS_KEY == 'true' && (startsWith(github.ref, 'refs/tags/v') || inputs.create_release == true)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v$(date -u +%Y%m%d-%H%M)"
-          gh release create "$TAG" aibic-yds-arapca.apk --title "Aibic YDS Arapça $TAG" --notes "İmzalı Android APK. Eski sürümün üzerine kurulabilir." --target "$GITHUB_SHA"
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != v* ]]; then
+            TAG="v$(date -u +%Y%m%d-%H%M)"
+          fi
+          gh release create "$TAG" aibic-yds-arapca.apk aibic-yds-arapca.aab apksigner-verify.txt \
+            --title "Aibic YDS Arapça $TAG" \
+            --notes "İmzalı Android APK ve Google Play AAB paketi (sürüm ${{ steps.ver.outputs.name }}). Eski APK sürümünün üzerine doğrudan kurulabilir." \
+            --target "$GITHUB_SHA"
