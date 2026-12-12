@@ -22,6 +22,11 @@ jobs:
       - run: npm ci
       - run: npm run prepare:www
       - run: npx cap add android
+      - name: Bildirim izni (POST_NOTIFICATIONS)
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.POST_NOTIFICATIONS' "$M" || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n</manifest>#' "$M"
+          grep -n 'POST_NOTIFICATIONS' "$M"
       - run: npm run assets
       - run: npx cap sync android
       - name: APK derle
