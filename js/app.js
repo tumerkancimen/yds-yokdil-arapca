@@ -689,7 +689,7 @@ $('#kSearch').oninput=e=>{kQ=e.target.value;renderKList();};
 $('#kwSearch').oninput=e=>{kwQ=e.target.value;renderKWords();};
 
 /* ---------- yönlendirme ---------- */
-const VIEWS=['ana','sinav','kelime','dilbilgisi','strateji','kalip','banka','alistirma','oyunlar','yanlis','takip','gizlilik'];
+const VIEWS=['ana','sozluk','okuma','sinav','kelime','dilbilgisi','strateji','kalip','banka','alistirma','oyunlar','yanlis','takip','gizlilik'];
 function route(){
   const h=(location.hash||'').slice(1);const v=VIEWS.includes(h)?h:'ana';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
@@ -699,6 +699,7 @@ function route(){
   document.querySelectorAll('#bnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   const mb=$('#moreBtn');if(mb)mb.classList.toggle('on',!main.includes(v));
   if(v==='ana')renderHome();
+  try{const hk=window.YDS&&window.YDS.hooks&&window.YDS.hooks[v];if(hk)hk();}catch(e){console.error(e);}
   if(v==='yanlis')renderWrongs();if(v==='kalip')renderKalip();if(v!=='kalip')kStop();if(v==='oyunlar'&&!curGame)renderGameMenu();if(v!=='oyunlar'){stopTimer();curGame=null;}if(v==='takip'){renderStats();renderPlan();renderExams();}
   const a=document.querySelector(`#tabs a[data-v="${v}"]`);if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'});
 }
@@ -1258,5 +1259,11 @@ checkBadges(true);
 lbHashLogin();
 if(LB_ON()&&acc())setTimeout(syncNow,1200);
 
+/* ---------- dış modüller için küçük API (js/features/*.js) ---------- */
+window.YDS=Object.assign(window.YDS||{},{
+  st,save,esc,toast,$,buzz,today,B,findB,V,KD,KW,
+  mem:()=>mem,
+  hooks:(window.YDS&&window.YDS.hooks)||{}
+});
 renderAll();
 })();

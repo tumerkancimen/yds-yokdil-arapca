@@ -37,6 +37,8 @@
 </header>
 <nav class="tabs"><div class="inner" id="tabs">
   <a href="#ana" data-v="ana">Ana sayfa</a>
+  <a href="#sozluk" data-v="sozluk">Sözlük</a>
+  <a href="#okuma" data-v="okuma">Okuma</a>
   <a href="#sinav" data-v="sinav">Sınav</a>
   <a href="#kelime" data-v="kelime">Kelime &amp; Kalıplar</a>
   <a href="#dilbilgisi" data-v="dilbilgisi">Dil Bilgisi</a>
@@ -53,6 +55,14 @@
 <!-- SINAV -->
 <section class="view" id="v-ana">
   <div id="homeBox"></div>
+</section>
+<section class="view" id="v-sozluk">
+  <h2>Sözlük</h2>
+  <div id="dictBox"></div>
+</section>
+<section class="view" id="v-okuma">
+  <h2>Okuma parçaları</h2>
+  <div id="readBox"></div>
 </section>
 <section class="view" id="v-sinav">
   <h2>Sınavın yapısı</h2>
@@ -217,6 +227,7 @@
   <div class="grid" id="statGrid"></div>
   <div class="card" id="rozetCard"></div>
   <div class="card" id="accCard" style="display:none"></div>
+  <div class="card" id="notifyBox"></div>
   <div class="card" id="lbCard" style="display:none"></div>
   <div class="card">
     <h3>Son 10 gün planı</h3>
@@ -302,7 +313,7 @@
   <div class="sheet-bg" data-close></div>
   <div class="sheet-panel" role="dialog" aria-label="Diğer bölümler">
     <div class="sheet-grip"></div>
-    <a href="#sinav">Sınav</a><a href="#dilbilgisi">Dil Bilgisi</a><a href="#strateji">Stratejiler</a>
+    <a href="#sozluk">Sözlük</a><a href="#okuma">Okuma parçaları</a><a href="#sinav">Sınav</a><a href="#dilbilgisi">Dil Bilgisi</a><a href="#strateji">Stratejiler</a>
     <a href="#kalip">Kalıp Avcısı</a><a href="#alistirma">Alıştırma</a><a href="#yanlis">Yanlış Defteri</a><a href="#gizlilik">Gizlilik</a>
   </div>
 </div>
@@ -317,6 +328,12 @@
 <script src="js/data/KD.js"></script>
 <script src="js/data/KW.js"></script>
 <script src="js/app.js"></script>
+<script src="js/features/dict.js"></script>
+<script src="js/features/tts.js"></script>
+<script src="js/features/gloss.js"></script>
+<script src="js/features/notify.js"></script>
+<script src="js/features/reading.js"></script>
+<script src="js/data/R.js"></script>
 <script data-goatcounter="https://tumerkancimen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="js/sw-register.js"></script>
 <!-- ===== Görsel cila (yalnızca ek; veri ve mantığa dokunmaz) ===== -->
