@@ -67,3 +67,44 @@ nav.tabs{padding-top:env(safe-area-inset-top)}
 /* ---------- Aibic logosu ---------- */
 .brandlogo{width:42px;height:42px;flex:none;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(217,176,106,.45)}
 @media (max-width:560px){.brandlogo{width:36px;height:36px}}
+
+/* ---------- Ana sayfa ---------- */
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font:700 1.55rem/1.1 "Source Serif 4",Georgia,serif;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat b i{font-style:normal;font-size:.8rem;color:var(--muted);font-weight:600}
+.stat span{display:block;margin-top:3px;font-size:.74rem;color:var(--muted)}
+.mpath{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.mp{text-align:center}
+.mp span{display:block;font:700 .95rem "Playfair Display",serif}
+.mp i{display:block;height:6px;border-radius:99px;margin:5px 0 3px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
+.mp small{font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.mp.lock{opacity:.5}.mp.done i{background:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:2px 0 12px}
+.tile{display:flex;flex-direction:column;gap:2px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:transform .12s ease,border-color .15s ease}
+.tile:active{transform:scale(.97)}
+.tile svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.tile b{font:700 1rem "Source Sans 3",sans-serif}
+.tile small{font-size:.78rem;color:var(--muted)}
+
+/* ---------- Alt gezinme ---------- */
+.bnav,.sheet{display:none}
+@media (max-width:720px){
+  nav.tabs{display:none}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  body:not([data-view="ana"]) header.hero{display:none}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -12px rgba(0,0,0,.35)}
+  .bnav a,.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border:0;background:none;color:var(--muted);font:600 .68rem "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer;border-radius:12px;min-width:0}
+  .bnav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .bnav .on{color:var(--accent)}
+  .bnav a.on svg,.bnav button.on svg{stroke-width:2.2}
+  .sheet{display:block;position:fixed;inset:0;z-index:30;visibility:hidden}
+  .sheet:not([hidden]){visibility:visible}
+  .sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .18s}
+  .sheet-panel{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:20px 20px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .2s ease}
+  .sheet.on .sheet-bg{opacity:1}.sheet.on .sheet-panel{transform:none}
+  .sheet-grip{width:40px;height:4px;border-radius:99px;background:var(--line);margin:4px auto 10px}
+  .sheet-panel a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font:600 1rem "Source Sans 3",sans-serif}
+  .sheet-panel a:last-child{border-bottom:0}
+  .toast{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+}
