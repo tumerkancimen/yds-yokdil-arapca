@@ -108,3 +108,34 @@ nav.tabs{padding-top:env(safe-area-inset-top)}
   .sheet-panel a:last-child{border-bottom:0}
   .toast{bottom:calc(86px + env(safe-area-inset-bottom))!important}
 }
+
+/* ---------- Uygulama görünümü (mobil) ---------- */
+@media (max-width:720px){
+  section.view::before{display:none}
+  section.view>h2{font-size:1.45rem;letter-spacing:.06em;margin:6px 0 4px}
+  section.view>h2::after{width:44px;height:2px;margin-top:8px}
+  section.view>.lead{font-size:.95rem;line-height:1.5;color:var(--muted);margin:8px 0 14px}
+  header.hero{padding:30px 16px 26px}
+  header.hero>h1{font-size:clamp(2.1rem,9vw,2.8rem)}
+  header.hero>.sub{font-size:.92rem;margin-top:8px}
+  header.hero>.by{font-size:.78rem}
+  .card{border-radius:18px;padding:14px 15px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 24px -18px rgba(0,0,0,.55)}
+  .card .stat{background:none;border:0;box-shadow:none;border-radius:0;padding:0;margin:2px 0 4px;text-align:start;font-size:2rem}
+  .card .stat+.small{margin-top:0}
+  .tile svg{box-sizing:content-box;width:22px;height:22px;padding:9px;border-radius:13px;background:var(--gold-soft);stroke:var(--gold);margin-bottom:8px}
+  .tile{border-radius:18px;padding:14px 14px 13px}
+  .stat3 .stat{border-radius:18px}
+  section.feedback{margin-top:18px;padding:0 14px}
+  section.feedback .box{padding:16px 16px 14px;border-radius:18px}
+  section.feedback .box::before{display:none}
+  section.feedback h2{font-size:1rem;letter-spacing:.06em;margin:0 0 6px}
+  section.feedback p{font-size:.88rem;line-height:1.45}
+  .brandbar{padding-top:env(safe-area-inset-top)}
+}
+@media (max-width:720px){
+  #statGrid{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+  #statGrid .card{margin:0;padding:12px 13px}
+  #statGrid .card .stat{font-size:1.55rem}
+  #statGrid .card .small{font-size:.78rem}
+}
+@media (max-width:720px){#statGrid{margin-bottom:12px}}
