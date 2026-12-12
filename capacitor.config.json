@@ -1,0 +1,7 @@
+{
+  "appId": "com.aibic.ydsarapca",
+  "appName": "Aibic YDS Arapça",
+  "webDir": "www",
+  "backgroundColor": "#06110e",
+  "android": { "allowMixedContent": false }
+}
