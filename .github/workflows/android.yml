@@ -48,33 +48,11 @@ jobs:
       - run: APP_VERSION="${{ steps.ver.outputs.name }}" npm run prepare:www
       - run: npx cap add android
 
-      - name: AndroidManifest ve Gradle ayarları (izinler, allowBackup, SDK, sürüm)
-        run: |
-          M=android/app/src/main/AndroidManifest.xml
-          grep -q 'android.permission.POST_NOTIFICATIONS' "$M" || \
-            sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n</manifest>#' "$M"
-          if grep -q 'android:allowBackup=' "$M"; then
-            sed -i 's/android:allowBackup="true"/android:allowBackup="false"/g' "$M"
-          else
-            sed -i 's/<application/<application android:allowBackup="false"/' "$M"
-          fi
-
-          G=android/app/build.gradle
-          sed -i "s/versionCode [0-9]\+/versionCode ${{ steps.ver.outputs.code }}/" "$G"
-          sed -i "s/versionName \"[^\"]*\"/versionName \"${{ steps.ver.outputs.name }}\"/" "$G"
-
-          V=android/variables.gradle
-          if [ -f "$V" ]; then
-            sed -i 's/minSdkVersion = [0-9]\+/minSdkVersion = 24/' "$V"
-            sed -i 's/compileSdkVersion = [0-9]\+/compileSdkVersion = 35/' "$V"
-            sed -i 's/targetSdkVersion = [0-9]\+/targetSdkVersion = 35/' "$V"
-          fi
-
-          # Durum çubuğu ve açılış ekranı yeşil arka plan teması
-          STYLES=android/app/src/main/res/values/styles.xml
-          if [ -f "$STYLES" ] && ! grep -q 'statusBarColor' "$STYLES"; then
-            sed -i 's#<item name="colorPrimaryDark">[^<]*</item>#<item name="colorPrimaryDark">\#081a13</item><item name="android:statusBarColor">\#081a13</item><item name="android:navigationBarColor">\#07140f</item>#' "$STYLES"
-          fi
+      - name: AndroidManifest, Gradle ve tema ayarları
+        env:
+          APP_VERSION: ${{ steps.ver.outputs.name }}
+          APP_VERSION_CODE: ${{ steps.ver.outputs.code }}
+        run: node scripts/configure-android.js
 
       - run: npm run assets
       - run: npx cap sync android
