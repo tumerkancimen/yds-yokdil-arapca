@@ -149,14 +149,14 @@ nav.tabs{padding-top:env(safe-area-inset-top)}
   --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 30px -16px rgba(0,0,0,.75);}}
 @media (prefers-color-scheme:dark),(max-width:700px){
   .brandbar{background:#081a13;border-bottom-color:rgba(216,177,95,.16)}
-  header.hero{background:linear-gradient(180deg,rgba(7,20,15,.93),rgba(7,20,15,.6) 42%,rgba(7,20,15,.92)),url(../img/magara.jpg) center 58%/cover no-repeat,#07140f}
+  header.hero{background:linear-gradient(180deg,rgba(7,20,15,.93),rgba(7,20,15,.6) 42%,rgba(7,20,15,.92)),url(../img/magara.webp) center 58%/cover no-repeat,#07140f}
   .hero .orn{color:#d8b15f}.hero .orn svg path[fill]{fill:#07140f}
   nav.tabs a.on,.chip.on,button.btn,a.btn,.feedback a.btn{color:#07140f}
   .chip.on .muted{color:rgba(7,20,15,.7)}
   button.btn.ghost{color:var(--accent)}
 }
 @media (prefers-color-scheme:dark),(max-width:700px){
-  header.hero{background:linear-gradient(180deg,rgba(7,20,15,.9),rgba(7,20,15,.55) 42%,rgba(7,20,15,.92)),linear-gradient(rgba(10,70,45,.55),rgba(10,70,45,.55)),url(../img/magara.jpg) center 58%/cover no-repeat,#07140f;background-blend-mode:normal,color,normal,normal}
+  header.hero{background:linear-gradient(180deg,rgba(7,20,15,.9),rgba(7,20,15,.55) 42%,rgba(7,20,15,.92)),linear-gradient(rgba(10,70,45,.55),rgba(10,70,45,.55)),url(../img/magara.webp) center 58%/cover no-repeat,#07140f;background-blend-mode:normal,color,normal,normal}
 }
 .apkcard{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-top:12px}
 .apkcard b{display:block;font-size:1rem}.apkcard small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
@@ -165,3 +165,4 @@ nav.tabs{padding-top:env(safe-area-inset-top)}
 #homeBox:empty{min-height:1180px}
 .mp.lock span,.mp.lock small{color:var(--muted)}
 main{min-height:100vh}
+@media (min-width:701px) and (prefers-color-scheme:light){.mp.lock{opacity:1}.mp.lock span,.mp.lock small{color:#5b5236}.mp.lock i{opacity:.75}}

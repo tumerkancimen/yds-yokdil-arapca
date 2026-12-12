@@ -193,7 +193,7 @@ body{background:var(--bg);background-image:none}
 
 /* giriş: mağara gecesi şeridi */
 header.hero{position:relative;max-width:none;margin:0;padding:56px 16px 44px;color:#e9e1cc;
-  background:linear-gradient(180deg,rgba(42,27,12,.94),rgba(42,27,12,.62) 42%,rgba(42,27,12,.9)),url(../img/magara.jpg) center 58%/cover no-repeat,#2a1b0c}
+  background:linear-gradient(180deg,rgba(42,27,12,.94),rgba(42,27,12,.62) 42%,rgba(42,27,12,.9)),url(../img/magara.webp) center 58%/cover no-repeat,#2a1b0c}
 header.hero>h1,header.hero>.orn,header.hero>.sub,header.hero>.by{max-width:920px;margin-left:auto;margin-right:auto}
 .hero h1{font-family:var(--serif);font-weight:500;color:#efe7cf;letter-spacing:-.01em;line-height:1.02;font-size:clamp(2.9rem,10vw,5.2rem);text-shadow:0 2px 28px rgba(0,0,0,.4)}
 .hero h1 .t2{font-style:italic;font-weight:400;color:#e0a24b}
@@ -224,9 +224,9 @@ nav.tabs a.on{opacity:1;background:var(--accent);color:#f3eddc;border-color:var(
 /* bölüm kapakları: üç fotoğraf sırayla */
 section.view::before{content:"";display:block;height:112px;margin:0 0 20px;border-radius:22px;
   background:linear-gradient(90deg,rgba(42,27,12,.7),rgba(42,27,12,.05) 70%),var(--cap) center/cover no-repeat;box-shadow:var(--shadow)}
-section.view:nth-of-type(3n+1){--cap:url(../img/palmiye.jpg);--capos:50% 62%}
-section.view:nth-of-type(3n+2){--cap:url(../img/ay-isigi.jpg);--capos:50% 36%}
-section.view:nth-of-type(3n+3){--cap:url(../img/magara.jpg);--capos:50% 64%}
+section.view:nth-of-type(3n+1){--cap:url(../img/palmiye.webp);--capos:50% 62%}
+section.view:nth-of-type(3n+2){--cap:url(../img/ay-isigi.webp);--capos:50% 36%}
+section.view:nth-of-type(3n+3){--cap:url(../img/magara.webp);--capos:50% 64%}
 section.view:nth-of-type(3n+1)::before{background-position:center,50% 62%}
 section.view:nth-of-type(3n+2)::before{background-position:center,50% 36%}
 section.view:nth-of-type(3n+3)::before{background-position:center,50% 64%}
