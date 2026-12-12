@@ -1,7 +1,7 @@
 // YDS Arapça Çalışma Kütüphanesi - service worker
 // İçerik güncellemesi: sayfa için önce internet denenir, yoksa önbellek kullanılır.
 // Uygulama kabuğunu (simge, manifest) değiştirirsen CACHE_VERSION'ı artır.
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v5';
 const SHELL_CACHE = 'yds-shell-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'yds-runtime-' + CACHE_VERSION;
 
@@ -9,6 +9,21 @@ const SHELL_FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './css/style.css',
+  './css/cila.css',
+  './js/feedback.js',
+  './js/app.js',
+  './js/reveal.js',
+  './js/sw-register.js',
+  './js/account-handoff.js',
+  './js/data/B.js',
+  './js/data/G.js',
+  './js/data/KD.js',
+  './js/data/KW.js',
+  './js/data/PAS.js',
+  './js/data/Q.js',
+  './js/data/S.js',
+  './js/data/V.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

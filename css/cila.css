@@ -1,0 +1,65 @@
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+nav.tabs a,button.btn,a.btn{transition:background .2s,opacity .2s,transform .2s,box-shadow .2s}
+button.btn:active,a.btn:active{transform:translateY(1px) scale(.98)}
+h1 .t1,h1 .t2,h1 small{display:inline-block}
+h1 small{display:block}
+section.view h2{letter-spacing:.04em}
+section.view h2{padding-bottom:12px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/44px 2px no-repeat}
+.hero [class*="count"],.hero #daysLeft,.hero b,.hero strong{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes ydsRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes ydsFade{from{opacity:0}to{opacity:1}}
+  h1 .t1{animation:ydsRise .8s cubic-bezier(.2,.7,.2,1) .10s both}
+  h1 .t2{animation:ydsRise .8s cubic-bezier(.2,.7,.2,1) .28s both}
+  h1 small{animation:ydsRise .8s cubic-bezier(.2,.7,.2,1) .46s both}
+  header p,.hero p{animation:ydsFade .9s ease .65s both}
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .rv.rv-in{opacity:1;transform:none}
+  @media (hover:hover){
+    .grid .card{transition:transform .25s ease,box-shadow .25s ease}
+    .grid .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(42,27,12,.45)}
+  }
+}
+
+#girisBlok{display:grid;gap:12px;max-width:640px;margin:0 auto 26px}
+#girisBlok[hidden]{display:none!important}
+#girisBlok .giris-lead{margin:0;text-align:center;font-size:1.05rem;line-height:1.5;color:var(--ink)}
+#girisBlok .giris-lead b{color:var(--gold)}
+#girisBlok .card{margin:0;border-top:3px solid var(--gold)}
+
+/* ---------- Seviye yolu ---------- */
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.pnode{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;padding:10px 10px 9px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.pnode:active{transform:scale(.97)}
+.pnode .pk{font:700 1.15rem "Playfair Display",serif;letter-spacing:.02em}
+.pnode .pn{font-size:.78rem;color:var(--muted);line-height:1.2}
+.pnode .pbar{display:block;width:100%;height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 3px}
+.pnode .pbar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+.pnode .pc{font-size:.78rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.pnode .pf{font-size:.7rem;color:var(--muted);line-height:1.25;min-height:2.5em}
+.pnode.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.pnode.done{background:var(--accent-soft);border-color:var(--accent)}
+.pnode.done .pbar i{background:var(--gold)}
+.pnode.lock{opacity:.55;background:var(--bg)}
+.pnode.lock .pk::after{content:" 🔒";font-size:.7em}
+@media (max-width:560px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}.pnode .pf{min-height:0}}
+
+/* ---------- Genel cila ---------- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.btn,.chip,.opt,.mark{transition:transform .12s ease,background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.btn:active,.chip:active,.opt:active{transform:scale(.97)}
+.chip.on{box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.card{transition:box-shadow .2s ease,border-color .2s ease}
+.opt.right{animation:ydsPop .35s ease}
+.opt.wrong{animation:ydsShake .3s ease}
+@keyframes ydsPop{50%{transform:scale(1.02)}}
+@keyframes ydsShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ar{font-feature-settings:"liga","calt","mark","mkmk";text-rendering:optimizeLegibility;line-height:1.9}
+body{padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
+nav.tabs{padding-top:env(safe-area-inset-top)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Bugün kartı ---------- */
+.today{margin-top:6px}
+.gbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .5s ease}
