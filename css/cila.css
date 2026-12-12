@@ -1,0 +1,28 @@
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+nav.tabs a,button.btn,a.btn{transition:background .2s,opacity .2s,transform .2s,box-shadow .2s}
+button.btn:active,a.btn:active{transform:translateY(1px) scale(.98)}
+h1 .t1,h1 .t2,h1 small{display:inline-block}
+h1 small{display:block}
+section.view h2{letter-spacing:.04em}
+section.view h2{padding-bottom:12px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/44px 2px no-repeat}
+.hero [class*="count"],.hero #daysLeft,.hero b,.hero strong{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes ydsRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes ydsFade{from{opacity:0}to{opacity:1}}
+  h1 .t1{animation:ydsRise .8s cubic-bezier(.2,.7,.2,1) .10s both}
+  h1 .t2{animation:ydsRise .8s cubic-bezier(.2,.7,.2,1) .28s both}
+  h1 small{animation:ydsRise .8s cubic-bezier(.2,.7,.2,1) .46s both}
+  header p,.hero p{animation:ydsFade .9s ease .65s both}
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .rv.rv-in{opacity:1;transform:none}
+  @media (hover:hover){
+    .grid .card{transition:transform .25s ease,box-shadow .25s ease}
+    .grid .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(42,27,12,.45)}
+  }
+}
+
+#girisBlok{display:grid;gap:12px;max-width:640px;margin:0 auto 26px}
+#girisBlok[hidden]{display:none!important}
+#girisBlok .giris-lead{margin:0;text-align:center;font-size:1.05rem;line-height:1.5;color:var(--ink)}
+#girisBlok .giris-lead b{color:var(--gold)}
+#girisBlok .card{margin:0;border-top:3px solid var(--gold)}
