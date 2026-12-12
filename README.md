@@ -1,4 +1,6 @@
-# YDS / YÖKDİL Arapça Çalışma Kütüphanesi
+# Aibic YDS Arapça
+
+YDS ve YÖKDİL Arapça çalışma kütüphanesi.
 
 Arapça YDS ve YÖKDİL sınavlarına hazırlanmak için tek sayfalık, ücretsiz bir çalışma aracı. Kurulum yok; tarayıcıda açılır, telefonda da çalışır. İlerlemen (bildiklerin, yanlışların, deneme sonuçların) varsayılan olarak yalnızca kendi tarayıcında saklanır. İsteğe bağlı hesap açarsan cihazlar arasında eşleşir (kurulum: `supabase/KURULUM.md`).
 

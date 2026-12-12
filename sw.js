@@ -1,7 +1,7 @@
-// YDS Arapça Çalışma Kütüphanesi - service worker
+// Aibic YDS Arapça - service worker
 // İçerik güncellemesi: sayfa için önce internet denenir, yoksa önbellek kullanılır.
 // Uygulama kabuğunu (simge, manifest) değiştirirsen CACHE_VERSION'ı artır.
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const SHELL_CACHE = 'yds-shell-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'yds-runtime-' + CACHE_VERSION;
 
@@ -26,6 +26,7 @@ const SHELL_FILES = [
   './js/data/V.js',
   './img/aibic-logo.png',
   './icons/icon-192.png',
+  './icons/favicon-48.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png'

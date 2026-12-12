@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "YDS Arapça Çalışma Kütüphanesi",
-  "short_name": "YDS Arapça",
+  "name": "Aibic YDS Arapça",
+  "short_name": "Aibic YDS",
   "description": "YDS ve YÖKDİL Arapça için kelime, gramer, soru stratejileri ve deneme takibi.",
   "lang": "tr",
   "dir": "ltr",
@@ -9,7 +9,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f6f1e7",
+  "background_color": "#06110e",
   "theme_color": "#1f5f5b",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
