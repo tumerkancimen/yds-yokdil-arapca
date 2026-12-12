@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deneme 1 — YDS Arapça Çalışma Kütüphanesi</title>
+<title>Deneme 1 — Aibic YDS Arapça</title>
+<meta name="theme-color" content="#081a13">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="stylesheet" href="css/fonts.css">
 <style>
 :root{
-  --bg:#f6f1e7;--paper:#fffdf8;--ink:#2a2622;--muted:#6f675d;--line:#e3d9c7;
-  --accent:#1f5f5b;--accent-soft:#e2efed;--gold:#a8742a;--gold-soft:#f5ead7;
-  --ok:#2f7a45;--ok-soft:#e3f2e7;--bad:#a63d32;--bad-soft:#f8e4e1;
-  --radius:14px;--shadow:0 1px 2px rgba(60,40,10,.06),0 4px 14px rgba(60,40,10,.05);
+  --bg:#f8f5ed;--paper:#fffdf7;--ink:#13231d;--muted:#4d5e57;--line:#dfd6c3;
+  --accent:#0f4c3a;--accent-2:#081a13;--accent-soft:#e6f0ec;--gold:#8a6216;--gold-soft:#f6edd6;
+  --ok:#1f6e3f;--ok-soft:#e2f3e8;--bad:#9e2f27;--bad-soft:#fbe5e3;
+  --radius:14px;--shadow:0 1px 2px rgba(8,26,19,.06),0 4px 14px rgba(8,26,19,.05);
   --ar:"Noto Naskh Arabic","Amiri",serif;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#181614;--paper:#221f1c;--ink:#ece6dc;--muted:#a59c8f;--line:#38322c;
-  --accent:#6cbab3;--accent-soft:#1f3533;--gold:#d6a65a;--gold-soft:#352a1b;
-  --ok:#73c08a;--ok-soft:#1d3224;--bad:#e2847a;--bad-soft:#3a2220;--shadow:none;}}
+  --bg:#06110e;--paper:#0e201a;--ink:#f2ece0;--muted:#b2bdb6;--line:#1f382f;
+  --accent:#66c2a2;--accent-2:#0b2820;--accent-soft:#123328;--gold:#e6c473;--gold-soft:#262012;
+  --ok:#74d198;--ok-soft:#123322;--bad:#f0948c;--bad-soft:#381c1a;--shadow:none;}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}
@@ -77,10 +79,10 @@ button.btn.small{padding:5px 10px;font-size:.84rem}
 .feedback .addr{font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;user-select:all}
 .feedback .opts a,.feedback .opts button{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;border:1px solid var(--accent);background:var(--paper);color:var(--accent);text-decoration:none;font:600 .88rem "Source Sans 3",system-ui,sans-serif;cursor:pointer}
 
-/* ================= tema: Lugatü'd-Dâd ================= */
-:root{--accent:#17504c;--accent-2:#0f3b38;--gold:#9a6a22;--bg:#f3ecdf;--paper:#fffcf5;--line:#e2d5bd;
-  --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(70,45,10,.06),0 8px 24px -12px rgba(70,45,10,.18)}
-@media (prefers-color-scheme:dark){:root{--accent:#6cbab3;--accent-2:#4d9a93;--gold:#d6a65a;--bg:#15130f;--paper:#1f1c18;--line:#3a332a;--shadow:none}}
+/* ================= tema: Kalemü'l-İlm (Endülüs Zümrüdü & Şampanya Altın) ================= */
+:root{--accent:#0f4c3a;--accent-2:#081a13;--gold:#9c701b;--bg:#f8f5ed;--paper:#fffdf7;--line:#dfd6c3;
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(8,26,19,.06),0 8px 24px -12px rgba(8,26,19,.18)}
+@media (prefers-color-scheme:dark){:root{--accent:#66c2a2;--accent-2:#0b2820;--gold:#e6c473;--bg:#06110e;--paper:#0e201a;--line:#1f382f;--shadow:none}}
 body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='55.43' viewBox='0 0 32 55.43'%3E%3Cg fill='none' stroke='%23a8742a' stroke-opacity='.13' stroke-width='.8'%3E%3Ccircle cx='0' cy='0' r='32'/%3E%3Ccircle cx='32' cy='0' r='32'/%3E%3Ccircle cx='0' cy='55.43' r='32'/%3E%3Ccircle cx='32' cy='55.43' r='32'/%3E%3Ccircle cx='16' cy='27.71' r='32'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
 @media (prefers-color-scheme:dark){body{background-image:none}}
 

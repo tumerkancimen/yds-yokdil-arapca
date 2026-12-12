@@ -37,6 +37,12 @@ const DIAC=/[\u064B-\u065F\u0670\u06D6-\u06ED]/g;
 const stripH=s=>String(s??'').replace(DIAC,'');
 const hasH=s=>DIAC.test(String(s??''));
 const normAr=s=>stripH(s).replace(/[\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
+function irabUrl(arText){
+  const clean=String(arText||'').replace(/[-_–—.…]{2,}|…/g,' ').replace(/\s+/g,' ').trim();
+  if(!/[\u0600-\u06FF]/.test(clean))return '';
+  const words=clean.split(/\s+/).slice(0,18).join(' ');
+  return 'https://tumerkancimen.com/irab-motoru/?q='+encodeURIComponent(words);
+}
 const LET='ABCDE';
 
 /* ---------- tarih ve seri yardımcıları ---------- */
@@ -505,8 +511,10 @@ function bAnswer(q,oi){
     ${Array.isArray(q.st)&&q.st.length?`<div class="card" style="margin-top:10px;box-shadow:none;background:var(--bg)"><h3>Adım adım çözüm</h3><ol style="margin:0;padding-inline-start:20px">${q.st.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ol></div>`:''}`;
   }
 
+  const iUrl=irabUrl(q.s);
+  const irabBtn=iUrl?`<a class="irab-go" href="${esc(iUrl)}" target="_blank" rel="noopener noreferrer">İ'râb Motorunda incele ↗</a>`:'';
   $('#bExp').innerHTML=`<div class="explain"><b>${ok?'Doğru.':'Yanlış, deftere eklendi.'}</b> Doğru cevap: <b>${corrL}</b></div>${topicBtn}${detail}
-  <div style="margin-top:12px;text-align:end"><button type="button" class="btn" id="bNext">Sonraki</button></div>`;
+  <div class="row" style="margin-top:12px;justify-content:space-between;align-items:center"><span>${irabBtn}</span><button type="button" class="btn" id="bNext">Sonraki</button></div>`;
   const tg=$('#bTopicGo');if(tg)tg.onclick=e=>{e.preventDefault();openGrammarTopic(tg.dataset.topic);};
   $('#bNext').onclick=()=>{bPos++;bAns=null;renderB();window.scrollTo({top:$('#bBox').offsetTop-70,behavior:'smooth'});};
 }
@@ -574,7 +582,9 @@ function answer(q,i){
   document.querySelectorAll('#qBox .opt').forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
   const topicBtn=(!ok&&q.t)?`<div><a href="#dilbilgisi" class="topic-link" id="qTopicGo" data-topic="${esc(q.t)}">Bu soru: ${esc(q.t)} → Konuyu çalış</a></div>`:'';
   const stHtml=Array.isArray(q.st)&&q.st.length?`<div class="card" style="margin-top:10px;box-shadow:none;background:var(--bg)"><h3>Adım adım çözüm</h3><ol style="margin:0;padding-inline-start:20px">${q.st.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ol></div>`:'';
-  $('#qExp').innerHTML=`<div class="explain"><b>${ok?'Doğru.':'Yanlış, deftere eklendi.'}</b> ${esc(q.e||'')}</div>${topicBtn}${stHtml}<div style="margin-top:10px;text-align:end"><button type="button" class="btn" id="qNext">Sonraki</button></div>`;
+  const iUrl=irabUrl(q.s);
+  const irabBtn=iUrl?`<a class="irab-go" href="${esc(iUrl)}" target="_blank" rel="noopener noreferrer">İ'râb Motorunda incele ↗</a>`:'';
+  $('#qExp').innerHTML=`<div class="explain"><b>${ok?'Doğru.':'Yanlış, deftere eklendi.'}</b> ${esc(q.e||'')}</div>${topicBtn}${stHtml}<div class="row" style="margin-top:10px;justify-content:space-between;align-items:center"><span>${irabBtn}</span><button type="button" class="btn" id="qNext">Sonraki</button></div>`;
   const tg=$('#qTopicGo');if(tg)tg.onclick=e=>{e.preventDefault();openGrammarTopic(tg.dataset.topic);};
   $('#qNext').onclick=()=>{qPos++;qAns=null;renderQCats();renderQ();};
 }
@@ -1006,17 +1016,19 @@ const ROUTE_SCRIPTS={
   kalip:['js/data/KW.js','js/data/KD.js','js/features/tts.js','js/features/gloss.js'],
   sozluk:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/features/dict.js','js/features/tts.js'],
   dilbilgisi:['js/data/G.js'],
-  strateji:['js/data/S.js'],
+  sinav:['js/data/S.js'],
   oyunlar:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/data/G.js','js/features/games.js'],
   takip:['js/data/S.js','js/features/notify.js']
 };
 
 async function route(){
-  const h=(location.hash||'').slice(1);
+  const rawH=(location.hash||'').slice(1);
+  const h=rawH==='strateji'?'sinav':rawH;
   const v=VIEWS.includes(h)?h:'ana';
   VIEWS.forEach(x=>{const el=$('#v-'+x);if(el)el.classList.toggle('on',x===v);});
+  const tabV=v==='alistirma'?'banka':v;
   document.querySelectorAll('#tabs a').forEach(a=>{
-    const on=a.dataset.v===v;
+    const on=a.dataset.v===tabV;
     a.classList.toggle('on',on);
     a.setAttribute('aria-selected',on?'true':'false');
     if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
@@ -1024,18 +1036,17 @@ async function route(){
   document.body.dataset.view=v;
   const main=['ana','banka','kelime','okuma','takip'];
   document.querySelectorAll('#bnav a').forEach(a=>{
-    const on=a.dataset.v===v;
+    const on=a.dataset.v===tabV;
     a.classList.toggle('on',on);
     if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  const mb=$('#moreBtn');if(mb)mb.classList.toggle('on',!main.includes(v));
+  const mb=$('#moreBtn');if(mb)mb.classList.toggle('on',!main.includes(tabV));
   if(v!=='kalip')kStop();
 
-  const a=document.querySelector(`#tabs a[data-v="${v}"]`);
+  const a=document.querySelector(`#tabs a[data-v="${tabV}"]`);
   if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'});
 
   if(v==='ana'){renderHome();return;}
-  if(v==='sinav'){return;}
   if(v==='yanlis'){renderWrongs();return;}
   if(v==='profil'){renderProfile(true);renderAcc(true);renderLB(true);return;}
 
@@ -1049,7 +1060,7 @@ async function route(){
   else if(v==='alistirma'){startQ();}
   else if(v==='kelime'){renderVCats();renderVocab();}
   else if(v==='dilbilgisi'){renderGrammar();}
-  else if(v==='strateji'){renderStrategies();}
+  else if(v==='sinav'){renderStrategies();}
   else if(v==='kalip'){renderKalip();}
   else if(v==='takip'){renderStats();renderPlan();renderExams();}
 
@@ -1112,33 +1123,21 @@ function renderHome(){
       <div class="stat"><b>${got}<i>/${BADGES.length}</i></b><span>rozet</span></div>
     </div>`;
 
-  const dateBanner=(!exDate||days<0)?`
-    <div class="card">
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <div><b>${!exDate?'Sınav tarihin ne zaman?':'Seçili sınav tarihi geçti'}</b><div class="small muted">2027 YDS / YÖKDİL geri sayımı ve günlük soru önerisi için seç.</div></div>
-        <a class="btn ghost small" href="#takip">Tarih seç</a>
-      </div>
-    </div>`:`
-    <div class="card" style="padding:12px 16px">
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <span class="small">Sınava <b>${days===0?'bugün!':days+' gün kaldı'}</b> <span class="muted">(${esc(exDate)})</span></span>
-        <a class="small" href="#takip">Hedef: ${st('targetScore',70)} puan</a>
-      </div>
-    </div>`;
-
   const sAcc=acc();
   const pName=profileName();
+  const datePill=(!exDate||days<0)
+    ?'<a class="small" href="#takip">Sınav tarihi seç →</a>'
+    :`<a class="small" href="#takip">Sınava <b>${days===0?'bugün!':days+' gün'}</b> · Hedef ${st('targetScore',70)}</a>`;
   const homeProfCard=sAcc
     ?(!pName
       ?`<div class="card home-prof prof-prompt"><div><b>Hoş geldin! Adını belirle</b><div class="small muted">E-postan doğrulandı, profilinde görünecek adını yaz.</div></div><a class="btn small" href="#profil">Adımı yaz</a></div>`
-      :`<div class="card home-prof"><div class="row" style="gap:10px;align-items:center"><span class="prof-avatar" aria-hidden="true">${esc(profileInitial(pName,sAcc.email))}</span><div><b>Merhaba, ${esc(pName)}</b><div class="small muted">${esc(sAcc.email||'')}</div></div></div><a class="btn ghost small" href="#profil">Profilim</a></div>`)
-    :`<div class="card home-prof"><div><b>Profil &amp; Hesap</b><div class="small muted">E-posta ile kaydol, adını belirle ve ilerlemeni cihazlar arasında eşitle.</div></div><a class="btn ghost small" href="#profil">Profil</a></div>`;
+      :`<div class="card home-prof"><div class="row" style="gap:10px;align-items:center"><span class="prof-avatar" aria-hidden="true">${esc(profileInitial(pName,sAcc.email))}</span><div><b>Merhaba, ${esc(pName)}</b><div class="small muted">${datePill}</div></div></div><a class="btn ghost small" href="#profil">Profilim</a></div>`)
+    :`<div class="card home-prof"><div><b>Profil &amp; Sınav Hedefi</b><div class="small muted">${datePill}</div></div><a class="btn ghost small" href="#profil">Profil / Giriş</a></div>`;
 
   el.innerHTML=`
   ${iosCard}
   ${homeProfCard}
   ${welcomeOrStats}
-  ${dateBanner}
   <div class="card today">
     <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Bugün</h3><span class="small muted">${n>=goal?'Hedef tamam':`${goal-n} soru kaldı`}</span></div>
     <div class="gbar" role="progressbar" aria-label="Günlük çalışma" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${goal}"><i style="width:${pct}%"></i></div>
@@ -1155,7 +1154,7 @@ function renderHome(){
   <div class="tiles">
     ${tile('#banka','soru','Soru bankası','A1–C1 · 1.000+ soru')}
     ${tile('#deneme','deneme','Süreli Deneme','80 soru · 180 dk')}
-    ${tile('#okuma','okuma','Okuma parçaları','26 metin · Tıkla-çevir')}
+    ${tile('#okuma','okuma','Okuma parçaları','30 metin · Tıkla-çevir')}
     ${tile('#kelime','kelime','Kelime & Kalıp','1.000+ kelime · SRS')}
     ${tile('#kalip','kalip','Kalıp Avcısı','Fiil, edat, refleks')}
     ${tile('#yanlis','yanlis','Yanlış defteri',wr?wr+' kayıt':'Henüz boş')}
