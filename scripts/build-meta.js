@@ -36,12 +36,12 @@ B.forEach((q, i) => {
 });
 Q.forEach((q, i) => {
   const id = 'q' + i;
-  if (LV_IDS[q.lv]) LV_IDS[q.lv].push(id);
   CAT_MAP[id] = q.c;
+  if (!q.hidden && LV_IDS[q.lv]) LV_IDS[q.lv].push(id);
 });
 
 const meta = {
-  Q_LEN: Q.length,
+  Q_LEN: Q.filter(q => !q.hidden).length,
   B_LEN: B.length,
   V_LEN: V.length,
   VOCAB_TOTAL: seen.size,

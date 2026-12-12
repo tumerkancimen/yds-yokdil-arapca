@@ -35,6 +35,7 @@ const stemMap = new Map();
 Q.forEach((q, i) => {
   const id = 'q' + i;
   if (!q || typeof q !== 'object') return report.critical.push({ id, code: 'invalid_obj' });
+  if (q.hidden) return;
   if (!q.s || typeof q.s !== 'string' || !q.s.trim()) report.critical.push({ id, code: 'empty_stem' });
   if (!Array.isArray(q.o) || q.o.length !== 5) {
     report.critical.push({ id, code: 'opt_count', detail: q.o ? q.o.length : null });

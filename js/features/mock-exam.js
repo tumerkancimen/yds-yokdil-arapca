@@ -38,8 +38,9 @@
     const Q=(D.Q||[]).map((q,i)=>Object.assign({id:'q'+i,_src:'Q'},q));
     const B=(D.B||[]).map((q,i)=>Object.assign({id:'b'+i,_src:'B',a:q.a==null?0:q.a},q));
     const PAS=D.PAS||[];
-    // Eksik pasajlı cloze sorularını denemeden hariç tut (q526-532, q564-573, q585)
+    // Gizli veya eksik pasajlı soruları denemeden hariç tut
     return [...Q,...B].filter(q=>{
+      if(q.hidden)return false;
       if(q._src==='Q'&&q.c==='cloze'&&q.pi!==undefined){
         const m=String(q.s||'').match(/\((\d+)\)/);
         if(!m||!(PAS[q.pi]||'').includes('('+m[1]+')'))return false;

@@ -337,7 +337,7 @@ function ensureB(){
 }
 const gen=()=>st('genQ',[]);
 function allLeveledQuestions(){
-  return [...ensureB(),...ensureQ(),...gen()];
+  return [...ensureB(),...ensureQ().filter(q=>!q.hidden),...gen()];
 }
 function getResForId(id){
   if(String(id).startsWith('q'))return st('qres',{})[id];
@@ -363,7 +363,7 @@ function lvStats(){
   return Object.keys(LV).map(k=>{
     let ids;
     if(loadedB&&loadedQ){
-      ids=[...loadedB,...loadedQ,...gqs].filter(q=>q.lv===k).map(q=>q.id);
+      ids=[...loadedB,...loadedQ.filter(q=>!q.hidden),...gqs].filter(q=>q.lv===k).map(q=>q.id);
     }else{
       ids=[...((META.LV_IDS&&META.LV_IDS[k])||[]),...gqs.filter(q=>q.lv===k).map(q=>q.id)];
     }
@@ -580,9 +580,9 @@ let sampleFn=null;
 
 /* ---------- alıştırma (Q.js kategoriye göre) ---------- */
 let qCat='all',qOrder=[],qPos=0,qAns=null;
-function qList(){return ensureQ().filter(q=>qCat==='all'||q.c===qCat);}
+function qList(){return ensureQ().filter(q=>!q.hidden&&(qCat==='all'||q.c===qCat));}
 function renderQCats(){
-  const res=st('qres',{});const Q=ensureQ();const el=$('#qCats');if(!el)return;
+  const res=st('qres',{});const Q=ensureQ().filter(q=>!q.hidden);const el=$('#qCats');if(!el)return;
   const cats=['kelime','dilb','tamam','ceviri','diyalog','yakin','paragraf','ilgisiz','cloze','okuma','durum'];
   el.innerHTML=[['all','Hepsi'],...cats.map(k=>[k,QT[k]])].map(([k,n])=>{
     const L=Q.filter(q=>k==='all'||q.c===k);
