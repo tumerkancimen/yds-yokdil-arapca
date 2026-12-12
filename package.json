@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "Aibic YDS Arapça (Capacitor ile Android)",
   "scripts": {
+    "build:meta": "node scripts/build-meta.js",
+    "check:data": "node scripts/check-questions.js",
     "prepare:www": "node scripts/prepare-www.js",
     "assets": "capacitor-assets generate --android",
     "sync": "npm run prepare:www && cap sync android"
@@ -18,5 +20,8 @@
     "@capacitor/core": "^8.7.1",
     "@capacitor/local-notifications": "^8.3.1"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
 }
