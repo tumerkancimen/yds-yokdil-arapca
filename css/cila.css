@@ -155,3 +155,6 @@ nav.tabs{padding-top:env(safe-area-inset-top)}
   .chip.on .muted{color:rgba(7,20,15,.7)}
   button.btn.ghost{color:var(--accent)}
 }
+@media (prefers-color-scheme:dark),(max-width:700px){
+  header.hero{background:linear-gradient(180deg,rgba(7,20,15,.9),rgba(7,20,15,.55) 42%,rgba(7,20,15,.92)),linear-gradient(rgba(10,70,45,.55),rgba(10,70,45,.55)),url(../img/magara.jpg) center 58%/cover no-repeat,#07140f;background-blend-mode:normal,color,normal,normal}
+}
