@@ -45,10 +45,9 @@ function cdMsg(d,name){
   return days>0?`<span>${name}'e <b>${days}</b> gün kaldı</span>`:days===0?`<span><b>Bugün ${name} günü.</b> Başarılar!</span>`:`<span class="muted">${name} tarihi geçti, yenisini gir</span>`;
 }
 function renderCountdown(){
-  const d=st('examDate','2026-11-22'),y=st('yokdilDate','');
-  $('#countdown').innerHTML=`<div style="display:flex;flex-direction:column;gap:8px;width:100%"><div class="row" style="justify-content:space-between;gap:8px">${cdMsg(d,'YDS')}<label class="small muted">Tarih <input type="date" id="exDate" value="${esc(d)}"></label></div><div class="row" style="justify-content:space-between;gap:8px">${cdMsg(y,'YÖKDİL')}<label class="small muted">Tarih <input type="date" id="yokDate" value="${esc(y)}"></label></div></div>`;
-  $('#exDate').onchange=e=>{mem.examDate=e.target.value;save();renderCountdown();renderPlan();};
-  $('#yokDate').onchange=e=>{mem.yokdilDate=e.target.value;save();renderCountdown();};
+  const el=$('#exDate');if(!el)return;
+  el.value=st('examDate','2026-11-22');
+  el.onchange=e=>{if(e.target.value){mem.examDate=e.target.value;save();renderPlan();}};
 }
 
 /* ---------- kaynaklar ---------- */

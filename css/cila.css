@@ -63,3 +63,7 @@ nav.tabs{padding-top:env(safe-area-inset-top)}
 .today{margin-top:6px}
 .gbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
 .gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .5s ease}
+
+/* ---------- Aibic logosu ---------- */
+.brandlogo{width:42px;height:42px;flex:none;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(217,176,106,.45)}
+@media (max-width:560px){.brandlogo{width:36px;height:36px}}

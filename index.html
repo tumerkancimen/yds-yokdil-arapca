@@ -17,7 +17,7 @@
 </head>
 <body>
 <div class="brandbar"><div class="in">
-  <a class="brand" href="index.html"><svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#f6efe0" opacity=".12"/><circle cx="24" cy="24" r="21.5" fill="none" stroke="#d9b06a" stroke-width="1.2"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#d9b06a" stroke-width=".8" stroke-dasharray="1.2 2.2"/><text x="24" y="31" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="22" fill="#f6efe0">ض</text></svg><span><b>YDS Arapça</b><small>Çalışma Kütüphanesi</small></span></a>
+  <a class="brand" href="index.html"><img class="brandlogo" src="img/aibic-logo.png" alt="Aibic" width="42" height="42"><span><b>YDS Arapça</b><small>Çalışma Kütüphanesi</small></span></a>
   <div class="contact">
     <a id="mailLink" href="#" rel="nofollow" aria-label="E-posta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.4 7 12 11.4 18.6 7H5.4z"/></svg></a>
     <a href="https://www.instagram.com/tmrkncmn/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
@@ -31,7 +31,6 @@
   <div class="orn"><svg viewBox="0 0 40 16" aria-hidden="true" style="width:40px;height:16px"><path d="M20 1l7 7-7 7-7-7z"/><path d="M20 5l3 3-3 3-3-3z" fill="var(--bg)"/><path d="M8 5l3 3-3 3-3-3zM32 5l3 3-3 3-3-3z"/></svg></div>
   <p class="sub">Kelime, dil bilgisi, soru tipi stratejileri, alıştırma, yanlış defteri ve deneme takibi tek yerde.</p>
   <p class="by">Hazırlayan: Cevdet Tümerkan Çimen</p>
-  <div class="countdown" id="countdown"></div>
   <img class="hs hs-pill" src="img/ay-isigi.jpg" alt="" aria-hidden="true" width="736" height="1308" loading="lazy">
   <img class="hs hs-dot" src="img/palmiye.jpg" alt="" aria-hidden="true" width="736" height="1307" loading="lazy">
 </header>
@@ -217,6 +216,7 @@
   <div class="card">
     <h3>Son 10 gün planı</h3>
     <p class="small muted">Sınava kalan son günler için. Tamamladığın günü işaretle.</p>
+    <label class="small muted" style="display:block;margin:8px 0">Sınav tarihi (YDS) <input type="date" id="exDate" style="max-width:190px;margin-inline-start:6px"></label>
     <div id="planList"></div>
   </div>
   <div class="card">
