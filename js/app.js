@@ -4,6 +4,36 @@
 
 /* ---------- depolama ---------- */
 if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){document.body.classList.add('cap-native');}
+const THEME_KEY='aibic-theme';
+const ICO_MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const ICO_SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
+function savedTheme(){try{const t=localStorage.getItem(THEME_KEY);return (t==='dark'||t==='light')?t:'auto';}catch(e){return 'auto';}}
+function isDarkNow(){
+  const t=savedTheme();
+  if(t==='dark')return true;
+  if(t==='light')return false;
+  return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+}
+function applyTheme(mode,announce){
+  try{if(mode==='dark'||mode==='light')localStorage.setItem(THEME_KEY,mode);else localStorage.removeItem(THEME_KEY);}catch(e){}
+  if(mode==='dark'||mode==='light')document.documentElement.dataset.theme=mode;
+  else delete document.documentElement.dataset.theme;
+  syncThemeBtn();
+  if(announce){toast(mode==='dark'?'Karanlık mod açıldı':mode==='light'?'Açık mod açıldı':'Sistem teması etkin');}
+}
+function syncThemeBtn(){
+  const b=document.getElementById('themeBtn');if(!b)return;
+  const dark=isDarkNow();
+  b.innerHTML=dark?ICO_SUN:ICO_MOON;
+  b.setAttribute('aria-label',dark?'Açık moda geç':'Karanlık moda geç');
+  b.title=dark?'Açık moda geç':'Karanlık moda geç';
+}
+(function(){
+  const b=document.getElementById('themeBtn');
+  if(b)b.onclick=()=>{applyTheme(isDarkNow()?'light':'dark',true);try{renderProfile(true);}catch(e){}};
+  syncThemeBtn();
+  try{if(window.matchMedia)window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',syncThemeBtn);}catch(e){}
+})();
 const KEY='yds-arapca-v1';
 let mem={};
 function load(){try{const s=localStorage.getItem(KEY);if(s)mem=JSON.parse(s)||{};}catch(e){mem={};}}
@@ -1361,6 +1391,9 @@ function renderProfile(force){
     <div class="prof-stat"><b>${words}</b><span>Bilinen kelime</span></div>
     <div class="prof-stat"><b>${reads}</b><span>Okunan metin</span></div>
   </div>`;
+  const tm=savedTheme();
+  const themeHtml=`<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div class="small muted" style="margin-bottom:6px">Görünüm teması</div><div class="chips" style="margin:0" role="group" aria-label="Görünüm teması">${[['auto','Sistem'],['light','Açık'],['dark','Karanlık']].map(([k,l])=>`<button type="button" class="chip${tm===k?' on':''}" data-tm="${k}" aria-pressed="${tm===k}">${l}</button>`).join('')}</div></div>`;
+  const bindTheme=()=>{el.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.tm,true);renderProfile(true);});};
   if(s&&!name){
     el.innerHTML=`<div class="prof-prompt">
       <h3 style="margin-top:0">Hoş geldin! Adını belirle</h3>
@@ -1370,7 +1403,8 @@ function renderProfile(force){
         <button type="button" class="btn" id="pNameSave">Adımı kaydet</button>
       </div>
       ${msgHtml}
-    </div>${statsHtml}`;
+    </div>${statsHtml}${themeHtml}`;
+    bindTheme();
     const inp=$('#pNameIn'),btn=$('#pNameSave');
     const go=()=>{if(inp)saveProfileName(inp.value);};
     if(btn)btn.onclick=go;
@@ -1394,7 +1428,8 @@ function renderProfile(force){
       ${profEdit?'':'<button type="button" class="btn small ghost" id="pEditBtn">Adı düzenle</button>'}
     </div>
     ${editHtml}
-    ${statsHtml}`;
+    ${statsHtml}${themeHtml}`;
+    bindTheme();
     const eb=$('#pEditBtn');if(eb)eb.onclick=()=>{profEdit=true;profMsg='';renderProfile(true);const i=$('#pNameIn');if(i){i.focus();i.select();}};
     const cb=$('#pNameCancel');if(cb)cb.onclick=()=>{profEdit=false;profMsg='';renderProfile(true);};
     const sb=$('#pNameSave'),inp=$('#pNameIn');
@@ -1409,7 +1444,8 @@ function renderProfile(force){
       <b>Misafir profili</b>
       <small>Aşağıdan e-posta ile hesap açtıktan sonra adını belirleyebilir ve ilerlemeni tüm cihazlarında eşitleyebilirsin.</small>
     </div>
-  </div>${statsHtml}`;
+  </div>${statsHtml}${themeHtml}`;
+  bindTheme();
 }
 async function lbToken(allowAnon){
   const now=Math.floor(Date.now()/1000);let s=lbSess();

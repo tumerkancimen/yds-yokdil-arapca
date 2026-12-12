@@ -26,10 +26,11 @@
   --ar:"Noto Naskh Arabic","Amiri",serif;
   --serif:"Source Serif 4",Georgia,serif;
   --sans:"Source Sans 3",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
 }
 
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
     --bg:#07140f;
     --paper:#0f2219;
     --ink:#ece8dc;
@@ -47,7 +48,29 @@
     --bad:#f09e90;
     --bad-soft:rgba(240,158,144,.15);
     --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 30px -16px rgba(0,0,0,.75);
+    color-scheme:dark;
   }
+}
+
+:root[data-theme="dark"]{
+  --bg:#07140f;
+  --paper:#0f2219;
+  --ink:#ece8dc;
+  --muted:#b0bfb3;
+  --line:rgba(216,177,95,.20);
+  --accent:#d8b15f;
+  --accent-2:#c49b44;
+  --accent-soft:rgba(216,177,95,.14);
+  --on-accent:#07140f;
+  --gold:#e2be6c;
+  --gold-soft:rgba(216,177,95,.13);
+  --amber:#d8b15f;
+  --ok:#7fd1a0;
+  --ok-soft:rgba(127,209,160,.15);
+  --bad:#f09e90;
+  --bad-soft:rgba(240,158,144,.15);
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 30px -16px rgba(0,0,0,.75);
+  color-scheme:dark;
 }
 
 *{box-sizing:border-box}
@@ -104,7 +127,7 @@ a{color:var(--accent)}
 .brand b{display:block;font:700 1.05rem/1.15 var(--serif);letter-spacing:.01em}
 .brand small{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,239,228,.82);margin-top:2px}
 .contact{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
-.contact a{
+.contact a,.contact .theme-btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -112,22 +135,25 @@ a{color:var(--accent)}
   min-height:44px;
   width:44px;
   height:44px;
+  padding:0;
   border:1px solid rgba(243,239,228,.22);
   border-radius:999px;
   background:rgba(243,239,228,.08);
   color:var(--bar-ink);
   text-decoration:none;
+  cursor:pointer;
 }
-.contact a:hover{background:rgba(216,177,95,.22);border-color:var(--hero-gold);color:#fff}
+.contact .theme-btn{border-color:rgba(216,177,95,.48);background:rgba(216,177,95,.14);color:var(--hero-gold)}
+.contact a:hover,.contact .theme-btn:hover{background:rgba(216,177,95,.26);border-color:var(--hero-gold);color:#fff}
 .contact svg{width:18px;height:18px;flex:none;fill:currentColor}
 @media (max-width:560px){
-  .brandbar .in{padding:8px 12px;gap:8px}
+  .brandbar .in{padding:8px 10px;gap:6px}
   .brand small{display:none}
-  .brand b{font-size:.95rem;white-space:nowrap}
-  .brandlogo{width:34px;height:34px}
-  .contact{flex-wrap:nowrap;gap:4px}
-  .contact a{min-width:34px;min-height:34px;width:34px;height:34px}
-  .contact svg{width:16px;height:16px}
+  .brand b{font-size:.9rem;white-space:nowrap}
+  .brandlogo{width:32px;height:32px}
+  .contact{flex-wrap:nowrap;gap:3px}
+  .contact a,.contact .theme-btn{min-width:30px;min-height:30px;width:30px;height:30px}
+  .contact svg{width:15px;height:15px}
 }
 
 /* Hero başlık */
