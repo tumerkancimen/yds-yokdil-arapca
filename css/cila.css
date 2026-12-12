@@ -79,7 +79,7 @@ nav.tabs{padding-top:env(safe-area-inset-top)}
 .mp span{display:block;font:700 .95rem "Playfair Display",serif}
 .mp i{display:block;height:6px;border-radius:99px;margin:5px 0 3px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
 .mp small{font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.mp.lock{opacity:.5}.mp.done i{background:var(--gold)}
+.mp.lock{opacity:.78}.mp.lock i{opacity:.6}.mp.done i{background:var(--gold)}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:2px 0 12px}
 .tile{display:flex;flex-direction:column;gap:2px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:transform .12s ease,border-color .15s ease}
 .tile:active{transform:scale(.97)}
@@ -162,3 +162,5 @@ nav.tabs{padding-top:env(safe-area-inset-top)}
 .apkcard b{display:block;font-size:1rem}.apkcard small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
 .apkic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--gold-soft);color:var(--gold)}
 .apkic svg{width:22px;height:22px;stroke:currentColor}
+#homeBox:empty{min-height:1180px}
+.mp.lock span,.mp.lock small{color:var(--muted)}

@@ -347,7 +347,7 @@ function renderToday(){
   const goal=st('goal',20);const n=streakInfo().todayN;const pct=Math.min(100,Math.round(n/goal*100));
   const due=srsDue();const w=weakCat();
   el.innerHTML=`<div class="card today">
-    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Bugün</h3><span class="small muted">Günlük hedef: <button class="mark" id="goalBtn" title="Hedefi değiştir">${goal} soru</button></span></div>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 role="heading" aria-level="2" style="margin:0">Bugün</h3><span class="small muted">Günlük hedef: <button class="mark" id="goalBtn" title="Hedefi değiştir">${goal} soru</button></span></div>
     <div class="gbar" role="progressbar" aria-valuenow="${n}" aria-valuemax="${goal}"><i style="width:${pct}%"></i></div>
     <div class="small muted" style="margin:4px 0 10px">${n>=goal?'Hedef tamam, eline sağlık.':`${n}/${goal} soru çözdün; ${goal-n} soru kaldı.`}</div>
     <div class="row" style="gap:8px;flex-wrap:wrap">
@@ -735,7 +735,7 @@ function renderHome(){
     <div class="stat"><b>${got}<i>/${BADGES.length}</i></b><span>rozet</span></div>
   </div>
   <div class="card today">
-    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Bugün</h3><span class="small muted">${n>=goal?'Hedef tamam':`${goal-n} soru kaldı`}</span></div>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 role="heading" aria-level="2" style="margin:0">Bugün</h3><span class="small muted">${n>=goal?'Hedef tamam':`${goal-n} soru kaldı`}</span></div>
     <div class="gbar"><i style="width:${pct}%"></i></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px">
       ${nextLv?`<button class="btn" id="hGo">${nextLv.k} seviyesinde devam et</button>`:`<button class="btn" id="hGo">Soru çözmeye başla</button>`}
@@ -744,7 +744,7 @@ function renderHome(){
     </div>
   </div>
   <div class="card">
-    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Seviye yolu</h3><a class="small" href="#banka">Tümü</a></div>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 role="heading" aria-level="2" style="margin:0">Seviye yolu</h3><a class="small" href="#banka">Tümü</a></div>
     <div class="mpath">${arr.map((s,i)=>`<div class="mp ${lvUnlocked(arr,i)?'':'lock'} ${s.n&&s.pct>=1?'done':''}"><span>${s.k}</span><i style="--p:${Math.round(s.pct*100)}%"></i><small>${s.ok}/${s.n}</small></div>`).join('')}</div>
   </div>
   <div class="tiles">
