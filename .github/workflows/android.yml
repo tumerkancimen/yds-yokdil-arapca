@@ -1,0 +1,72 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [profesyonel-v2, main]
+    paths-ignore: ['README.md']
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      HAS_KEY: ${{ secrets.KEYSTORE_B64 != '' && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run prepare:www
+      - run: npx cap add android
+      - name: Bildirim izni (POST_NOTIFICATIONS)
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.POST_NOTIFICATIONS' "$M" || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n</manifest>#' "$M"
+          grep -n 'POST_NOTIFICATIONS' "$M"
+      - run: npm run assets
+      - run: npx cap sync android
+      - name: Debug APK (anahtar yoksa)
+        if: env.HAS_KEY != 'true'
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Release APK derle
+        if: env.HAS_KEY == 'true'
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+      - name: APK imzala (kalıcı anahtar)
+        if: env.HAS_KEY == 'true'
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aibic.jks"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          UNSIGNED=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          "$BT/zipalign" -f -p 4 "$UNSIGNED" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/aibic.jks" --ks-key-alias aibic \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD \
+            --out aibic-yds-arapca.apk "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify --print-certs aibic-yds-arapca.apk | head -3
+      - name: Debug APK'yı adlandır
+        if: env.HAS_KEY != 'true'
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk aibic-yds-arapca.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aibic-yds-arapca-apk
+          path: aibic-yds-arapca.apk
+          if-no-files-found: error
+      - name: GitHub Release (imzalı sürüm)
+        if: env.HAS_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v$(date -u +%Y%m%d-%H%M)"
+          gh release create "$TAG" aibic-yds-arapca.apk --title "Aibic YDS Arapça $TAG" --notes "İmzalı Android APK. Eski sürümün üzerine kurulabilir." --target "$GITHUB_SHA"

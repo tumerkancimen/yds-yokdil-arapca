@@ -45,10 +45,9 @@ function cdMsg(d,name){
   return days>0?`<span>${name}'e <b>${days}</b> gün kaldı</span>`:days===0?`<span><b>Bugün ${name} günü.</b> Başarılar!</span>`:`<span class="muted">${name} tarihi geçti, yenisini gir</span>`;
 }
 function renderCountdown(){
-  const d=st('examDate','2026-11-22'),y=st('yokdilDate','');
-  $('#countdown').innerHTML=`<div style="display:flex;flex-direction:column;gap:8px;width:100%"><div class="row" style="justify-content:space-between;gap:8px">${cdMsg(d,'YDS')}<label class="small muted">Tarih <input type="date" id="exDate" value="${esc(d)}"></label></div><div class="row" style="justify-content:space-between;gap:8px">${cdMsg(y,'YÖKDİL')}<label class="small muted">Tarih <input type="date" id="yokDate" value="${esc(y)}"></label></div></div>`;
-  $('#exDate').onchange=e=>{mem.examDate=e.target.value;save();renderCountdown();renderPlan();};
-  $('#yokDate').onchange=e=>{mem.yokdilDate=e.target.value;save();renderCountdown();};
+  const el=$('#exDate');if(!el)return;
+  el.value=st('examDate','2026-11-22');
+  el.onchange=e=>{if(e.target.value){mem.examDate=e.target.value;save();renderPlan();}};
 }
 
 /* ---------- kaynaklar ---------- */
@@ -189,7 +188,7 @@ function renderQ(){
 }
 function answer(q,i){
   if(qAns!==null)return;qAns=i;
-  const res=st('qres',{});const ok=i===q.a;res[q.id]=ok?'ok':'bad';srsUpdate(q.id,ok);act(ok);setTimeout(renderPath,0);
+  const res=st('qres',{});const ok=i===q.a;res[q.id]=ok?'ok':'bad';srsUpdate(q.id,ok);buzz(ok?'ok':'bad');act(ok);setTimeout(renderPath,0);
   if(!ok){const w=st('wrongs',[]);if(!w.some(x=>x.qid===q.id))w.unshift({qid:q.id,type:q.c,src:'Alıştırma',text:(q.pi!==undefined?PAS[q.pi]+'\n\n':'')+q.s,note:`Doğru cevap: ${LET[q.a]}) ${q.o[q.a]}\n${q.e}`,date:new Date().toISOString().slice(0,10)});}
   save();
   document.querySelectorAll('#qBox .opt').forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
@@ -690,15 +689,87 @@ $('#kSearch').oninput=e=>{kQ=e.target.value;renderKList();};
 $('#kwSearch').oninput=e=>{kwQ=e.target.value;renderKWords();};
 
 /* ---------- yönlendirme ---------- */
-const VIEWS=['sinav','kelime','dilbilgisi','strateji','kalip','banka','alistirma','oyunlar','yanlis','takip','gizlilik'];
+const VIEWS=['ana','sozluk','okuma','sinav','kelime','dilbilgisi','strateji','kalip','banka','alistirma','oyunlar','yanlis','takip','gizlilik'];
 function route(){
-  const h=(location.hash||'').slice(1);const v=VIEWS.includes(h)?h:'sinav';
+  const h=(location.hash||'').slice(1);const v=VIEWS.includes(h)?h:'ana';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  document.body.dataset.view=v;
+  const main=['ana','kelime','banka','oyunlar','takip'];
+  document.querySelectorAll('#bnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  const mb=$('#moreBtn');if(mb)mb.classList.toggle('on',!main.includes(v));
+  if(v==='ana')renderHome();
+  try{const hk=window.YDS&&window.YDS.hooks&&window.YDS.hooks[v];if(hk)hk();}catch(e){console.error(e);}
   if(v==='yanlis')renderWrongs();if(v==='kalip')renderKalip();if(v!=='kalip')kStop();if(v==='oyunlar'&&!curGame)renderGameMenu();if(v!=='oyunlar'){stopTimer();curGame=null;}if(v==='takip'){renderStats();renderPlan();renderExams();}
   const a=document.querySelector(`#tabs a[data-v="${v}"]`);if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'});
 }
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});
+/* ---------- ana sayfa ve alt gezinme ---------- */
+const ICO={
+  soru:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
+  kalip:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+  kelime:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 7h6"/>',
+  oyun:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11.5h.01M18.5 13.5h.01"/>',
+  yanlis:'<path d="M5 4h11l3 3v13H5zM9 12h6M9 16h4"/>',
+  takip:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+function buzz(kind){
+  try{const H=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;
+    if(H){H.impact({style:kind==='bad'?'MEDIUM':'LIGHT'});return;}
+    if(navigator.vibrate)navigator.vibrate(kind==='bad'?30:12);}catch(e){}
+}
+function renderHome(){
+  const el=$('#homeBox');if(!el)return;
+  const goal=st('goal',20);const si=streakInfo();const n=si.todayN;
+  const pct=Math.min(100,Math.round(n/goal*100));
+  const due=srsDue();const w=weakCat();const arr=lvStats();
+  const got=Object.keys(mem.badges||{}).length;
+  const wr=(st('wrongs',[])||[]).length;
+  const nextLv=arr.find((s,i)=>lvUnlocked(arr,i)&&s.pct<1);
+  const tile=(href,k,t,d)=>`<a class="tile" href="${href}">${ico(k)}<b>${t}</b><small>${d}</small></a>`;
+  el.innerHTML=`
+  <div class="stat3">
+    <div class="stat"><b>${si.cur}</b><span>gün seri</span></div>
+    <div class="stat"><b>${n}<i>/${goal}</i></b><span>bugünkü soru</span></div>
+    <div class="stat"><b>${got}<i>/${BADGES.length}</i></b><span>rozet</span></div>
+  </div>
+  <div class="card today">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Bugün</h3><span class="small muted">${n>=goal?'Hedef tamam':`${goal-n} soru kaldı`}</span></div>
+    <div class="gbar"><i style="width:${pct}%"></i></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px">
+      ${nextLv?`<button class="btn" id="hGo">${nextLv.k} seviyesinde devam et</button>`:`<button class="btn" id="hGo">Soru çözmeye başla</button>`}
+      ${due.length?`<button class="btn ghost" id="hSrs">Tekrar: ${due.length} soru</button>`:''}
+      ${w?`<button class="btn ghost" id="hWeak">Zayıf konu: ${esc(BT[w.k]||w.k)}</button>`:''}
+    </div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Seviye yolu</h3><a class="small" href="#banka">Tümü</a></div>
+    <div class="mpath">${arr.map((s,i)=>`<div class="mp ${lvUnlocked(arr,i)?'':'lock'} ${s.n&&s.pct>=1?'done':''}"><span>${s.k}</span><i style="--p:${Math.round(s.pct*100)}%"></i><small>${s.ok}/${s.n}</small></div>`).join('')}</div>
+  </div>
+  <div class="tiles">
+    ${tile('#banka','soru','Soru bankası','A1–C1, açıklamalı')}
+    ${tile('#kalip','kalip','Kalıp Avcısı','Fiil, edat, bağlaç')}
+    ${tile('#kelime','kelime','Kelime','Kartlar ve oyunlar')}
+    ${tile('#oyunlar','oyun','Oyunlar','Hızlı tekrar')}
+    ${tile('#yanlis','yanlis','Yanlış defteri',wr?wr+' kayıt':'Boş')}
+    ${tile('#takip','takip','Plan & takip','Deneme, plan, rozet')}
+  </div>`;
+  const go=(fn)=>{fn();location.hash='#banka';};
+  const g=$('#hGo');if(g)g.onclick=()=>go(()=>{if(nextLv)bLv=nextLv.k;else bLv='all';bCat='all';bStart();});
+  const s2=$('#hSrs');if(s2)s2.onclick=()=>go(()=>{bLv='all';bCat='all';bOrder=srsDue();bPos=0;bAns=null;renderBChips();renderB();});
+  const w2=$('#hWeak');if(w2)w2.onclick=()=>go(()=>{bLv='all';bCat=w.k;bStart();});
+}
+(function(){
+  const sheet=$('#moreSheet'),btn=$('#moreBtn');if(!sheet||!btn)return;
+  const open=()=>{sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add('on'));};
+  const close=()=>{sheet.classList.remove('on');setTimeout(()=>{sheet.hidden=true;},180);};
+  btn.onclick=open;
+  sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.closest('a'))close();});
+  document.querySelectorAll('#bnav a').forEach(a=>a.addEventListener('click',()=>buzz()));
+  window.addEventListener('hashchange',close);
+  window.ydsCloseSheet=()=>{if(!sheet.hidden){close();return true;}return false;};
+})();
 function renderAll(){renderCountdown();renderSources();renderVCats();renderVocab();startQ();bStart();renderWrongs();renderPlan();renderExams();renderStats();route();}
 /* ---------- seri ve rozetler ---------- */
 const pad2=n=>String(n).padStart(2,'0');
@@ -1188,5 +1259,11 @@ checkBadges(true);
 lbHashLogin();
 if(LB_ON()&&acc())setTimeout(syncNow,1200);
 
+/* ---------- dış modüller için küçük API (js/features/*.js) ---------- */
+window.YDS=Object.assign(window.YDS||{},{
+  st,save,esc,toast,$,buzz,today,B,findB,V,KD,KW,
+  mem:()=>mem,
+  hooks:(window.YDS&&window.YDS.hooks)||{}
+});
 renderAll();
 })();

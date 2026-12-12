@@ -1,0 +1,22 @@
+{
+  "name": "aibic-yds-arapca",
+  "version": "1.0.0",
+  "description": "Aibic YDS Arapça (Capacitor ile Android)",
+  "scripts": {
+    "prepare:www": "node scripts/prepare-www.js",
+    "assets": "capacitor-assets generate --android",
+    "sync": "npm run prepare:www && cap sync android"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tumerkancimen/yds-yokdil-arapca.git"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/local-notifications": "^8.3.1"
+  },
+  "private": true
+}
