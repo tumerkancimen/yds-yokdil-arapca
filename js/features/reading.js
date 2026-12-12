@@ -61,6 +61,8 @@
 #readBox .rd-text .sent.has-tr:hover,#readBox .rd-text .sent.open{background:var(--accent-soft)}
 #readBox .rd-text .rd-tr{display:block;direction:ltr;text-align:left;font-family:var(--sans);font-size:.95rem;line-height:1.58;color:var(--ink);border-inline-start:3px solid var(--accent);background:var(--paper);border-radius:8px;padding:9px 13px;margin:6px 0 12px}
 #readBox .rd-text .rd-tr[hidden]{display:none}
+#readBox .rd-text .rd-irab{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:.82rem;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--accent-soft)}
+#readBox .rd-text .rd-irab:hover{border-color:var(--accent);text-decoration:underline}
 #readBox .rd-title{font-family:var(--ar);direction:rtl;text-align:right;font-size:1.68rem;line-height:2;margin:6px 0 0}
 #readBox .rd-btns{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
 #readBox .rd-src{font-size:.875rem;color:var(--muted);margin:0 0 10px;line-height:1.5;word-break:break-word}
@@ -134,7 +136,8 @@
         const txt=fmtAr(s,canStrip);
         if(!ok)return txt;
         const i=n++,on=trOpen.has(i);
-        return `<span class="sent has-tr${on?' open':''}" data-i="${i}" tabindex="0" role="button" aria-expanded="${on}">${txt}</span><span class="rd-tr" data-t="${i}"${on?'':' hidden'}>${esc(p.tr[i])}</span>`;
+        const irabLink='https://tumerkancimen.com/irab-motoru/?q='+encodeURIComponent(s.trim());
+        return `<span class="sent has-tr${on?' open':''}" data-i="${i}" tabindex="0" role="button" aria-expanded="${on}">${txt}</span><span class="rd-tr" data-t="${i}"${on?'':' hidden'}><span>${esc(p.tr[i])}</span><br><a class="rd-irab" href="${esc(irabLink)}" target="_blank" rel="noopener noreferrer">İ'râb Motorunda çöz ↗</a></span>`;
       }).join(' ');
       return `<p class="ar">${inner}</p>`;
     }).join('');

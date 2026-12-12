@@ -1,0 +1,23 @@
+name: Veri ve Kod Kontrolü
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JS sözdizimi kontrolü
+        run: |
+          for f in sw.js js/*.js js/features/*.js js/data/*.js scripts/*.js; do
+            node --check "$f"
+          done
+      - name: Soru ve okuma tutarlılık denetimi
+        run: node scripts/check-questions.js
