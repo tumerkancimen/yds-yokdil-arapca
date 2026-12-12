@@ -13,10 +13,21 @@ try { esbuild = require('esbuild'); } catch (_) {}
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
-for (const name of ['index.html', 'deneme1.html', 'manifest.webmanifest', 'sw.js', 'version.json', 'css', 'fonts', 'js', 'img', 'icons']) {
+for (const name of ['index.html', 'deneme1.html', 'manifest.webmanifest', 'version.json', 'css', 'fonts', 'js', 'img', 'icons']) {
   const src = path.join(ROOT, name);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(OUT, name), { recursive: true });
 }
+
+// Yerel APK içinde eski Service Worker önbelleği varsa kendini temizleyip kaldıran sw.js yaz
+fs.writeFileSync(path.join(OUT, 'sw.js'),
+  `self.addEventListener('install',()=>self.skipWaiting());` +
+  `self.addEventListener('activate',e=>{e.waitUntil(` +
+  `caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k))))` +
+  `.then(()=>self.registration.unregister())` +
+  `.then(()=>self.clients.matchAll({type:'window'}))` +
+  `.then(cs=>cs.forEach(c=>{if(c.navigate)c.navigate(c.url);}))` +
+  `);});\n`
+);
 
 let buildMeta = { version: APP_VERSION || '1.0.0', code: 0 };
 try {
