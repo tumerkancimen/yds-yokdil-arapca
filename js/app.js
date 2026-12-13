@@ -62,7 +62,7 @@ function toast(m){
   t.textContent=m;t.classList.add('on');
   clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);
 }
-const META=window.YDS_META||{Q_LEN:883,B_LEN:120,V_LEN:95,VOCAB_TOTAL:906,LV_IDS:{A1:[],A2:[],B1:[],B2:[],C1:[]},CAT_MAP:{},G_TITLES:[]};
+const META=window.YDS_META||{Q_LEN:901,B_LEN:200,V_LEN:95,VOCAB_TOTAL:1037,LV_IDS:{A1:[],A2:[],B1:[],B2:[],C1:[]},CAT_MAP:{},G_TITLES:[]};
 const DATA=()=>window.YDS_DATA||(window.YDS_DATA={});
 const DIAC=/[\u064B-\u065F\u0670\u06D6-\u06ED]/g;
 const stripH=s=>String(s??'').replace(DIAC,'');
@@ -114,20 +114,9 @@ const TIME=[['Sözcük + dil bilgisi (1–16)','20 dk'],['Cloze (17–26)','15 d
 if($('#formatTable'))$('#formatTable').innerHTML=SECTIONS.map(s=>`<tr><td class="num">${s.r}</td><td>${s.name}</td><td class="num">${s.n}</td></tr>`).join('');
 if($('#timeTable'))$('#timeTable').innerHTML=TIME.map(t=>`<tr><td>${t[0]}</td><td class="num">${t[1]}</td></tr>`).join('');
 
-/* ---------- birleşik kelime ve kalıp havuzu (Görev 16: V + KW + KD = 1.000+) ---------- */
-const VCATS={
-  akad:'Akademik kelimeler',
-  fiil:'Harf-i cerli fiiller',
-  rabit:'Bağlaç & rabıtlar',
-  ifade:'Kalıp ifadeler',
-  sik_kel:'Sık kelimeler',
-  sik_fi:'Sık fiiller',
-  edat:'Edatlar',
-  due:'Tekrar zamanı'
-};
+/* ---------- birleşik kelime havuzu çekirdeği (UI: js/features/vocab.js) ---------- */
 const SRS_INT=[1,2,4,7,15,30];
-let _allVocab=null,vCat='all',vFlash=false,vLimit=60,fQueue=[],fIdx=0,fShow=false;
-
+let _allVocab=null;
 function buildAllVocab(){
   if(_allVocab)return _allVocab;
   const D=DATA();
@@ -148,122 +137,12 @@ function buildAllVocab(){
   _allVocab=out;
   return out;
 }
-function isVKnown(item){
-  return !!(st(item.store,{})[item.key]);
-}
-function toggleVKnown(item,val){
-  const m=st(item.store,{});
-  const next=val===undefined?!m[item.key]:!!val;
-  if(next)m[item.key]=true;else delete m[item.key];
-  save();
-}
-function vSrsUpdate(id,ok){
-  const m=st('vSrs',{});const t=today();const e=m[id];
-  if(!ok){m[id]={b:0,d:addDays(t,SRS_INT[0])};return;}
-  if(!e){m[id]={b:1,d:addDays(t,SRS_INT[1])};return;}
-  const b=e.b+1;
-  if(b>=SRS_INT.length){delete m[id];return;}
-  m[id]={b,d:addDays(t,SRS_INT[b])};
-}
-function vSrsDueSet(){
-  const m=st('vSrs',{});const t=today();
-  const s=new Set();
-  Object.keys(m).forEach(id=>{if(m[id]&&m[id].d<=t)s.add(id);});
-  return s;
-}
 function totalKnownVocab(){
   const a=Object.keys(mem.known||{}).length;
   const b=Object.keys(mem.kwKnown||{}).length;
   const c=Object.keys(mem.kalipKnown||{}).length;
   return a+b+c;
 }
-function vFiltered(){
-  const all=buildAllVocab();
-  const q=($('#vSearch')?$('#vSearch').value:'').trim().toLowerCase();
-  const qn=normAr(q);
-  const due=vSrsDueSet();
-  return all.filter(v=>{
-    if(vCat==='due'&&!due.has(v.id))return false;
-    if(vCat!=='all'&&vCat!=='due'&&v.cat!==vCat)return false;
-    if(!q)return true;
-    return (v.ar+' '+v.tr+' '+v.ex).toLowerCase().includes(q)||(qn&&normAr(v.ar).includes(qn));
-  });
-}
-function renderVCats(){
-  const el=$('#vCats');if(!el)return;
-  const all=buildAllVocab();
-  const dueN=vSrsDueSet().size;
-  const items=[['all',`Hepsi (${all.length})`],...Object.entries(VCATS).map(([k,n])=>{
-    const cnt=k==='due'?dueN:all.filter(v=>v.cat===k).length;
-    return [k,`${n} (${cnt})`];
-  })];
-  el.innerHTML=items.map(([k,n])=>`<button type="button" class="chip ${vCat===k?'on':''}" data-c="${k}" aria-pressed="${vCat===k}">${n}</button>`).join('');
-  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{vCat=b.dataset.c;vLimit=60;renderVCats();renderVocab();});
-}
-function renderVProgress(){
-  const el=$('#vProgress');if(!el)return;
-  const all=buildAllVocab();
-  const list=vCat==='all'?all:vCat==='due'?all.filter(v=>vSrsDueSet().has(v.id)):all.filter(v=>v.cat===vCat);
-  const n=list.filter(isVKnown).length;
-  const p=list.length?Math.round(n/list.length*100):0;
-  el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="small">Bildiğin: <b>${n}</b> / ${list.length} <span class="muted">(Toplam havuz: ${all.length})</span></span><span class="small muted">%${p}</span></div><div class="bar" style="margin-top:6px"><i style="width:${p}%"></i></div>`;
-}
-function renderVocab(){
-  renderVProgress();
-  if(vFlash){startFlash();return;}
-  const list=vFiltered();
-  const box=$('#vList');if(!box)return;
-  if(!list.length){box.innerHTML='<div class="empty">Bu aramayla eşleşen kelime yok.</div>';return;}
-  const slice=list.slice(0,vLimit);
-  box.innerHTML=slice.map(v=>{
-    const kn=isVKnown(v);
-    const exIsAr=v.ex&&/[\u0600-\u06FF]/.test(v.ex)&&!/[çğıöşüÇĞİÖŞÜ]/.test(v.ex);
-    return `<div class="vocab">
-      <div class="vocab-ar ar" dir="rtl">${esc(v.ar)}</div>
-      <div class="tr">${esc(v.tr)}</div>
-      ${v.ex?`<div class="ex${exIsAr?' ar':''}"${exIsAr?' dir="rtl"':''}>${esc(v.ex)}</div>`:''}
-      <div class="vocab-foot">
-        <span class="small muted"><span class="pill">${esc(VCATS[v.cat]||v.cat)}</span>${v.meta?' · '+esc(v.meta):''}</span>
-        <button type="button" class="mark ${kn?'known':''}" data-vid="${esc(v.id)}" aria-pressed="${kn}">${kn?'✓ Biliyorum':'Biliyorum'}</button>
-      </div>
-    </div>`;
-  }).join('')+(list.length>vLimit?`<div style="text-align:center;margin-top:12px"><button type="button" class="btn ghost" id="vMore">Daha fazla göster (${list.length-vLimit} kelime daha)</button></div>`:'');
-  const byId=new Map(slice.map(v=>[v.id,v]));
-  box.querySelectorAll('[data-vid]').forEach(b=>b.onclick=()=>{
-    const item=byId.get(b.dataset.vid);if(!item)return;
-    toggleVKnown(item);renderVocab();
-  });
-  const more=$('#vMore');if(more)more.onclick=()=>{vLimit+=80;renderVocab();};
-}
-function startFlash(){
-  const due=vSrsDueSet();
-  const base=vFiltered();
-  const dueFirst=base.filter(v=>due.has(v.id));
-  const unknown=base.filter(v=>!due.has(v.id)&&!isVKnown(v)).sort(()=>Math.random()-.5);
-  fQueue=[...dueFirst,...unknown];
-  fIdx=0;fShow=false;drawFlash();
-}
-function drawFlash(){
-  const c=$('#flashCard');if(!c)return;
-  if(!fQueue.length||fIdx>=fQueue.length){
-    c.innerHTML=`<div class="empty">Bu gruptaki tüm kartları bitirdin. 🎉<br><span class="small">Başka bir kategori seçebilir veya liste moduna dönebilirsin.</span></div>`;
-    return;
-  }
-  const v=fQueue[fIdx];
-  const exIsAr=v.ex&&/[\u0600-\u06FF]/.test(v.ex)&&!/[çğıöşüÇĞİÖŞÜ]/.test(v.ex);
-  c.innerHTML=`<div class="small muted">${fIdx+1} / ${fQueue.length} · ${esc(VCATS[v.cat]||v.cat)}</div>
-  <div class="ar" dir="rtl">${esc(v.ar)}</div>
-  ${fShow?`<div class="back"><b style="color:var(--ink)">${esc(v.tr)}</b>${v.ex?`<div class="${exIsAr?'ar':''}" style="margin-top:8px${exIsAr?';font-size:1.25rem':''}"${exIsAr?' dir="rtl"':''}>${esc(v.ex)}</div>`:''}</div>`:'<div class="back small">Anlamı görmek için dokun</div>'}`;
-}
-if($('#flashCard')){
-  const flip=()=>{fShow=!fShow;drawFlash();};
-  $('#flashCard').onclick=flip;
-  $('#flashCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};
-}
-if($('#fKnow'))$('#fKnow').onclick=()=>{const v=fQueue[fIdx];if(!v)return;toggleVKnown(v,true);vSrsUpdate(v.id,true);save();act(null);fIdx++;fShow=false;renderVProgress();drawFlash();};
-if($('#fAgain'))$('#fAgain').onclick=()=>{const v=fQueue[fIdx];if(!v)return;vSrsUpdate(v.id,false);save();fQueue.push(v);fIdx++;fShow=false;drawFlash();};
-if($('#vMode'))$('#vMode').onclick=()=>{vFlash=!vFlash;$('#vMode').textContent=vFlash?'Liste moduna geç':'Kart moduna geç';$('#vList').style.display=vFlash?'none':'';$('#vFlash').style.display=vFlash?'':'none';renderVocab();};
-if($('#vSearch'))$('#vSearch').oninput=()=>{vLimit=60;renderVocab();};
 
 /* ---------- dil bilgisi (G.js) & konu yönlendirmesi (Görev 7) ---------- */
 let gRendered=false,pendingGrammarTopic=null;
@@ -806,171 +685,9 @@ function renderIosWarn(){
   }
 }
 
-/* ---------- Kalıp Avcısı (tembel yüklü KD & KW) ---------- */
-const KPREPS=['إلى','على','من','في','عن','بـ','لـ','مع'];
-const kKnown=()=>st('kalipKnown',{});
-const arWrap=t=>esc(t).replace(/([\u0600-\u06FF][\u0600-\u06FF ـ\/+:]*[\u0600-\u06FF]|[\u0600-\u06FF])/g,'<span class="ar" dir="rtl" style="font-size:1.05em">$1</span>');
-const shortTr=t=>t.replace(/\(.*?\)/g,'').split(';')[0].replace(/\s+/g,' ').trim()||t;
+/* ---------- Kalıp Avcısı modülü (js/features/kalip.js) için ortak yardımcı ---------- */
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
-const wpick=(arr,wf)=>{const w=arr.map(wf);let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=w[i];if(r<=0)return arr[i];}return arr[arr.length-1];};
-
-let _kwk=null,_multiMap=null;
-function getKWK(){
-  if(_kwk)return _kwk;
-  const KW=DATA().KW;if(!KW)return {kel:[],fi:[]};
-  _kwk={kel:KW.kel.map(r=>({n:r[0],ar:r[1],tr:r[2],tur:r[3],s:r[4],t:r[5],k:r[6],id:'k'+r[0]})),fi:KW.fi.map(r=>({n:r[0],ar:r[1],tr:r[2],s:r[3],t:r[4],k:r[5],id:'f'+r[0]}))};
-  return _kwk;
-}
-function getMultiMap(){
-  if(_multiMap)return _multiMap;
-  const KD=DATA().KD;if(!KD)return {};
-  const g={};KD.fiil.forEach(x=>{(g[x.m]=g[x.m]||[]).push(x);});
-  const o={};Object.values(g).forEach(L=>{if(new Set(L.map(y=>y.p)).size>1)L.forEach(y=>o[y.n]=L);});
-  _multiMap=o;return o;
-}
-
-let kwSet='kel',kwF='top',kwQ='',kTab='liste',kFilter='top',kQ='',kSort='k',kType='edat',kTag='all',kTimer=null,kMode='fiil',kRound=null;
-function kStop(){if(kTimer){clearInterval(kTimer);kTimer=null;}}
-function renderKalip(){
-  if(!DATA().KD||!DATA().KW)return;
-  kStop();
-  chipRow($('#kTabs'),[['liste','Fiil + harf-i cer'],['refleks','Refleks antrenmanı'],['siklik','Edat ve bağlaç sıklığı'],['kelime','Sık kelime ve fiil']],kTab,c=>{kTab=c;renderKalip();});
-  $('#kListe').style.display=kTab==='liste'?'':'none';
-  $('#kRef').style.display=kTab==='refleks'?'':'none';
-  $('#kSik').style.display=kTab==='siklik'?'':'none';
-  $('#kKel').style.display=kTab==='kelime'?'':'none';
-  if(kTab==='liste')renderKList();
-  else if(kTab==='refleks')renderKRefMenu();
-  else if(kTab==='kelime')renderKWords();
-  else renderKSik();
-}
-function renderKList(){
-  const KD=DATA().KD,mm=getMultiMap(),kk=kKnown();
-  const filters=[['top','Öncelik: ilk 20'],['all','Hepsi ('+KD.fiil.length+')'],['multi','Çift kalıplı (tuzak)'],...KPREPS.map(p=>['p:'+p,p])];
-  chipRow($('#kFilters'),filters,kFilter,c=>{kFilter=c;renderKList();});
-  let L=KD.fiil.filter(x=>kFilter==='all'||(kFilter==='top'&&x.n<=20)||(kFilter==='multi'&&mm[x.n])||(kFilter.startsWith('p:')&&x.p===kFilter.slice(2)));
-  const q=kQ.trim().toLowerCase();if(q)L=L.filter(x=>(x.v+' '+x.p+' '+x.m+' '+x.tr).toLowerCase().includes(q));
-  const n=KD.fiil.filter(x=>kk[x.n]).length;
-  $('#kProg').innerHTML=`<div class="row" style="justify-content:space-between"><span class="small">Bildiğin: <b>${n}</b> / ${KD.fiil.length}</span><span class="small muted">%${Math.round(n/KD.fiil.length*100)}</span></div><div class="bar" style="margin-top:6px"><i style="width:${n/KD.fiil.length*100}%"></i></div>`;
-  $('#kItems').innerHTML=L.length?L.map(x=>`<div class="vocab"><div class="vocab-ar ar" dir="rtl">${esc(x.v+' '+x.p)} <span class="small muted" style="font-size:1.1rem">(${esc(x.m)})</span></div><div class="tr">${esc(x.tr)}</div><div class="vocab-foot"><span class="small muted">${x.s}/15 sınav · metinde ${x.t}${mm[x.n]?' · <span class="pill gold">çift kalıplı</span>':''}</span><button type="button" class="mark ${kk[x.n]?'known':''}" data-k="${x.n}">${kk[x.n]?'✓ Biliyorum':'Biliyorum'}</button></div></div>`).join(''):'<div class="empty">Sonuç yok.</div>';
-  $('#kItems').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const m=kKnown();const i=b.dataset.k;if(m[i])delete m[i];else m[i]=true;save();renderKList();});
-  kFlashSync('k',L);
-}
-function renderKWords(){
-  const KWK=getKWK(),kk=st('kwKnown',{}),L0=KWK[kwSet];
-  chipRow($('#kwSet'),[['kel','Kelimeler ('+KWK.kel.length+')'],['fi','Fiiller ('+KWK.fi.length+')']],kwSet,c=>{kwSet=c;kwF='top';renderKWords();});
-  chipRow($('#kwFil'),[['top','İlk 50'],['all','Hepsi'],['sikta','Şıkta çıkanlar'],['unk','Bilmediklerim']],kwF,c=>{kwF=c;renderKWords();});
-  let L=L0.filter(x=>kwF==='all'||(kwF==='top'&&x.n<=50)||(kwF==='sikta'&&x.k>=2)||(kwF==='unk'&&!kk[x.id]));
-  if(kwF==='sikta')L=[...L].sort((a,b)=>b.k-a.k||a.n-b.n);
-  const q=kwQ.trim();if(q)L=L0.filter(x=>(x.ar+' '+x.tr).toLowerCase().includes(q.toLowerCase()));
-  const n=L0.filter(x=>kk[x.id]).length;
-  $('#kwProg').innerHTML=`<div class="row" style="justify-content:space-between"><span class="small">Bildiğin: <b>${n}</b> / ${L0.length}</span><span class="small muted">%${Math.round(n/L0.length*100)}</span></div><div class="bar" style="margin-top:6px"><i style="width:${n/L0.length*100}%"></i></div>`;
-  $('#kwItems').innerHTML=L.length?L.map(x=>`<div class="vocab"><div class="vocab-ar ar" dir="rtl">${esc(x.ar)}</div><div class="tr">${arWrap(x.tr)}</div><div class="vocab-foot"><span class="small muted">${x.tur?esc(x.tur)+' · ':''}${x.s}/15 sınav · metinde ${x.t}${x.k?' · <b style="color:var(--gold)">şıkta '+x.k+'</b>':''}</span><button type="button" class="mark ${kk[x.id]?'known':''}" data-w="${x.id}">${kk[x.id]?'✓ Biliyorum':'Biliyorum'}</button></div></div>`).join(''):'<div class="empty">Sonuç yok.</div>';
-  $('#kwItems').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const m=st('kwKnown',{});const i=b.dataset.w;if(m[i])delete m[i];else m[i]=true;save();renderKWords();});
-  kFlashSync('kw',L);
-}
-function renderKRefMenu(){
-  kStop();const b=st('kalipBest',{});
-  $('#kRefBox').innerHTML=`<div class="grid">
-    <div class="card"><h3>Fiil → harf-i cer</h3><p class="small muted" style="margin:0 0 10px">Fiili gör, doğru harf-i ceri 6 saniyede seç. 10 soru.</p><div class="row" style="justify-content:space-between"><span class="small muted">${b.fiil!=null?'Rekor: <b>'+b.fiil+'</b>':''}</span><button type="button" class="btn small" data-m="fiil">Başla</button></div></div>
-    <div class="card"><h3>Bağlaç → anlam</h3><p class="small muted" style="margin:0 0 10px">Bağlacı gör, anlamını 6 saniyede seç.</p><div class="row" style="justify-content:space-between"><span class="small muted">${b.bag!=null?'Rekor: <b>'+b.bag+'</b>':''}</span><button type="button" class="btn small" data-m="bag">Başla</button></div></div>
-    <div class="card"><h3>Sık kelime → anlam</h3><p class="small muted" style="margin:0 0 10px">Sık geçen 367 kelime. Bilmediklerin öne gelir.</p><div class="row" style="justify-content:space-between"><span class="small muted">${b.kel!=null?'Rekor: <b>'+b.kel+'</b>':''}</span><button type="button" class="btn small" data-m="kel">Başla</button></div></div>
-    <div class="card"><h3>Sık fiil → anlam</h3><p class="small muted" style="margin:0 0 10px">En sık 214 fiil (mazi – muzari).</p><div class="row" style="justify-content:space-between"><span class="small muted">${b.fi!=null?'Rekor: <b>'+b.fi+'</b>':''}</span><button type="button" class="btn small" data-m="fi">Başla</button></div></div>
-  </div>`;
-  $('#kRefBox').querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>startKRound(x.dataset.m));
-}
-function kPool(mode){
-  const KD=DATA().KD,KWK=getKWK();
-  if(mode==='fiil'){const kk=kKnown();const un=KD.fiil.filter(x=>!kk[x.n]);return un.length>=10?un:KD.fiil;}
-  if(mode==='kel'||mode==='fi'){const kk=st('kwKnown',{});const un=KWK[mode].filter(x=>!kk[x.id]);return un.length>=10?un:KWK[mode];}
-  return KD.bag;
-}
-function startKRound(mode){
-  kMode=mode;const pool=[...kPool(mode)];const qs=[];
-  while(qs.length<10&&pool.length){const x=wpick(pool,y=>mode==='fiil'?y.s:mode==='bag'?y.s+y.k:y.s+y.k*2+1);pool.splice(pool.indexOf(x),1);qs.push(x);}
-  kRound={qs,i:0,score:0,ok:0,combo:0,ans:null,left:6};nextKQ();
-}
-function nextKQ(){
-  kStop();const R=kRound,KD=DATA().KD,KWK=getKWK(),mm=getMultiMap();
-  if(R.i>=R.qs.length){
-    const b=st('kalipBest',{});const nb=b[kMode]==null||R.score>b[kMode];if(nb){b[kMode]=R.score;save();}
-    $('#kRefBox').innerHTML=`<div class="card empty"><div class="stat">${R.ok} / ${R.qs.length} doğru · ${R.score} puan</div>${nb?'<div>Yeni rekor!</div>':''}<div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn" id="kAgain">Tekrar</button><button type="button" class="btn ghost" id="kMenu">Menü</button></div></div>`;
-    $('#kAgain').onclick=()=>startKRound(kMode);$('#kMenu').onclick=renderKRefMenu;return;
-  }
-  const x=R.qs[R.i];R.ans=null;R.left=6;
-  let opts,correct,stem;
-  if(kMode==='fiil'){
-    const same=mm[x.n]?mm[x.n].map(y=>y.p):[x.p];correct=[...new Set(same)];
-    const dis=shuffle(KPREPS.filter(p=>!correct.includes(p))).slice(0,5-correct.length);opts=shuffle([...correct,...dis]);
-    stem=`<div class="ar" style="font-size:2.2rem">${esc(x.v)} ____</div><div class="ar muted" style="font-size:1.1rem">${esc(x.m)}</div>`;
-  }else if(kMode==='kel'||kMode==='fi'){
-    const ans=shortTr(x.tr);correct=[ans];
-    const dis=shuffle(KWK[kMode].filter(y=>shortTr(y.tr)!==ans)).map(y=>shortTr(y.tr)).filter((v,i,a)=>a.indexOf(v)===i&&v.length<40).slice(0,3);
-    opts=shuffle([ans,...dis]);stem=`<div class="ar" style="font-size:2.2rem">${esc(x.ar)}</div>`;
-  }else{
-    const dis=shuffle(KD.bag.filter(y=>y.tr!==x.tr)).filter((y,i,a)=>a.findIndex(z=>z.tr===y.tr)===i).slice(0,3).map(y=>y.tr);
-    correct=[x.tr];opts=shuffle([x.tr,...dis]);stem=`<div class="ar" style="font-size:2.2rem">${esc(x.ar)}</div>`;
-  }
-  R.cur={x,opts,correct};
-  $('#kRefBox').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><button type="button" class="btn ghost small" id="kBack">← Menü</button><span class="small">Soru ${R.i+1}/${R.qs.length} · <b>${R.score}</b> puan${R.combo>=3?' · seri x'+R.combo:''}</span></div><div class="card" style="text-align:center"><div class="bar" style="margin-bottom:12px"><i id="kBar" style="width:100%;background:var(--gold);transition:width 1s linear"></i></div>${stem}<div id="kOpts" style="margin-top:14px;display:grid;grid-template-columns:${kMode==='fiil'?'repeat(auto-fit,minmax(70px,1fr))':'1fr'};gap:8px">${opts.map(o=>`<button type="button" class="opt" data-o="${esc(o)}" style="justify-content:center;margin:0"><span class="${kMode==='fiil'?'ar':''}" style="${kMode==='fiil'?'font-size:1.6rem':''}">${esc(o)}</span></button>`).join('')}</div><div id="kFb" style="margin-top:12px;text-align:start" aria-live="polite"></div></div>`;
-  $('#kBack').onclick=renderKRefMenu;
-  $('#kOpts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>kAnswer(b.dataset.o));
-  requestAnimationFrame(()=>{const bar=$('#kBar');if(bar)bar.style.width='0%';});
-  kTimer=setInterval(()=>{R.left--;if(R.left<=0)kAnswer(null);},1000);
-}
-function kAnswer(o){
-  const R=kRound,mm=getMultiMap();if(R.ans!==null&&R.ans!==undefined)return;R.ans=o===null?'__timeout':o;kStop();
-  const {x,correct}=R.cur;const ok=o!==null&&correct.includes(o);act(ok);
-  if(ok){R.ok++;R.combo++;R.score+=10+Math.max(0,R.left)*2+Math.min(R.combo-1,5);}else R.combo=0;
-  document.querySelectorAll('#kOpts .opt').forEach(b=>{b.disabled=true;const v=b.dataset.o;if(correct.includes(v))b.classList.add('right');else if(v===o)b.classList.add('wrong');});
-  let info;
-  if(kMode==='fiil'){const L=mm[x.n]||[x];info=L.map(y=>`<div><span class="ar" style="font-size:1.2rem">${esc(y.v+' '+y.p)}</span> <span class="small">${esc(y.tr)}</span></div>`).join('');}
-  else if(kMode==='kel'||kMode==='fi')info=`<div class="small">${arWrap(x.tr)} · ${x.s}/15 sınav</div>`;
-  else info=`<div class="small">${esc(x.tr)} · <span class="pill">${esc(x.tur)}</span></div>`;
-  $('#kFb').innerHTML=`<div class="explain"><b>${ok?'Doğru':(o===null?'Süre doldu':'Yanlış')}.</b> ${info}</div><div style="margin-top:8px;text-align:end"><button type="button" class="btn" id="kNext">${R.i+1>=R.qs.length?'Bitir':'Sonraki'}</button></div>`;
-  if(!ok){const w=st('wrongs',[]);const qid='k'+kMode+x.n;if(!w.some(z=>z.qid===qid))w.unshift({qid,type:'dilb',src:'Kalıp Avcısı',text:kMode==='fiil'?x.v+' ____':x.ar,note:kMode==='fiil'?'Doğru: '+(mm[x.n]||[x]).map(y=>y.v+' '+y.p+' ('+y.tr+')').join(' / '):'Anlamı: '+x.tr,date:today()});save();}
-  $('#kNext').onclick=()=>{R.i++;nextKQ();};
-}
-const tagsOf=x=>[...new Set(x.tur.split('/').map(s=>s.replace(/\(.*?\)/g,'').trim()).filter(Boolean))];
-function renderKSik(){
-  const KD=DATA().KD;
-  chipRow($('#kSikType'),[['edat','Edatlar ('+KD.edat.length+')'],['bag','Bağlaçlar ('+KD.bag.length+')']],kType,c=>{kType=c;kTag='all';renderKSik();});
-  const L0=KD[kType];const tc={};L0.forEach(x=>tagsOf(x).forEach(t=>tc[t]=(tc[t]||0)+1));
-  const tags=Object.entries(tc).filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]);
-  chipRow($('#kSikTag'),[['all','Hepsi'],...tags.map(([t,n])=>[t,t+' ('+n+')'])],kTag,c=>{kTag=c;renderKSik();});
-  chipRow($('#kSikSort'),[['k','Şıkta çıkan'],['s','Kaç sınavda'],['t','Metinde toplam']],kSort,c=>{kSort=c;renderKSik();});
-  const top=[...L0].sort((a,b)=>b.k-a.k).slice(0,8);
-  $('#kTop').innerHTML=`<div class="small muted" style="margin-bottom:6px">Şıklarda en çok sorulan ${kType==='edat'?'edatlar':'bağlaçlar'}:</div><div class="row" style="gap:6px">${top.map(x=>`<span class="pill gold"><span class="ar" style="font-size:1.1rem">${esc(x.ar)}</span> · ${x.k}</span>`).join('')}</div>`;
-  const L=L0.filter(x=>kTag==='all'||tagsOf(x).includes(kTag)).sort((a,b)=>b[kSort]-a[kSort]||b.t-a.t);
-  const mx=Math.max(...L.map(x=>x[kSort]),1);
-  $('#kSikList').innerHTML=L.map(x=>`<div class="vocab"><div class="vocab-ar ar" dir="rtl">${esc(x.ar)}</div><div class="tr">${esc(x.tr)}</div><div class="small muted"><span class="pill">${esc(x.tur)}</span> ${x.s}/15 sınav · metinde ${x.t} · <b>şıkta ${x.k}</b></div><div class="bar" style="margin-top:4px;height:5px"><i style="width:${x[kSort]/mx*100}%"></i></div></div>`).join('');
-}
-const KF={
-  k:{on:false,list:'#kItems',box:'#kFlash',btn:'#kMode',known:()=>kKnown(),id:x=>x.n,
-    front:x=>`<div class="ar">${esc(x.v)} <span style="color:var(--gold)">… ؟</span></div><div class="small muted" style="margin-top:4px">Hangi harf-i cer?</div>`,
-    back:x=>`<div class="ar" style="font-size:1.6rem;color:var(--accent)">${esc(x.v+' '+x.p)}</div><b style="color:var(--ink)">${esc(x.tr)}</b><br><span class="small">Mâzi: <bdi class="ar" dir="rtl">${esc(x.m)}</bdi></span>`},
-  kw:{on:false,list:'#kwItems',box:'#kwFlash',btn:'#kwMode',known:()=>st('kwKnown',{}),id:x=>x.id,
-    front:x=>`<div class="ar">${esc(x.ar)}</div>`,
-    back:x=>`<b style="color:var(--ink)">${arWrap(x.tr)}</b><br><span class="small">${x.tur?esc(x.tur)+' · ':''}${x.s}/15 sınav</span>`}
-};
-const kfState={};
-function kFlashSync(key,L){
-  const c=KF[key];$(c.list).style.display=c.on?'none':'';$(c.box).style.display=c.on?'':'none';$(c.btn).textContent=c.on?'Liste moduna geç':'Kart moduna geç';
-  if(!c.on)return;const kk=c.known();kfState[key]={q:shuffle(L.filter(x=>!kk[c.id(x)])),i:0,show:false};kFlashDraw(key);
-}
-function kFlashDraw(key){
-  const c=KF[key],S=kfState[key],box=$(c.box);
-  if(!S.q.length||S.i>=S.q.length){box.innerHTML=`<div class="card flash"><div class="empty">Bu gruptaki tüm kartları bitirdin. 🎉</div></div>`;return;}
-  const x=S.q[S.i];
-  box.innerHTML=`<div class="card flash" data-flip="1"><div class="small muted">${S.i+1} / ${S.q.length}</div>${c.front(x)}${S.show?`<div class="back">${c.back(x)}</div>`:'<div class="back small">Cevabı görmek için dokun</div>'}</div><div class="row" style="justify-content:center;margin-top:8px"><button type="button" class="btn bad" data-a="again">Tekrar et</button><button type="button" class="btn" data-a="know">Biliyorum</button></div>`;
-  box.querySelector('[data-flip]').onclick=()=>{S.show=!S.show;kFlashDraw(key);};
-  box.querySelector('[data-a="again"]').onclick=()=>{S.q.push(x);S.i++;S.show=false;kFlashDraw(key);};
-  box.querySelector('[data-a="know"]').onclick=()=>{c.known()[c.id(x)]=true;save();S.i++;S.show=false;kFlashDraw(key);};
-}
-if($('#kMode'))$('#kMode').onclick=()=>{KF.k.on=!KF.k.on;renderKList();};
-if($('#kwMode'))$('#kwMode').onclick=()=>{KF.kw.on=!KF.kw.on;renderKWords();};
-if($('#kSearch'))$('#kSearch').oninput=e=>{kQ=e.target.value;renderKList();};
-if($('#kwSearch'))$('#kwSearch').oninput=e=>{kwQ=e.target.value;renderKWords();};
+function kStop(){if(window.YDS&&typeof window.YDS.stopKalip==='function')window.YDS.stopKalip();}
 
 /* ---------- ilk açılış 10 soruluk seviye belirleme testi (Görev 18) ---------- */
 let ptState=null;
@@ -1043,13 +760,18 @@ const ROUTE_SCRIPTS={
   alistirma:['js/data/Q.js','js/data/PAS.js','js/data/G.js','js/features/tts.js','js/features/gloss.js'],
   deneme:['js/data/Q.js','js/data/B.js','js/data/PAS.js','js/data/S.js','js/features/mock-exam.js'],
   okuma:['js/data/R.js','js/features/reading.js','js/features/tts.js'],
-  kelime:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/features/tts.js'],
-  kalip:['js/data/KW.js','js/data/KD.js','js/features/tts.js','js/features/gloss.js'],
+  kelime:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/features/vocab.js','js/features/tts.js'],
+  kalip:['js/data/KW.js','js/data/KD.js','js/features/kalip.js','js/features/tts.js','js/features/gloss.js'],
   sozluk:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/features/dict.js','js/features/tts.js'],
   dilbilgisi:['js/data/G.js'],
   sinav:['js/data/S.js'],
   oyunlar:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/data/G.js','js/features/games.js'],
   takip:['js/data/S.js','js/features/notify.js']
+};
+const TAB_GROUP={
+  alistirma:'banka',deneme:'banka',yanlis:'banka',
+  kalip:'kelime',sozluk:'kelime',oyunlar:'kelime',
+  sinav:'dilbilgisi'
 };
 
 async function route(){
@@ -1057,7 +779,7 @@ async function route(){
   const h=rawH==='strateji'?'sinav':rawH;
   const v=VIEWS.includes(h)?h:'ana';
   VIEWS.forEach(x=>{const el=$('#v-'+x);if(el)el.classList.toggle('on',x===v);});
-  const tabV=v==='alistirma'?'banka':v;
+  const tabV=TAB_GROUP[v]||v;
   document.querySelectorAll('#tabs a').forEach(a=>{
     const on=a.dataset.v===tabV;
     a.classList.toggle('on',on);
@@ -1089,10 +811,8 @@ async function route(){
   // Veri yüklendikten sonra ilgili ekranı çiz
   if(v==='banka'){bStart();}
   else if(v==='alistirma'){startQ();}
-  else if(v==='kelime'){renderVCats();renderVocab();}
   else if(v==='dilbilgisi'){renderGrammar();}
   else if(v==='sinav'){renderStrategies();}
-  else if(v==='kalip'){renderKalip();}
   else if(v==='takip'){renderStats();renderPlan();renderExams();}
 
   try{const hk=window.YDS&&window.YDS.hooks&&window.YDS.hooks[v];if(hk)hk();}catch(e){console.error(e);}
@@ -1831,7 +1551,7 @@ setTimeout(()=>{checkApkUpdate(false);},2500);
 
 /* ---------- dış modüller için API ---------- */
 window.YDS=Object.assign(window.YDS||{},{
-  st,save,esc,toast,$,buzz,today,act,findB,trackAnswer,checkApkUpdate,
+  st,save,esc,toast,$,buzz,today,addDays,normAr,chipRow,shuffle,SRS_INT,act,findB,trackAnswer,checkApkUpdate,
   allVocab:buildAllVocab,
   get B(){return ensureB();},
   get Q(){return ensureQ();},

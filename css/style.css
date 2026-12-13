@@ -591,5 +591,6 @@ tr.me td{background:var(--gold-soft)}
 .eco-links a:hover{background:rgba(214,176,94,.24);border-color:#f3d992;color:#fff}
 @media (max-width:780px){.eco-links{display:none}}
 a.chip{text-decoration:none}
+.subtabs{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
 .irab-go{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:.85rem;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--accent-soft);min-height:38px}
 .irab-go:hover{border-color:var(--accent);text-decoration:underline}

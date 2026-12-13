@@ -50,16 +50,10 @@
 </header>
 <nav class="tabs" aria-label="Ana sekmeler"><div class="tabs-wrap"><div class="inner" id="tabs" role="tablist">
   <a href="#ana" data-v="ana" role="tab">Ana sayfa</a>
-  <a href="#banka" data-v="banka" role="tab">Soru Bankası</a>
-  <a href="#deneme" data-v="deneme" role="tab">Deneme Sınavı</a>
+  <a href="#banka" data-v="banka" role="tab">Soru &amp; Deneme</a>
   <a href="#okuma" data-v="okuma" role="tab">Okuma</a>
-  <a href="#kelime" data-v="kelime" role="tab">Kelime &amp; Kalıplar</a>
-  <a href="#sozluk" data-v="sozluk" role="tab">Sözlük</a>
-  <a href="#dilbilgisi" data-v="dilbilgisi" role="tab">Dil Bilgisi</a>
-  <a href="#kalip" data-v="kalip" role="tab">Kalıp Avcısı</a>
-  <a href="#oyunlar" data-v="oyunlar" role="tab">Oyunlar</a>
-  <a href="#yanlis" data-v="yanlis" role="tab">Yanlış Defteri</a>
-  <a href="#sinav" data-v="sinav" role="tab">Sınav &amp; Strateji</a>
+  <a href="#kelime" data-v="kelime" role="tab">Kelime &amp; Sözlük</a>
+  <a href="#dilbilgisi" data-v="dilbilgisi" role="tab">Konular &amp; Strateji</a>
   <a href="#takip" data-v="takip" role="tab">Plan &amp; Takip</a>
   <a href="#profil" data-v="profil" role="tab">Profil</a>
 </div></div></nav>
@@ -71,12 +65,24 @@
 </section>
 
 <section class="view" id="v-deneme" aria-label="Süreli Deneme Sınavı">
-  <h2>Süreli Deneme Sınavı</h2>
+  <h2>Soru &amp; Deneme</h2>
+  <div class="chips subtabs" role="navigation" aria-label="Soru ve deneme alt bölümleri">
+    <a class="chip" href="#banka">Seviyeli (A1–C1)</a>
+    <a class="chip" href="#alistirma">Kategoriye göre</a>
+    <a class="chip on" href="#deneme" aria-current="page">Süreli Deneme</a>
+    <a class="chip" href="#yanlis">Yanlış Defteri</a>
+  </div>
   <div id="mockBox"></div>
 </section>
 
 <section class="view" id="v-sozluk" aria-label="Sözlük">
-  <h2>Sözlük</h2>
+  <h2>Kelime &amp; Sözlük</h2>
+  <div class="chips subtabs" role="navigation" aria-label="Kelime ve sözlük alt bölümleri">
+    <a class="chip" href="#kelime">Kelime &amp; SRS</a>
+    <a class="chip" href="#kalip">Kalıp Avcısı</a>
+    <a class="chip on" href="#sozluk" aria-current="page">Sözlük</a>
+    <a class="chip" href="#oyunlar">Oyunlar</a>
+  </div>
   <div id="dictBox"></div>
 </section>
 
@@ -86,7 +92,11 @@
 </section>
 
 <section class="view" id="v-sinav" aria-label="Sınav yapısı ve stratejiler">
-  <h2>Sınav yapısı &amp; stratejiler</h2>
+  <h2>Konular &amp; Strateji</h2>
+  <div class="chips subtabs" role="navigation" aria-label="Konular ve strateji alt bölümleri">
+    <a class="chip" href="#dilbilgisi">Dil Bilgisi (17)</a>
+    <a class="chip on" href="#sinav" aria-current="page">Sınav &amp; Stratejiler</a>
+  </div>
   <p class="lead">80 soru, 180 dakika, beş seçenek. Her doğru 1,25 puan; yanlış doğruyu götürmez.</p>
   <div class="card">
     <table>
@@ -111,7 +121,13 @@
 
 <!-- KELİME -->
 <section class="view" id="v-kelime" aria-label="Kelime ve Kalıplar">
-  <h2>Kelime &amp; Kalıplar</h2>
+  <h2>Kelime &amp; Sözlük</h2>
+  <div class="chips subtabs" role="navigation" aria-label="Kelime ve sözlük alt bölümleri">
+    <a class="chip on" href="#kelime" aria-current="page">Kelime &amp; SRS</a>
+    <a class="chip" href="#kalip">Kalıp Avcısı</a>
+    <a class="chip" href="#sozluk">Sözlük</a>
+    <a class="chip" href="#oyunlar">Oyunlar</a>
+  </div>
   <p class="lead">1.000'den fazla akademik kelime, harf-i cerli fiil, edat ve bağlaç. Bildiklerini işaretle; kart modunda aralıklı tekrar ile çalış.</p>
   <div class="row" style="margin-bottom:10px">
     <input type="search" id="vSearch" placeholder="Arapça ya da Türkçe ara…" aria-label="Kelime ara" style="flex:1 1 220px">
@@ -131,14 +147,24 @@
 
 <!-- DİL BİLGİSİ -->
 <section class="view" id="v-dilbilgisi" aria-label="Dil bilgisi konuları">
-  <h2>Dil bilgisi konuları</h2>
-  <p class="lead">Boşluk doldurma ve cloze sorularında en çok işe yarayan 13 temel konu. Her konuda kural, örnek ve sınav ipucu var.</p>
+  <h2>Konular &amp; Strateji</h2>
+  <div class="chips subtabs" role="navigation" aria-label="Konular ve strateji alt bölümleri">
+    <a class="chip on" href="#dilbilgisi" aria-current="page">Dil Bilgisi (17)</a>
+    <a class="chip" href="#sinav">Sınav &amp; Stratejiler</a>
+  </div>
+  <p class="lead">Boşluk doldurma, cloze ve çeviri sorularında en çok işe yarayan 17 temel konu. Her konuda kural, örnek ve sınav ipucu var.</p>
   <div id="gList"></div>
 </section>
 
 <!-- KALIP AVCISI -->
 <section class="view" id="v-kalip" aria-label="Kalıp Avcısı">
-  <h2>Kalıp Avcısı</h2>
+  <h2>Kelime &amp; Sözlük</h2>
+  <div class="chips subtabs" role="navigation" aria-label="Kelime ve sözlük alt bölümleri">
+    <a class="chip" href="#kelime">Kelime &amp; SRS</a>
+    <a class="chip on" href="#kalip" aria-current="page">Kalıp Avcısı</a>
+    <a class="chip" href="#sozluk">Sözlük</a>
+    <a class="chip" href="#oyunlar">Oyunlar</a>
+  </div>
   <p class="lead">Fiili gör, harf-i ceri hatırla. Bağlacı gör, ilişkiyi tanı. Sınav sıklıklarına göre öncelikli tekrar.</p>
   <div class="tip">Bunlar ilk eleme içindir: kalıbı tanı, adayı bul, sonra cümleye bir kez bakıp doğrula. <b>Çift kalıplı</b> işaretli fiillere özellikle dikkat.</div>
   <div class="chips" id="kTabs" style="margin-top:12px" role="group" aria-label="Kalıp Avcısı sekmeleri"></div>
@@ -177,12 +203,14 @@
 
 <!-- SORU BANKASI -->
 <section class="view" id="v-banka" aria-label="Seviyeli soru bankası">
-  <h2>Soru bankası</h2>
-  <div class="chips" role="group" aria-label="Çalışma modu">
+  <h2>Soru &amp; Deneme</h2>
+  <div class="chips subtabs" role="navigation" aria-label="Soru ve deneme alt bölümleri">
     <a class="chip on" href="#banka" aria-current="page">Seviyeli (A1–C1)</a>
     <a class="chip" href="#alistirma">Kategoriye göre</a>
+    <a class="chip" href="#deneme">Süreli Deneme</a>
+    <a class="chip" href="#yanlis">Yanlış Defteri</a>
   </div>
-  <p class="lead">A1'den C1'e 1.000'den fazla seviyeli soru. Her soruda Türkçe çözüm; gramer ve çeviri sorularında adım adım analiz ve konu bağlantısı.</p>
+  <p class="lead">A1'den C1'e 1.100'den fazla seviyeli soru. Her soruda Türkçe çözüm; gramer ve çeviri sorularında adım adım analiz ve konu bağlantısı.</p>
   <div id="bToday"></div>
   <div id="lvPath"></div>
   <div class="toggle-row" id="bTools">
@@ -205,10 +233,12 @@
 
 <!-- ALIŞTIRMA -->
 <section class="view" id="v-alistirma" aria-label="Kategoriye göre alıştırma">
-  <h2>Soru bankası</h2>
-  <div class="chips" role="group" aria-label="Çalışma modu">
+  <h2>Soru &amp; Deneme</h2>
+  <div class="chips subtabs" role="navigation" aria-label="Soru ve deneme alt bölümleri">
     <a class="chip" href="#banka">Seviyeli (A1–C1)</a>
     <a class="chip on" href="#alistirma" aria-current="page">Kategoriye göre</a>
+    <a class="chip" href="#deneme">Süreli Deneme</a>
+    <a class="chip" href="#yanlis">Yanlış Defteri</a>
   </div>
   <p class="lead">Kategoriye göre tüm ana banka soruları. Yanlış yaptığın soru otomatik olarak yanlış defterine düşer.</p>
   <div class="chips" id="qCats" role="group" aria-label="Alıştırma kategorileri"></div>
@@ -217,14 +247,26 @@
 
 <!-- OYUNLAR -->
 <section class="view" id="v-oyunlar" aria-label="Oyunlar">
-  <h2>Oyunlar</h2>
+  <h2>Kelime &amp; Sözlük</h2>
+  <div class="chips subtabs" role="navigation" aria-label="Kelime ve sözlük alt bölümleri">
+    <a class="chip" href="#kelime">Kelime &amp; SRS</a>
+    <a class="chip" href="#kalip">Kalıp Avcısı</a>
+    <a class="chip" href="#sozluk">Sözlük</a>
+    <a class="chip on" href="#oyunlar" aria-current="page">Oyunlar</a>
+  </div>
   <p class="lead">Kelime ve cümle yapısını oyunla pekiştir. Oyunlar önce henüz "biliyorum" demediğin kelimeleri kullanır.</p>
   <div id="gameBox"></div>
 </section>
 
 <!-- YANLIŞ -->
 <section class="view" id="v-yanlis" aria-label="Yanlış defteri">
-  <h2>Yanlış defteri</h2>
+  <h2>Soru &amp; Deneme</h2>
+  <div class="chips subtabs" role="navigation" aria-label="Soru ve deneme alt bölümleri">
+    <a class="chip" href="#banka">Seviyeli (A1–C1)</a>
+    <a class="chip" href="#alistirma">Kategoriye göre</a>
+    <a class="chip" href="#deneme">Süreli Deneme</a>
+    <a class="chip on" href="#yanlis" aria-current="page">Yanlış Defteri</a>
+  </div>
   <p class="lead">Alıştırmadaki, soru bankasındaki ve denemelerdeki yanlışların buraya gelir. Kendi yanlışlarını da ekleyebilirsin.</p>
   <div class="card">
     <h3>Elle ekle</h3>
@@ -356,17 +398,20 @@
   <div class="sheet-bg" data-close></div>
   <div class="sheet-panel" role="dialog" aria-label="Diğer bölümler">
     <div class="sheet-grip"></div>
-    <div class="sheet-grp">Çalış</div>
+    <div class="sheet-grp">Soru &amp; Deneme</div>
+    <a href="#banka">Seviyeli Soru Bankası (A1–C1)</a>
+    <a href="#alistirma">Kategoriye Göre Alıştırma</a>
     <a href="#deneme">Süreli Deneme Sınavı</a>
-    <a href="#alistirma">Kategoriye Göre Soru Çöz</a>
-    <a href="#dilbilgisi">Dil Bilgisi Konuları</a>
-    <a href="#oyunlar">Oyunlar</a>
-    <div class="sheet-grp">Araçlar</div>
-    <a href="#sozluk">Sözlük</a>
-    <a href="#kalip">Kalıp Avcısı</a>
     <a href="#yanlis">Yanlış Defteri</a>
+    <div class="sheet-grp">Kelime &amp; Sözlük</div>
+    <a href="#kelime">Kelime &amp; SRS</a>
+    <a href="#kalip">Kalıp Avcısı</a>
+    <a href="#sozluk">Sözlük</a>
+    <a href="#oyunlar">Oyunlar</a>
+    <div class="sheet-grp">Konular &amp; Strateji</div>
+    <a href="#dilbilgisi">Dil Bilgisi Konuları (17)</a>
     <a href="#sinav">Sınav Yapısı &amp; Stratejiler</a>
-    <div class="sheet-grp">Hesap</div>
+    <div class="sheet-grp">Hesap &amp; Takip</div>
     <a href="#profil">Profil &amp; Hesap</a>
     <a href="#takip">Plan, Takip &amp; Yedek</a>
     <a href="#gizlilik">Gizlilik Politikası</a>
