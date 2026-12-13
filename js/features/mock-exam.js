@@ -18,7 +18,7 @@
     {id:'ilgisiz', r:'76–80', n:5,  name:'Anlam bütünlüğü',       cats:['ilgisiz']}
   ];
 
-  let state=null,timer=null,mapOpen=false;
+  let state=null,timer=null,mapOpen=false,revFilter='wrong',revOpen=false;
 
   const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 
@@ -184,14 +184,69 @@
     };
   }
 
+  function irabLink(ar){
+    const clean=String(ar||'').replace(/[-_–—.…]{2,}|…/g,' ').replace(/\s+/g,' ').trim();
+    if(!/[\u0600-\u06FF]/.test(clean))return '';
+    return 'https://tumerkancimen.com/irab-motoru/?q='+encodeURIComponent(clean.split(/\s+/).slice(0,18).join(' '));
+  }
+
   function renderSummary(box){
     const sm=state.summary;
+    const PAS=(window.YDS_DATA&&window.YDS_DATA.PAS)||[];
     const rows=SPEC.map(s=>{
       const d=sm.sc[s.id]||{ok:0,n:s.n};
       const pct=d.n?Math.round(d.ok/d.n*100):0;
       return {s,ok:d.ok,n:d.n,pct};
     });
     const weak=[...rows].sort((a,b)=>a.pct-b.pct)[0];
+    const detailed=state.items.map((it,idx)=>{
+      const q=findItem(it.id);if(!q)return null;
+      const a=q.a==null?0:q.a;
+      const pick=state.ans[it.id];
+      const status=pick===undefined?'blank':(pick===a?'ok':'wrong');
+      const sec=SPEC.find(s=>s.id===it.sec);
+      return {idx,it,q,a,pick,status,sec};
+    }).filter(Boolean);
+    const nWrong=detailed.filter(x=>x.status==='wrong').length;
+    const nBlank=detailed.filter(x=>x.status==='blank').length;
+    const nOk=detailed.filter(x=>x.status==='ok').length;
+    const filtered=revFilter==='all'?detailed:detailed.filter(x=>x.status===revFilter);
+
+    const revHtml=revOpen?`
+      <div class="card" id="exRevCard">
+        <h3>Soru soru çözüm incelemesi</h3>
+        <div class="chips" role="group" aria-label="Çözüm filtresi">
+          <button type="button" class="chip${revFilter==='wrong'?' on':''}" data-rf="wrong">Yanlışlar (${nWrong})</button>
+          <button type="button" class="chip${revFilter==='blank'?' on':''}" data-rf="blank">Boşlar (${nBlank})</button>
+          <button type="button" class="chip${revFilter==='ok'?' on':''}" data-rf="ok">Doğrular (${nOk})</button>
+          <button type="button" class="chip${revFilter==='all'?' on':''}" data-rf="all">Tümü (${detailed.length})</button>
+        </div>
+        ${filtered.length?filtered.map(x=>{
+          const isStemAr=!x.q.stemTr&&/[\u0600-\u06FF]/.test(x.q.s||'');
+          const isOptAr=!(x.q.tr||x.q.c==='ilgisiz')&&/[\u0600-\u06FF]/.test((x.q.o||[])[0]||'');
+          const badge=x.status==='ok'?'<span class="pill" style="background:var(--ok-soft);color:var(--ok)">✓ Doğru</span>':x.status==='wrong'?'<span class="pill" style="background:var(--bad-soft);color:var(--bad)">✗ Yanlış</span>':'<span class="pill">○ Boş</span>';
+          const iUrl=isStemAr?irabLink(x.q.s):'';
+          return `<div style="border-top:1px solid var(--line);padding:14px 0">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+              <span><span class="pill gold">Soru ${x.idx+1}</span> <span class="pill">${esc(x.sec?x.sec.name:x.it.sec)}</span></span>
+              ${badge}
+            </div>
+            ${x.q.pi!==undefined&&PAS[x.q.pi]?`<div class="passage ar">${esc(PAS[x.q.pi])}</div>`:''}
+            <div class="q-stem${isStemAr?' ar':''}" style="white-space:pre-line;margin-bottom:8px">${esc(x.q.s)}</div>
+            <div>${x.q.o.map((o,oi)=>{
+              const cls=oi===x.a?' right':(x.pick===oi?' wrong':'');
+              return `<div class="opt${cls}" style="cursor:default;pointer-events:none"><span class="L">${LET[oi]})</span><span class="${isOptAr?'ar':''}" style="${isOptAr?'font-size:1.1em;flex:1':'flex:1'}">${esc(o)}</span></div>`;
+            }).join('')}</div>
+            <div class="explain" style="margin-top:8px">
+              <b>Doğru cevap: ${LET[x.a]})</b> ${x.pick!==undefined&&x.pick!==x.a?`<span class="small muted">(Senin seçimin: ${LET[x.pick]})</span> `:''}
+              ${esc(x.q.e||x.q.k||'Açıklama bulunmuyor.')}
+              ${Array.isArray(x.q.st)&&x.q.st.length?`<ol class="small" style="margin:6px 0 0 18px;padding:0">${x.q.st.map(st=>`<li>${esc(st)}</li>`).join('')}</ol>`:''}
+              ${iUrl?`<div><a class="irab-go" href="${esc(iUrl)}" target="_blank" rel="noopener">İ'râb Motoru'nda incele ↗</a></div>`:''}
+            </div>
+          </div>`;
+        }).join(''):'<div class="empty">Bu filtrede soru yok.</div>'}
+      </div>`:'';
+
     box.innerHTML=`<div class="card">
       <h3>${sm.timeout?'Süre doldu — Deneme sonucu':'Deneme tamamlandı'}</h3>
       <div class="stat3" style="margin-top:10px">
@@ -199,7 +254,7 @@
         <div class="stat"><b>${sm.tot}<i>/${sm.totalQ}</i></b><span>doğru</span></div>
         <div class="stat"><b>${sm.answered}<i>/${sm.totalQ}</i></b><span>işaretlenen</span></div>
       </div>
-      <div class="tip"><b>Öneri:</b> En zayıf bölümün <b>${esc(weak.s.name)}</b> (%${weak.pct}). <a href="#strateji">Stratejileri incele</a> veya <a href="#banka">Soru bankasında çalış</a>.</div>
+      <div class="tip"><b>Öneri:</b> En zayıf bölümün <b>${esc(weak.s.name)}</b> (%${weak.pct}). <a href="#sinav">Stratejileri incele</a> veya <a href="#banka">Soru bankasında çalış</a>.</div>
       <div style="overflow-x:auto;margin-top:10px">
         <table>
           <thead><tr><th>Soru</th><th>Bölüm</th><th class="num">Doğru</th><th class="num">Başarı</th></tr></thead>
@@ -208,12 +263,21 @@
       </div>
       <p class="small muted" style="margin-top:10px">Bu sonuç <b>Plan &amp; Takip → Deneme kaydı</b> bölümüne (${esc(sm.examName)}) eklendi; yanlış yaptığın sorular <b>Yanlış Defteri</b>'ne aktarıldı.</p>
       <div class="row" style="margin-top:12px">
-        <button type="button" class="btn" id="exRestart">Yeni deneme başlat</button>
-        <a class="btn ghost" href="#takip">Deneme kayıtlarını gör</a>
+        <button type="button" class="btn" id="exReviewToggle">${revOpen?'Çözüm incelemesini gizle':'Soruları ve çözümleri incele ('+(nWrong+nBlank)+' eksik)'}</button>
+        <button type="button" class="btn ghost" id="exRestart">Yeni deneme başlat</button>
+        <a class="btn ghost" href="#takip">Deneme kayıtları</a>
         <a class="btn ghost" href="#yanlis">Yanlış defteri</a>
       </div>
-    </div>`;
-    document.getElementById('exRestart').onclick=()=>{state=null;saveState();render();};
+    </div>${revHtml}`;
+    document.getElementById('exReviewToggle').onclick=()=>{
+      revOpen=!revOpen;
+      if(revOpen&&nWrong===0&&nBlank>0)revFilter='blank';
+      else if(revOpen&&nWrong===0&&nBlank===0)revFilter='all';
+      render();
+      if(revOpen){const c=document.getElementById('exRevCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});}
+    };
+    box.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{revFilter=b.dataset.rf;render();});
+    document.getElementById('exRestart').onclick=()=>{state=null;revOpen=false;revFilter='wrong';saveState();render();};
   }
 
   function renderQuestion(box){

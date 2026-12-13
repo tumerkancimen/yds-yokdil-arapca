@@ -885,10 +885,26 @@ function renderHome(){
       :`<div class="card home-prof"><div class="row" style="gap:10px;align-items:center"><span class="prof-avatar" aria-hidden="true">${esc(profileInitial(pName,sAcc.email))}</span><div><b>Merhaba, ${esc(pName)}</b><div class="small muted">${datePill}</div></div></div><a class="btn ghost small" href="#profil">Profilim</a></div>`)
     :`<div class="card home-prof"><div><b>Profil &amp; Sınav Hedefi</b><div class="small muted">${datePill}</div></div><a class="btn ghost small" href="#profil">Profil / Giriş</a></div>`;
 
+  const dailyMem=mem.daily&&mem.daily.date===today()?mem.daily:null;
+  const dailyDone=!!(dailyMem&&dailyMem.done);
+  const dailySquares=dailyDone?dailyMem.res.map(ok=>ok?'🟩':'🟥').join(''):'';
+  const dailyOk=dailyDone?dailyMem.res.filter(Boolean).length:0;
+  const dailyCard=`<div class="card" style="border-color:var(--gold)">
+    <div class="row" style="justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <span class="pill gold">Günün 5 Sorusu</span>
+        <div class="small muted" style="margin-top:4px">${dailyDone?`Bugünü tamamladın: ${dailySquares} <b>${dailyOk}/5</b>`:'Her gün herkese aynı 5 soru · 2 dakikalık mini test ve paylaşılabilir skor kartı'}</div>
+      </div>
+      <button type="button" class="btn small${dailyDone?' ghost':''}" id="hDaily">${dailyDone?'Skoru gör / Paylaş':'Başla →'}</button>
+    </div>
+  </div>
+  <div id="dailyHost"></div>`;
+
   el.innerHTML=`
   ${iosCard}
   ${homeProfCard}
   ${welcomeOrStats}
+  ${dailyCard}
   <div class="card today">
     <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Bugün</h3><span class="small muted">${n>=goal?'Hedef tamam':`${goal-n} soru kaldı`}</span></div>
     <div class="gbar" role="progressbar" aria-label="Günlük çalışma" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${goal}"><i style="width:${pct}%"></i></div>
@@ -913,6 +929,14 @@ function renderHome(){
   ${(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?'':`<a class="card apkcard" href="https://github.com/tumerkancimen/yds-yokdil-arapca/releases/latest/download/aibic-yds-arapca.apk" rel="noopener"><span class="apkic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 19h14"/></svg></span><span><b>Android uygulamasını indir</b><small>İmzalı APK · Aibic YDS Arapça · çevrimdışı çalışır</small></span></a>`}`;
 
   const ic=$('#iosClose');if(ic)ic.onclick=()=>{mem.iosTipDismissed=true;save();renderHome();};
+  const hd=$('#hDaily');if(hd)hd.onclick=async()=>{
+    hd.disabled=true;hd.textContent='Hazırlanıyor…';
+    try{
+      await window.YDS_LOAD(['js/data/Q.js','js/data/B.js','js/features/daily.js']);
+      if(window.YDS&&window.YDS.startDaily)window.YDS.startDaily();
+    }catch(e){toast('Günün soruları yüklenemedi.');}
+    hd.disabled=false;hd.textContent=dailyDone?'Skoru gör / Paylaş':'Başla →';
+  };
   const hp=$('#hPlace');if(hp)hp.onclick=()=>startPlacement();
   const hs=$('#hSkipStart');if(hs)hs.onclick=()=>{mem.onboarded=true;save();bLv='A1';bCat='all';location.hash='#banka';};
   const g=$('#hGo');if(g)g.onclick=()=>{bLv=nextLv?nextLv.k:'all';bCat='all';location.hash='#banka';};
