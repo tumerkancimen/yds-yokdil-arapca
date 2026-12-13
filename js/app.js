@@ -787,7 +787,7 @@ async function route(){
     if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   document.body.dataset.view=v;
-  const main=['ana','banka','kelime','okuma','takip'];
+  const main=['ana','profil','banka','kelime','okuma','takip'];
   document.querySelectorAll('#bnav a').forEach(a=>{
     const on=a.dataset.v===tabV;
     a.classList.toggle('on',on);
