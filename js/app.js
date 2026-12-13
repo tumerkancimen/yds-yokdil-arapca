@@ -889,13 +889,19 @@ function renderHome(){
   const dailyDone=!!(dailyMem&&dailyMem.done);
   const dailySquares=dailyDone?dailyMem.res.map(ok=>ok?'🟩':'🟥').join(''):'';
   const dailyOk=dailyDone?dailyMem.res.filter(Boolean).length:0;
+  const dailyStreak=mem.dailyStreak||0;
+  const dmDone=!!(mem.dailyMatchHist&&mem.dailyMatchHist[today()]);
+  const dmRec=dmDone?mem.dailyMatchHist[today()]:null;
   const dailyCard=`<div class="card" style="border-color:var(--gold)">
-    <div class="row" style="justify-content:space-between;align-items:center;gap:10px">
+    <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <div>
-        <span class="pill gold">Günün 5 Sorusu</span>
-        <div class="small muted" style="margin-top:4px">${dailyDone?`Bugünü tamamladın: ${dailySquares} <b>${dailyOk}/5</b>`:'Her gün herkese aynı 5 soru · 2 dakikalık mini test ve paylaşılabilir skor kartı'}</div>
+        <span class="pill gold">Günlük Meydan Okuma</span>${dailyStreak>0?` <span class="pill">🔥 ${dailyStreak} gün</span>`:''}
+        <div class="small muted" style="margin-top:4px">${dailyDone?`5 Soru tamam: ${dailySquares} <b>${dailyOk}/5</b>`:'Her gün herkese aynı 5 soru · seri, süre ve paylaşılabilir skor kartı'}${dmDone?` · Eşleştirme: <b>${dmRec.sec} sn</b>`:''}</div>
       </div>
-      <button type="button" class="btn small${dailyDone?' ghost':''}" id="hDaily">${dailyDone?'Skoru gör / Paylaş':'Başla →'}</button>
+      <div class="row" style="gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn small${dailyDone?' ghost':''}" id="hDaily">${dailyDone?'5 Soru Skoru':'Günün 5 Sorusu →'}</button>
+        <button type="button" class="btn small${dmDone?' ghost':''}" id="hDailyMatch">${dmDone?'Eşleştirme Skoru':'Kelime Eşleştirme'}</button>
+      </div>
     </div>
   </div>
   <div id="dailyHost"></div>`;
@@ -935,7 +941,15 @@ function renderHome(){
       await window.YDS_LOAD(['js/data/Q.js','js/data/B.js','js/features/daily.js']);
       if(window.YDS&&window.YDS.startDaily)window.YDS.startDaily();
     }catch(e){toast('Günün soruları yüklenemedi.');}
-    hd.disabled=false;hd.textContent=dailyDone?'Skoru gör / Paylaş':'Başla →';
+    hd.disabled=false;hd.textContent=dailyDone?'5 Soru Skoru':'Günün 5 Sorusu →';
+  };
+  const hdm=$('#hDailyMatch');if(hdm)hdm.onclick=async()=>{
+    hdm.disabled=true;hdm.textContent='Hazırlanıyor…';
+    try{
+      await window.YDS_LOAD(['js/data/V.js','js/features/games.js']);
+      if(window.YDS&&window.YDS.startDailyMatch)window.YDS.startDailyMatch();
+    }catch(e){toast('Eşleştirme yüklenemedi.');}
+    hdm.disabled=false;hdm.textContent=dmDone?'Eşleştirme Skoru':'Kelime Eşleştirme';
   };
   const hp=$('#hPlace');if(hp)hp.onclick=()=>startPlacement();
   const hs=$('#hSkipStart');if(hs)hs.onclick=()=>{mem.onboarded=true;save();bLv='A1';bCat='all';location.hash='#banka';};
