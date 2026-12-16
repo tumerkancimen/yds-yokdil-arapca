@@ -12,7 +12,16 @@
   ].join(',');
   const ICON_PLAY='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   const ICON_STOP='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
-  let warned=false,curBtn=null,token=0,voices=[];
+  let warned=false,curBtn=null,token=0,voices=[],activeAudio=null,mapLoaded=false;
+  function ensureAudioMap(){
+    if(mapLoaded||window.YDS_AUDIO_MAP){mapLoaded=true;return;}
+    mapLoaded=true;
+    const sc=document.createElement('script');
+    sc.src='audio/map.js?v=20261229';
+    sc.onload=()=>refreshBars();
+    document.head.appendChild(sc);
+  }
+  ensureAudioMap();
 
   const css=document.createElement('style');
   css.textContent='.tts-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;width:44px;height:44px;padding:0;margin:0 6px;flex:0 0 auto;vertical-align:middle;border:1px solid var(--line);border-radius:50%;background:var(--accent-soft,transparent);color:var(--accent);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .16s ease,background .16s ease}'
@@ -82,17 +91,38 @@
   }
   function stop(){
     token++;
+    if(activeAudio){try{activeAudio.pause();activeAudio.currentTime=0;}catch(_){}activeAudio=null;}
     if(SS){try{SS.cancel();}catch(e){}}
     if(curBtn){setBtn(curBtn,false);curBtn=null;}
   }
   function speak(text,btn){
     const t=clean(text);
-    if(!SS||!UT){warn(true);return;}
+    const tFirst=clean(String(text||'').split('/')[0]);
     stop();if(!t)return;
-    const my=token,v=pickVoice();
+    const my=token,rate=getRate();
+
+    // 1. Öncelik: Önceden üretilmiş ar-SA-HamedNeural MP3 sesi!
+    const mp=window.YDS_AUDIO_MAP;
+    const fn=mp&&(mp[t]||mp[tFirst]);
+    if(fn){
+      if(btn){curBtn=btn;setBtn(btn,true);}
+      try{
+        const a=new Audio('audio/'+fn);
+        a.playbackRate=Math.max(0.7,Math.min(1.25,rate/0.85));
+        activeAudio=a;
+        a.onended=()=>{if(my===token){activeAudio=null;if(curBtn){setBtn(curBtn,false);curBtn=null;}}};
+        a.onerror=()=>{if(my===token){activeAudio=null;speakWebSpeech(t,my,rate,btn);}};
+        a.play().catch(()=>{if(my===token){activeAudio=null;speakWebSpeech(t,my,rate,btn);}});
+        return;
+      }catch(_){}
+    }
+    speakWebSpeech(t,my,rate,btn);
+  }
+  function speakWebSpeech(t,my,rate,btn){
+    if(!SS||!UT){warn(true);return;}
+    const v=pickVoice();
     if(!v&&voices.length){warn(true);return;}
     const chunks=splitChunks(t);
-    const rate=getRate();
     if(btn){curBtn=btn;setBtn(btn,true);}
 
     // Chrome/Safari cancel-sonrası takılma hatasını gideren 60ms tampon
@@ -126,7 +156,14 @@
   }
   function refreshBars(){
     document.querySelectorAll('.yds-tts-bar').forEach(bar=>{
-      const list=arVoices(),cur=pickVoice(),rate=getRate();
+      const rate=getRate();
+      const hasMp3=!!(window.YDS_AUDIO_MAP&&Object.keys(window.YDS_AUDIO_MAP).length);
+      if(hasMp3){
+        bar.innerHTML=`<span style="color:var(--ok,#2e8b57);font-weight:600">🔊 Hamed Neural (ar-SA) · Stüdyo Sesi Aktif</span><select data-ytr><option value="0.72" ${rate<=0.76?'selected':''}>0.85× Yavaş</option><option value="0.85" ${rate>0.76&&rate<=0.92?'selected':''}>1.0× Doğal</option><option value="1.0" ${rate>0.92?'selected':''}>1.15× Hızlı</option></select>`;
+        const rs=bar.querySelector('[data-ytr]');if(rs)rs.onchange=()=>{try{localStorage.setItem(RATE_KEY,rs.value);}catch(_){}};
+        return;
+      }
+      const list=arVoices(),cur=pickVoice();
       const hasNat=list.some(v=>/natural|neural|online|premium|enhanced|google/i.test(v.name||''));
       bar.innerHTML=`<span>🔊 Ses:</span>${list.length?`<select data-ytv>${list.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}" ${cur&&cur.name===v.name?'selected':''}>${v.name} (${v.lang})</option>`).join('')}</select>`:'<span>Arapça ses bulunamadı</span>'}<select data-ytr><option value="0.72" ${rate<=0.76?'selected':''}>0.75× Yavaş</option><option value="0.85" ${rate>0.76&&rate<=0.92?'selected':''}>0.85× Doğal</option><option value="1.0" ${rate>0.92?'selected':''}>1.0× Normal</option></select>${!hasNat?'<span title="Daha doğal ses için macOS/iOS Ayarlar → Erişilebilirlik → Sesli İçerik → Arapça (Gelişmiş) veya Microsoft Edge Doğal seslerini kullanın." style="color:var(--gold);cursor:help">Doğal ses ipucu ⓘ</span>':''}`;
       const vs=bar.querySelector('[data-ytv]');if(vs)vs.onchange=()=>{try{localStorage.setItem(VOICE_KEY,vs.value);}catch(_){}speak('مَرْحَبًا بِكُمْ');};
