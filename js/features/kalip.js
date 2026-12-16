@@ -152,18 +152,76 @@
       back:x=>`<b style="color:var(--ink)">${arWrap(x.tr)}</b><br><span class="small">${x.tur?esc(x.tur)+' · ':''}${x.s}/15 sınav</span>`}
   };
   const kfState={};
+  const KF_FAS_SIZE=20;
+  function kfStopTimer(key){const S=kfState[key];if(S&&S.tm){clearInterval(S.tm);S.tm=null;}}
   function kFlashSync(key,L){
+    kfStopTimer(key);
     const c=KF[key];$(c.list).style.display=c.on?'none':'';$(c.box).style.display=c.on?'':'none';$(c.btn).textContent=c.on?'Liste moduna geç':'Kart moduna geç';
-    if(!c.on)return;const kk=c.known();kfState[key]={q:shuffle(L.filter(x=>!kk[c.id(x)])),i:0,show:false};kFlashDraw(key);
+    if(!c.on)return;
+    const fasikuls=[];
+    for(let i=0;i<L.length;i+=KF_FAS_SIZE)fasikuls.push(L.slice(i,i+KF_FAS_SIZE));
+    kfState[key]={fasikuls,fasIdx:null,q:[],i:0,show:false,ms:10000,paused:false,tm:null};
+    kFlashDraw(key);
+  }
+  function kFlashStartTimer(key){
+    kfStopTimer(key);
+    const S=kfState[key];if(!S||S.show||S.paused||S.fasIdx===null)return;
+    let last=Date.now();
+    S.tm=setInterval(()=>{
+      if(S.show||S.paused||S.fasIdx===null||!KF[key].on){kfStopTimer(key);return;}
+      const now=Date.now();S.ms=Math.max(0,S.ms-(now-last));last=now;
+      const s=Math.max(0,Math.ceil(S.ms/1000));
+      const box=$(KF[key].box);
+      const bar=box&&box.querySelector('[data-kfbar]');
+      const pill=box&&box.querySelector('[data-kfpill]');
+      if(bar){bar.style.width=(S.ms/100)+'%';bar.classList.toggle('low',s<=2);}
+      if(pill)pill.textContent=`⏱ ${s} sn`;
+      if(S.ms<=0){kfStopTimer(key);S.show=true;kFlashDraw(key);}
+    },100);
   }
   function kFlashDraw(key){
+    kfStopTimer(key);
     const c=KF[key],S=kfState[key],box=$(c.box);
-    if(!S.q.length||S.i>=S.q.length){box.innerHTML=`<div class="card flash"><div class="empty">Bu gruptaki tüm kartları bitirdin. 🎉</div></div>`;return;}
-    const x=S.q[S.i];
-    box.innerHTML=`<div class="card flash" data-flip="1"><div class="small muted">${S.i+1} / ${S.q.length}</div>${c.front(x)}${S.show?`<div class="back">${c.back(x)}</div>`:'<div class="back small">Cevabı görmek için dokun</div>'}</div><div class="row" style="justify-content:center;margin-top:8px"><button type="button" class="btn bad" data-a="again">Tekrar et</button><button type="button" class="btn" data-a="know">Biliyorum</button></div>`;
+    if(!S||!box)return;
+    const kk=c.known();
+    if(S.fasIdx===null||!S.fasikuls[S.fasIdx]){
+      S.fasIdx=null;
+      if(!S.fasikuls.length){box.innerHTML='<div class="card empty">Bu filtrede kart bulunamadı.</div>';return;}
+      box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="small muted">Her fasikül ${KF_FAS_SIZE} kart · Kart başına 10 saniye</span><span class="pill">${S.fasikuls.length} Fasikül</span></div><div class="yds-fas-grid">${S.fasikuls.map((dk,i)=>{
+        const kn=dk.filter(x=>kk[c.id(x)]).length;
+        const pct=Math.round(kn/dk.length*100);
+        return `<button type="button" class="yds-fas-book${kn===dk.length?' done':''}" data-kfas="${i}"><span class="small" style="color:var(--gold);font-weight:700">FASİKÜL ${i+1}</span><b>${i*KF_FAS_SIZE+1}–${i*KF_FAS_SIZE+dk.length}</b><span class="small muted">${kn}/${dk.length} biliniyor</span><div class="bar" style="height:5px;margin-top:2px"><i style="width:${pct}%"></i></div></button>`;
+      }).join('')}</div></div>`;
+      box.querySelectorAll('[data-kfas]').forEach(b=>b.onclick=()=>{S.fasIdx=Number(b.dataset.kfas);S.q=[...S.fasikuls[S.fasIdx]];S.i=0;S.show=false;S.ms=10000;S.paused=false;kFlashDraw(key);});
+      return;
+    }
+    if(!S.q.length||S.i>=S.q.length){
+      const hasNext=S.fasIdx+1<S.fasikuls.length;
+      box.innerHTML=`<div class="card flash yds-fc-anim"><div class="empty">Fasikül ${S.fasIdx+1} tamamlandı! 🎉<div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button type="button" class="btn ghost small" data-kshelf="1">← Fasiküller</button>${hasNext?`<button type="button" class="btn small" data-knfas="1">Fasikül ${S.fasIdx+2} →</button>`:''}</div></div></div>`;
+      if(box.querySelector('[data-kshelf]'))box.querySelector('[data-kshelf]').onclick=()=>{S.fasIdx=null;kFlashDraw(key);};
+      if(box.querySelector('[data-knfas]'))box.querySelector('[data-knfas]').onclick=()=>{S.fasIdx++;S.q=[...S.fasikuls[S.fasIdx]];S.i=0;S.show=false;S.ms=10000;S.paused=false;kFlashDraw(key);};
+      return;
+    }
+    const x=S.q[S.i],sNow=Math.max(0,Math.ceil(S.ms/1000));
+    const spkText=key==='k'?(x.v+' '+x.p):x.ar;
+    box.innerHTML=`<div class="card flash yds-fc-anim" data-flip="1">
+      <div class="row" style="justify-content:space-between;align-items:center;width:100%;margin-bottom:4px">
+        <button type="button" class="btn ghost small" data-kshelf="1">← Fasiküller</button>
+        <span class="small muted">Fasikül ${S.fasIdx+1} · ${S.i+1}/${S.q.length}</span>
+        <div class="row" style="gap:6px"><span class="pill" data-kfpill>⏱ ${sNow} sn</span><button type="button" class="btn ghost small" data-kpause="1">${S.paused?'Devam':'Duraklat'}</button></div>
+      </div>
+      <div class="yds-tbar"><i data-kfbar style="width:${S.ms/100}%" class="${sNow<=2?'low':''}"></i></div>
+      ${c.front(x)}
+      <div style="margin:6px 0"><button type="button" class="btn ghost small" data-kspk="1">🔊 Dinle</button></div>
+      ${S.show?`<div class="back">${c.back(x)}</div>`:'<div class="back small">Cevabı görmek için dokun</div>'}
+    </div><div class="row" style="justify-content:center;margin-top:8px"><button type="button" class="btn bad" data-a="again">Tekrar et</button><button type="button" class="btn" data-a="know">Biliyorum</button></div>`;
+    box.querySelector('[data-kshelf]').onclick=e=>{e.stopPropagation();kfStopTimer(key);S.fasIdx=null;kFlashDraw(key);};
+    box.querySelector('[data-kpause]').onclick=e=>{e.stopPropagation();S.paused=!S.paused;if(S.paused)kfStopTimer(key);else kFlashStartTimer(key);e.target.textContent=S.paused?'Devam':'Duraklat';};
+    box.querySelector('[data-kspk]').onclick=e=>{e.stopPropagation();if(Y.speak)Y.speak(spkText);};
     box.querySelector('[data-flip]').onclick=()=>{S.show=!S.show;kFlashDraw(key);};
-    box.querySelector('[data-a="again"]').onclick=()=>{S.q.push(x);S.i++;S.show=false;kFlashDraw(key);};
-    box.querySelector('[data-a="know"]').onclick=()=>{c.known()[c.id(x)]=true;save();S.i++;S.show=false;kFlashDraw(key);};
+    box.querySelector('[data-a="again"]').onclick=()=>{S.q.push(x);S.i++;S.show=false;S.ms=10000;S.paused=false;kFlashDraw(key);};
+    box.querySelector('[data-a="know"]').onclick=()=>{c.known()[c.id(x)]=true;save();S.i++;S.show=false;S.ms=10000;S.paused=false;kFlashDraw(key);};
+    kFlashStartTimer(key);
   }
 
   if($('#kMode'))$('#kMode').onclick=()=>{KF.k.on=!KF.k.on;renderKList();};
