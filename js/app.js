@@ -62,7 +62,10 @@ function toast(m){
   t.textContent=m;t.classList.add('on');
   clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);
 }
-const META=window.YDS_META||{Q_LEN:901,B_LEN:200,V_LEN:95,VOCAB_TOTAL:1037,LV_IDS:{A1:[],A2:[],B1:[],B2:[],C1:[]},CAT_MAP:{},G_TITLES:[]};
+const META=window.YDS_META||{Q_LEN:876,B_LEN:200,V_LEN:235,VOCAB_TOTAL:1037,LV_IDS:{A1:[],A2:[],B1:[],B2:[],C1:[]},CAT_MAP:{},G_TITLES:[]};
+const totalQuestionsCount=()=>((window.AIBIC_DATA&&window.AIBIC_DATA.counts&&window.AIBIC_DATA.counts.ydsQuestions)||((META.Q_LEN||876)+(META.B_LEN||200)));
+const totalVocabCount=()=>((window.AIBIC_DATA&&window.AIBIC_DATA.counts&&window.AIBIC_DATA.counts.ydsVocab)||(META.VOCAB_TOTAL||1037));
+const fmtNum=n=>{try{return Number(n).toLocaleString('tr-TR');}catch(_){return String(n);}};
 const DATA=()=>window.YDS_DATA||(window.YDS_DATA={});
 const DIAC=/[\u064B-\u065F\u0670\u06D6-\u06ED]/g;
 const stripH=s=>String(s??'').replace(DIAC,'');
@@ -83,10 +86,11 @@ const today=()=>ymd(new Date());
 const addDays=(s,n)=>{const p=s.split('-').map(Number);return ymd(new Date(p[0],p[1]-1,p[2]+n));};
 const arNum=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 
-/* Resmî 2027 ÖSYM YDS / YÖKDİL Takvimi */
+/* Resmî 2027 ÖSYM YDS / YÖKDİL / e-YDS (Arapça) Sınav Takvimi (osym.gov.tr teyitli) */
 const EXAM_PRESETS=[
   {label:'2027-YÖKDİL/1 (28 Şub 2027)',date:'2027-02-28',name:'2027-YÖKDİL/1'},
   {label:'2027-YDS/1 (28 Mar 2027)',date:'2027-03-28',name:'2027-YDS/1'},
+  {label:'e-YDS 2027/7 Arapça (3 Tem 2027)',date:'2027-07-03',name:'e-YDS 2027/7 (Arapça)'},
   {label:'2027-YÖKDİL/2 (25 Tem 2027)',date:'2027-07-25',name:'2027-YÖKDİL/2'},
   {label:'2027-YDS/2 (21 Kas 2027)',date:'2027-11-21',name:'2027-YDS/2'}
 ];
@@ -412,17 +416,19 @@ function bAnswer(q,oi){
     detail=`<div class="card" style="margin-top:10px;box-shadow:none;background:var(--bg)">
       <h3>1. Cümleyi çöz</h3><p style="margin:0 0 10px">${esc(q.an)}</p>
       ${Array.isArray(q.st)&&q.st.length?`<h3>2. Adım adım çözüm</h3><ol style="margin:0 0 10px;padding-inline-start:20px">${q.st.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ol>`:''}
-      <h3>3. Şıkları tek tek değerlendir</h3>${bShuf.map((o,i)=>`<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><b style="white-space:nowrap;min-width:40px;color:${o===a?'var(--ok)':'var(--bad)'}">${LET[i]}) ${o===a?'✓':'✗'}</b><div><div class="${arOpt?'ar':''}" style="${arOpt?'font-size:1.05rem':''}">${esc(displayAr(q.o[o],hasH(q.o[o])))}</div><div class="small">${esc(q.w[o])}</div></div></div>`).join('')}
+      <h3>3. Şıkları tek tek değerlendir</h3>${bShuf.map((o,i)=>`<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><b style="white-space:nowrap;min-width:56px;color:${o===a?'var(--ok)':'var(--bad)'}">${LET[i]}) ${o===a?'Doğru':'Yanlış'}</b><div><div class="${arOpt?'ar':''}" style="${arOpt?'font-size:1.05rem':''}">${esc(displayAr(q.o[o],hasH(q.o[o])))}</div><div class="small">${esc(q.w[o])}</div></div></div>`).join('')}
       <div class="tip" style="margin-top:12px"><b>Bu şık neden doğru?</b> ${esc(q.k)}</div>
       ${q.note?`<div class="small muted" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)"><b>Not:</b> ${esc(q.note)}</div>`:''}
     </div>`;
   }else{
+    const wBlock=Array.isArray(q.w)&&q.w.length===q.o.length?`<div class="card" style="margin-top:10px;box-shadow:none;background:var(--bg)"><h3>Şık değerlendirmesi</h3>${bShuf.map((o,i)=>`<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><b style="white-space:nowrap;min-width:56px;color:${o===a?'var(--ok)':'var(--bad)'}">${LET[i]}) ${o===a?'Doğru':'Yanlış'}</b><div><div class="${arOpt?'ar':''}" style="${arOpt?'font-size:1.05rem':''}">${esc(displayAr(q.o[o],hasH(q.o[o])))}</div><div class="small">${esc(q.w[o])}</div></div></div>`).join('')}</div>`:'';
     detail=`${q.e?`<div class="tip" style="margin-top:10px"><b>Çözüm:</b> ${esc(q.e)}</div>`:''}
-    ${Array.isArray(q.st)&&q.st.length?`<div class="card" style="margin-top:10px;box-shadow:none;background:var(--bg)"><h3>Adım adım çözüm</h3><ol style="margin:0;padding-inline-start:20px">${q.st.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ol></div>`:''}`;
+    ${Array.isArray(q.st)&&q.st.length?`<div class="card" style="margin-top:10px;box-shadow:none;background:var(--bg)"><h3>Adım adım çözüm</h3><ol style="margin:0;padding-inline-start:20px">${q.st.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ol></div>`:''}
+    ${wBlock}`;
   }
 
   const iUrl=irabUrl(q.s);
-  const irabBtn=iUrl?`<a class="irab-go" href="${esc(iUrl)}" target="_blank" rel="noopener noreferrer">İ'râb Motorunda incele ↗</a>`:'';
+  const irabBtn=iUrl?`<a class="irab-go" href="${esc(iUrl)}">İ'râb Motorunda incele</a>`:'';
   $('#bExp').innerHTML=`<div class="explain"><b>${ok?'Doğru.':'Yanlış, deftere eklendi.'}</b> Doğru cevap: <b>${corrL}</b></div>${topicBtn}${detail}
   <div class="row" style="margin-top:12px;justify-content:space-between;align-items:center"><span>${irabBtn}</span><button type="button" class="btn" id="bNext">Sonraki</button></div>`;
   const tg=$('#bTopicGo');if(tg)tg.onclick=e=>{e.preventDefault();openGrammarTopic(tg.dataset.topic);};
@@ -491,10 +497,12 @@ function answer(q,i){
   save();
   document.querySelectorAll('#qBox .opt').forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
   const topicBtn=(!ok&&q.t)?`<div><a href="#dilbilgisi" class="topic-link" id="qTopicGo" data-topic="${esc(q.t)}">Bu soru: ${esc(q.t)} → Konuyu çalış</a></div>`:'';
+  const isOptAr=!(q.tr||q.c==='ilgisiz')&&/[\u0600-\u06FF]/.test((q.o||[])[0]||'');
   const stHtml=Array.isArray(q.st)&&q.st.length?`<div class="card" style="margin-top:10px;box-shadow:none;background:var(--bg)"><h3>Adım adım çözüm</h3><ol style="margin:0;padding-inline-start:20px">${q.st.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ol></div>`:'';
+  const wHtml=Array.isArray(q.w)&&q.w.length===q.o.length?`<div class="card" style="margin-top:10px;box-shadow:none;background:var(--bg)"><h3>Şık değerlendirmesi</h3>${q.o.map((opt,oi)=>`<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><b style="white-space:nowrap;min-width:56px;color:${oi===q.a?'var(--ok)':'var(--bad)'}">${LET[oi]}) ${oi===q.a?'Doğru':'Yanlış'}</b><div><div class="${isOptAr?'ar':''}" style="${isOptAr?'font-size:1.05rem':''}">${esc(opt)}</div><div class="small">${esc(q.w[oi])}</div></div></div>`).join('')}</div>`:'';
   const iUrl=irabUrl(q.s);
-  const irabBtn=iUrl?`<a class="irab-go" href="${esc(iUrl)}" target="_blank" rel="noopener noreferrer">İ'râb Motorunda incele ↗</a>`:'';
-  $('#qExp').innerHTML=`<div class="explain"><b>${ok?'Doğru.':'Yanlış, deftere eklendi.'}</b> ${esc(q.e||'')}</div>${topicBtn}${stHtml}<div class="row" style="margin-top:10px;justify-content:space-between;align-items:center"><span>${irabBtn}</span><button type="button" class="btn" id="qNext">Sonraki</button></div>`;
+  const irabBtn=iUrl?`<a class="irab-go" href="${esc(iUrl)}">İ'râb Motorunda incele</a>`:'';
+  $('#qExp').innerHTML=`<div class="explain"><b>${ok?'Doğru.':'Yanlış, deftere eklendi.'}</b> ${esc(q.e||'')}</div>${topicBtn}${stHtml}${wHtml}<div class="row" style="margin-top:10px;justify-content:space-between;align-items:center"><span>${irabBtn}</span><button type="button" class="btn" id="qNext">Sonraki</button></div>`;
   const tg=$('#qTopicGo');if(tg)tg.onclick=e=>{e.preventDefault();openGrammarTopic(tg.dataset.topic);};
   $('#qNext').onclick=()=>{qPos++;qAns=null;renderQCats();renderQ();};
 }
@@ -537,7 +545,7 @@ function renderGoalCard(){
   const target=st('targetScore',70);
   const days=examDaysLeft(exDate);
   const solved=uniqCorrect();
-  const totalBank=(META.Q_LEN||883)+(META.B_LEN||200);
+  const totalBank=totalQuestionsCount();
   const remQ=Math.max(0,Math.round(totalBank*(target/100))-solved);
   const dailyRec=days&&days>0?Math.max(10,Math.min(80,Math.ceil(remQ/days))):null;
 
@@ -618,9 +626,9 @@ function renderExams(){
 function renderStats(){
   const grid=$('#statGrid');if(!grid)return;
   const k=totalKnownVocab();
-  const vTot=META.VOCAB_TOTAL||1037;
+  const vTot=totalVocabCount();
   const ok=uniqCorrect();
-  const qTot=(META.Q_LEN||883)+(META.B_LEN||200);
+  const qTot=totalQuestionsCount();
   const ex=st('exams',[]);const last=ex[0];const best=ex.reduce((m,e)=>Math.max(m,e.tot),0);
   const pd=Object.values(st('plan',{})).filter(Boolean).length;
   const card=(t,v,s,p)=>`<div class="card"><div class="small muted">${t}</div><div class="stat">${v}</div><div class="small muted">${s}</div>${p!=null?`<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,p)}%"></i></div>`:''}</div>`;
@@ -887,7 +895,6 @@ function renderHome(){
 
   const dailyMem=mem.daily&&mem.daily.date===today()?mem.daily:null;
   const dailyDone=!!(dailyMem&&dailyMem.done);
-  const dailySquares=dailyDone?dailyMem.res.map(ok=>ok?'🟩':'🟥').join(''):'';
   const dailyOk=dailyDone?dailyMem.res.filter(Boolean).length:0;
   const dailyStreak=mem.dailyStreak||0;
   const dmDone=!!(mem.dailyMatchHist&&mem.dailyMatchHist[today()]);
@@ -895,8 +902,8 @@ function renderHome(){
   const dailyCard=`<div class="card" style="border-color:var(--gold)">
     <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <div>
-        <span class="pill gold">Günlük Meydan Okuma</span>${dailyStreak>0?` <span class="pill">🔥 ${dailyStreak} gün</span>`:''}
-        <div class="small muted" style="margin-top:4px">${dailyDone?`5 Soru tamam: ${dailySquares} <b>${dailyOk}/5</b>`:'Her gün herkese aynı 5 soru · seri, süre ve paylaşılabilir skor kartı'}${dmDone?` · Eşleştirme: <b>${dmRec.sec} sn</b>`:''}</div>
+        <span class="pill gold">Günlük Meydan Okuma</span>${dailyStreak>0?` <span class="pill">${dailyStreak} gün seri</span>`:''}
+        <div class="small muted" style="margin-top:4px">${dailyDone?`5 Soru tamam: <b>${dailyOk}/5 doğru</b>`:'Her gün herkese aynı 5 soru · 10 sn sayaç, seri ve skor kartı'}${dmDone?` · Eşleştirme: <b>${dmRec.sec} sn</b>`:''}</div>
       </div>
       <div class="row" style="gap:6px;flex-wrap:wrap">
         <button type="button" class="btn small${dailyDone?' ghost':''}" id="hDaily">${dailyDone?'5 Soru Skoru':'Günün 5 Sorusu →'}</button>
@@ -921,14 +928,14 @@ function renderHome(){
     </div>
   </div>
   <div class="card">
-    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Seviye yolu (${arr.reduce((s,x)=>s+x.n,0)} soru)</h3><a class="small" href="#banka">Tümü</a></div>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Seviye yolu (${fmtNum(totalQuestionsCount())} soru)</h3><a class="small" href="#banka">Tümü</a></div>
     <div class="mpath">${arr.map((s,i)=>`<div class="mp ${lvUnlocked(arr,i)?'':'lock'} ${s.n&&s.pct>=1?'done':''}"><span>${s.k}</span><i style="--p:${Math.round(s.pct*100)}%"></i><small>${s.ok}/${s.n}</small></div>`).join('')}</div>
   </div>
   <div class="tiles">
-    ${tile('#banka','soru','Soru bankası','A1–C1 · 1.000+ soru')}
+    ${tile('#banka','soru','Soru bankası',`A1–C1 · ${fmtNum(totalQuestionsCount())} soru`)}
     ${tile('#deneme','deneme','Süreli Deneme','80 soru · 180 dk')}
     ${tile('#okuma','okuma','Okuma parçaları','30 metin · Tıkla-çevir')}
-    ${tile('#kelime','kelime','Kelime & Kalıp','1.000+ kelime · SRS')}
+    ${tile('#kelime','kelime','Kelime & Kalıp',`${fmtNum(totalVocabCount())} kelime · SRS`)}
     ${tile('#kalip','kalip','Kalıp Avcısı','Fiil, edat, refleks')}
     ${tile('#yanlis','yanlis','Yanlış defteri',wr?wr+' kayıt':'Henüz boş')}
   </div>
@@ -1589,7 +1596,7 @@ setTimeout(()=>{checkApkUpdate(false);},2500);
 
 /* ---------- dış modüller için API ---------- */
 window.YDS=Object.assign(window.YDS||{},{
-  st,save,esc,toast,$,buzz,today,addDays,normAr,chipRow,shuffle,SRS_INT,act,findB,trackAnswer,checkApkUpdate,
+  st,save,esc,toast,$,buzz,today,addDays,normAr,chipRow,shuffle,SRS_INT,act,findB,trackAnswer,checkApkUpdate,setResForId,renderStats,renderHome,renderPath,totalQuestionsCount,totalVocabCount,
   allVocab:buildAllVocab,
   get B(){return ensureB();},
   get Q(){return ensureQ();},

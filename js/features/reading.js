@@ -61,8 +61,11 @@
 #readBox .rd-text .sent.has-tr:hover,#readBox .rd-text .sent.open{background:var(--accent-soft)}
 #readBox .rd-text .rd-tr{display:block;direction:ltr;text-align:left;font-family:var(--sans);font-size:.95rem;line-height:1.58;color:var(--ink);border-inline-start:3px solid var(--accent);background:var(--paper);border-radius:8px;padding:9px 13px;margin:6px 0 12px}
 #readBox .rd-text .rd-tr[hidden]{display:none}
-#readBox .rd-text .rd-irab{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:.82rem;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--accent-soft)}
+#readBox .rd-text .rd-irab{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:.82rem;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:4px 10px;background:var(--accent-soft)}
 #readBox .rd-text .rd-irab:hover{border-color:var(--accent);text-decoration:underline}
+#readBox .rd-sent-spk{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-inline-end:6px;margin-top:6px;padding:4px 9px;border-radius:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font:600 .8rem var(--sans);cursor:pointer;vertical-align:middle}
+#readBox .rd-sent-spk:hover,#readBox .rd-sent-spk.on{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+#readBox .rd-audio-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
 #readBox .rd-title{font-family:var(--ar);direction:rtl;text-align:right;font-size:1.68rem;line-height:2;margin:6px 0 0}
 #readBox .rd-btns{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
 #readBox .rd-src{font-size:.875rem;color:var(--muted);margin:0 0 10px;line-height:1.5;word-break:break-word}
@@ -100,7 +103,7 @@
           <span class="pill gold">${esc(p.lv)}</span>
           <span class="pill">${esc(TIPAD[p.tip]||p.tip)}</span>
           ${srcTag}
-          <span class="rd-st${done?' ok':''}">${done?'Okundu ✓':'Tıkla-çevir'}</span>
+          <span class="rd-st${done?' ok':''}">${done?'Okundu':'Tıkla-çevir'}</span>
         </span>
         <span class="rd-info">
           <span>${wc} kelime</span>
@@ -137,7 +140,7 @@
         if(!ok)return txt;
         const i=n++,on=trOpen.has(i);
         const irabLink='https://tumerkancimen.com/irab-motoru/?q='+encodeURIComponent(s.trim());
-        return `<span class="sent has-tr${on?' open':''}" data-i="${i}" tabindex="0" role="button" aria-expanded="${on}">${txt}</span><span class="rd-tr" data-t="${i}"${on?'':' hidden'}><span>${esc(p.tr[i])}</span><br><a class="rd-irab" href="${esc(irabLink)}" target="_blank" rel="noopener noreferrer">İ'râb Motorunda çöz ↗</a></span>`;
+        return `<span class="sent has-tr${on?' open':''}" data-i="${i}" data-raw="${esc(s.trim())}" tabindex="0" role="button" aria-expanded="${on}">${txt}</span><span class="rd-tr" data-t="${i}"${on?'':' hidden'}><span>${esc(p.tr[i])}</span><br><button type="button" class="rd-sent-spk" data-spk-i="${i}" aria-label="Cümleyi dinle">${window.AIBIC_UI?AIBIC_UI.icon('volume-2',14):''} Cümleyi dinle</button><a class="rd-irab" href="${esc(irabLink)}">İ'râb Motorunda çöz</a></span>`;
       }).join(' ');
       return `<p class="ar">${inner}</p>`;
     }).join('');
@@ -161,6 +164,20 @@
     if(!tx||!trOk(cur))return;
     const toggle=s=>{const i=+s.dataset.i;setSent(i,!trOpen.has(i));syncTrBtn();};
     tx.addEventListener('click',e=>{
+      const spkBtn=e.target.closest&&e.target.closest('.rd-sent-spk');
+      if(spkBtn){
+        e.preventDefault();e.stopPropagation();
+        const si=+spkBtn.dataset.spkI;
+        const sentEl=tx.querySelector('.sent[data-i="'+si+'"]');
+        const raw=sentEl?sentEl.dataset.raw:'';
+        if(Y.speakQueue&&raw){
+          Y.speakQueue([raw],spkBtn,step=>{
+            tx.querySelectorAll('.sent.is-speaking').forEach(x=>x.classList.remove('is-speaking'));
+            if(step===0&&sentEl)sentEl.classList.add('is-speaking');
+          });
+        }
+        return;
+      }
       const s=e.target.closest&&e.target.closest('.sent');if(!s)return;
       const sel=window.getSelection&&window.getSelection();
       if(sel&&!sel.isCollapsed&&String(sel).trim())return;
@@ -184,13 +201,17 @@
     const lbl=p.kaynak&&p.kaynak.ad?`Kaynaklı haber metni (${p.kaynak.ad})`:(LABEL[p.tip]||LABEL.okuma);
     b.innerHTML=`<div class="rd-head">
       <button type="button" class="btn ghost small" id="rdBack">‹ Liste</button>
-      <button type="button" class="btn small${done?'':' ghost'}" id="rdDone">${done?'Okundu ✓':'Okudum olarak işaretle'}</button>
+      <button type="button" class="btn small${done?'':' ghost'}" id="rdDone">${done?'Okundu':'Okudum olarak işaretle'}</button>
     </div>
     <div class="card">
       <div class="rd-meta"><span class="pill gold">${esc(p.lv)}</span><span class="pill">${esc(TIPAD[p.tip]||p.tip)}</span><span class="small muted">${wc} kelime · ~${estMins(wc)} dk</span></div>
       <h3 class="rd-title ar">${fmtAr(p.t,hasH(p.t))}</h3>
       <div class="rd-label">${esc(lbl)}</div>
-      <div class="rd-hint">Türkçe çevirisini görmek için herhangi bir Arapça cümlenin üzerine tıkla.</div>
+      <div class="rd-hint">Türkçe çevirisi ve cümle seslendirmesi için herhangi bir Arapça cümleye tıkla.</div>
+      <div class="rd-audio-row">
+        <button type="button" class="btn small" id="rdListenAll" data-stop-label="Durdur">${window.AIBIC_UI?AIBIC_UI.icon('volume-2',15):''} Metni dinle</button>
+        <div class="yds-tts-bar" style="margin:0"></div>
+      </div>
       <div class="toggle-row">
         ${trOk(p)?'<button type="button" class="btn ghost small" id="rdTrAll"></button>':''}
         ${canStrip?`<label class="sw-label"><input type="checkbox" id="rdHSwitch" ${showH()?'checked':''}> Harekeli göster</label>`:''}
@@ -216,6 +237,25 @@
     };
     const pb=document.getElementById('rdPv');if(pb)pb.onclick=()=>openPassage(pv.id);
     const nb=document.getElementById('rdNx');if(nb)nb.onclick=()=>openPassage(nx.id);
+    const la=document.getElementById('rdListenAll');
+    if(la){
+      la.onclick=()=>{
+        const sents=[];
+        p.p.split('\n').forEach(par=>{if(par.trim())par.split(SPLIT).forEach(s=>{if(s.trim())sents.push(s.trim());});});
+        if(Y.speakQueue&&sents.length){
+          const txEl=document.getElementById('rdText');
+          Y.speakQueue(sents,la,step=>{
+            if(!txEl)return;
+            txEl.querySelectorAll('.sent.is-speaking').forEach(x=>x.classList.remove('is-speaking'));
+            if(step>=0){
+              const curS=txEl.querySelector('.sent[data-i="'+step+'"]');
+              if(curS){curS.classList.add('is-speaking');curS.scrollIntoView({behavior:'smooth',block:'nearest'});}
+            }
+          });
+        }
+      };
+    }
+    if(Y.refreshTtsBars)Y.refreshTtsBars();
     bindTr();
   }
 
