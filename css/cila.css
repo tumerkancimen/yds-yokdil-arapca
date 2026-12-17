@@ -301,3 +301,8 @@ button.btn,a.btn,.chip,.topic-link,.eco-links a,.contact a,.contact .theme-btn,n
   min-width:36px;min-height:36px;border-radius:999px;border:1px solid var(--line);
   background:var(--paper);color:var(--muted);font:700 1rem/1 var(--sans);cursor:pointer;
 }
+
+/* Dokunma hedefleri: ana sayfadaki metin bağlantıları ve tema düğmesi telefonda en az ~44 px */
+a.small[href^="#"]{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+p.small>a[href="#gizlilik"]{display:inline-block;padding:14px 8px}
+.contact .theme-btn{min-width:40px;min-height:40px;width:40px;height:40px}
