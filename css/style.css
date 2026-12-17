@@ -553,17 +553,55 @@ details.topic .body{padding:0 16px 14px}
 .wk{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.875rem;color:var(--muted)}
 .wkb{width:100%;max-width:28px;height:46px;display:flex;align-items:flex-end;background:var(--accent-soft);border-radius:6px;overflow:hidden}
 .wkb i{display:block;width:100%;background:var(--accent)}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
-.rz{text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:var(--paper);opacity:.72}
-.rz.on{opacity:1;border-color:var(--gold)}
-.rz b{display:block;font-size:.875rem;margin-top:6px;line-height:1.25}
-.rz small{display:block;color:var(--muted);font-size:.82rem;margin-top:3px}
-.seal{width:54px;height:54px;margin:0 auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px dashed var(--line);color:var(--muted);background:var(--bg)}
-.rz.on .seal{border:2px solid var(--gold);color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 3px var(--gold-soft)}
-.seal .ar{font-size:1.2rem;line-height:1}
-.seal .ar.w{font-size:.95rem}
-.seal .tn{font-style:normal;font-size:.75rem;line-height:1}
-.tt{margin:14px 0 6px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.rz{
+  --rz-tint:#c98a55;
+  text-align:center;padding:15px 10px 13px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 94%,var(--rz-tint) 6%),var(--paper));
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.rz:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--rz-tint) 48%,var(--line))}
+.rz-t1{--rz-tint:#c98a55}
+.rz-t2{--rz-tint:#68b89b}
+.rz-t3{--rz-tint:#d8b35a}
+.rz.on{
+  border-color:color-mix(in srgb,var(--rz-tint) 75%,var(--line));
+  background:linear-gradient(165deg,color-mix(in srgb,var(--rz-tint) 16%,var(--paper)),var(--paper));
+  box-shadow:0 6px 20px -10px color-mix(in srgb,var(--rz-tint) 55%,transparent);
+}
+.rz b{display:block;font-size:.86rem;font-weight:700;margin-top:2px;line-height:1.25;color:var(--ink)}
+.rz small{display:block;color:var(--muted);font-size:.76rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.rz-done{color:var(--rz-tint);font-weight:700}
+.seal{
+  position:relative;width:58px;height:58px;margin:0 auto;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid color-mix(in srgb,var(--rz-tint) 36%,var(--line));
+  color:color-mix(in srgb,var(--rz-tint) 72%,var(--muted));
+  background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--rz-tint) 18%,var(--bg)),color-mix(in srgb,var(--bg) 92%,var(--paper)));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.seal::before{
+  content:'';position:absolute;inset:4px;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--rz-tint) 24%,transparent);
+  pointer-events:none;
+}
+.rz:hover .seal{transform:scale(1.04)}
+.rz.on .seal{
+  border:2px solid var(--rz-tint);
+  color:var(--rz-tint);
+  background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--rz-tint) 30%,var(--bg)),color-mix(in srgb,var(--rz-tint) 10%,var(--bg)));
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--rz-tint) 16%,transparent),0 6px 16px -4px color-mix(in srgb,var(--rz-tint) 48%,transparent);
+}
+.rz.on .seal::before{border-color:color-mix(in srgb,var(--rz-tint) 48%,transparent)}
+.rz-ico{width:25px;height:25px;display:block}
+.rz-stars{display:inline-flex;align-items:center;gap:2px;margin-top:1px;color:color-mix(in srgb,var(--rz-tint) 58%,var(--muted))}
+.rz.on .rz-stars{color:var(--rz-tint)}
+.rz-bar{width:100%;max-width:92px;height:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-top:2px}
+.rz-bar i{display:block;height:100%;border-radius:999px;background:color-mix(in srgb,var(--rz-tint) 68%,var(--accent));transition:width .3s ease}
+.rz.on .rz-bar i{background:var(--rz-tint)}
+.tt{margin:18px 0 8px}
 tr.me td{background:var(--gold-soft)}
 #v-gizlilik h3{margin:18px 0 6px}
 #v-gizlilik p,#v-gizlilik li{font-size:.95rem}

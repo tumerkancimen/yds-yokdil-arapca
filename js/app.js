@@ -1005,13 +1005,39 @@ const perfectDay=()=>Object.values(actAll()).some(d=>(d.n||0)>=10&&!(d.w||0))?1:
 const totalAct=()=>Object.values(actAll()).reduce((s,d)=>s+(d.n||0)+(d.x||0),0);
 
 const TOPICS={
-  gramer:{n:'Gramer',s:'نحو',c:['dilb','rabit','tamam','cloze'],tiers:[10,40,100],d:'cümle tamamlama, cloze ve dil bilgisi'},
-  kelime:{n:'Sözcük',s:'لفظ',c:['kelime','yakin'],tiers:[10,30,80],d:'sözcük ve anlamca yakın'},
-  okuma:{n:'Okuma',s:'قراءة',c:['okuma','paragraf','ilgisiz'],tiers:[10,30,80],d:'okuma, paragraf ve ilgisiz cümle'},
-  ceviri:{n:'Çeviri',s:'ترجمة',c:['ceviri'],tiers:[10,40,100],d:'çeviri'},
-  ifade:{n:'İfade',s:'حوار',c:['diyalog','durum'],tiers:[10,30,60],d:'diyalog ve duruma uygun ifade'}
+  gramer:{n:'Gramer',ic:'gramer',c:['dilb','rabit','tamam','cloze'],tiers:[10,40,100],d:'cümle tamamlama, cloze ve dil bilgisi'},
+  kelime:{n:'Sözcük',ic:'kelime',c:['kelime','yakin'],tiers:[10,30,80],d:'sözcük ve anlamca yakın'},
+  okuma:{n:'Okuma',ic:'okuma',c:['okuma','paragraf','ilgisiz'],tiers:[10,30,80],d:'okuma, paragraf ve ilgisiz cümle'},
+  ceviri:{n:'Çeviri',ic:'ceviri',c:['ceviri'],tiers:[10,40,100],d:'çeviri'},
+  ifade:{n:'İfade',ic:'ifade',c:['diyalog','durum'],tiers:[10,30,60],d:'diyalog ve duruma uygun ifade'}
 };
 const TIER_N=['Çırağı','Kalfası','Ustası'];
+const BADGE_ICONS={
+  gramer:'<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>',
+  kelime:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M9 7h6"/><path d="M9 11h4"/>',
+  okuma:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  ceviri:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  ifade:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/>',
+  flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  award:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  crown:'<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/>',
+  sprout:'<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  trees:'<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>',
+  link:'<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/>',
+  gem:'<path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/>',
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  clipboard:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+  scroll:'<path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M15 8h-5"/><path d="M15 12h-5"/>',
+  sparkles:'<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>',
+  puzzle:'<path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>',
+  scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>'
+};
+const STAR_SVG='<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 function catMap(){return META.CAT_MAP||{};}
 function topicCount(t){
   const T=TOPICS[t].c,cm=catMap();let n=0;
@@ -1021,31 +1047,31 @@ function topicCount(t){
 const topicsDone=()=>Object.keys(TOPICS).filter(t=>topicCount(t)>=10).length;
 
 const BADGES=[
-  {id:'ilk',n:'İlk Adım',d:'Bir soru çöz ya da bir kelime işaretle',g:1,max:1,val:totalAct},
-  {id:'d10',n:'On Doğru',d:'10 farklı soruyu doğru yanıtla',g:10,max:10,val:uniqCorrect},
-  {id:'d50',n:'Elli Doğru',d:'50 farklı soruyu doğru yanıtla',g:50,max:50,val:uniqCorrect},
-  {id:'d100',n:'Yüz Doğru',d:'100 farklı soruyu doğru yanıtla',g:100,max:100,val:uniqCorrect},
-  {id:'d250',n:'İki Yüz Elli',d:'250 farklı soruyu doğru yanıtla',g:250,max:250,val:uniqCorrect},
-  {id:'d400',n:'Dört Yüz Doğru',d:'400 farklı soruyu doğru yanıtla',g:400,max:400,val:uniqCorrect},
-  {id:'d800',n:'Sekiz Yüz Doğru',d:'800 farklı soruyu doğru yanıtla',g:800,max:800,val:uniqCorrect},
-  {id:'k25',n:'Kelime Tohumu',d:'25 kelimeyi bilinen olarak işaretle',g:25,max:25,val:knownN},
-  {id:'k50',n:'Kelime Bahçesi',d:'50 kelimeyi bilinen olarak işaretle',g:50,max:50,val:knownN},
-  {id:'k250',n:'Kelime Ormanı',d:'250 kelimeyi bilinen olarak işaretle',g:250,max:250,val:knownN},
-  {id:'p25',n:'Kalıp Avcısı',d:'25 fiil+harf-i cer kalıbını bil',g:25,max:25,val:kalipN},
-  {id:'p50',n:'Kalıp Ustası',d:'50 fiil+harf-i cer kalıbını bil',g:50,max:50,val:kalipN},
-  {id:'s3',n:'Üç Gün',d:'Üst üste 3 gün çalış',g:3,max:3,val:()=>streakInfo().best},
-  {id:'s7',n:'Bir Hafta',d:'Üst üste 7 gün çalış',g:7,max:7,val:()=>streakInfo().best},
-  {id:'s14',n:'İki Hafta',d:'Üst üste 14 gün çalış',g:14,max:14,val:()=>streakInfo().best},
-  {id:'s30',n:'Bir Ay',d:'Üst üste 30 gün çalış',g:30,max:30,val:()=>streakInfo().best},
-  {id:'e1',n:'İlk Deneme',d:'Bir deneme sonucu kaydet',g:1,max:1,val:()=>(mem.exams||[]).length},
-  {id:'e5',n:'Deneme Serisi',d:'5 deneme sonucu kaydet',g:5,max:5,val:()=>(mem.exams||[]).length},
-  {id:'kg',n:'Kusursuz Gün',d:'Bir günde en az 10 soruyu hatasız yanıtla',g:10,max:1,val:perfectDay},
-  {id:'o1',n:'Oyuncu',d:'Bir oyunu bitir',g:1,max:1,val:()=>Object.keys(mem.gameBest||{}).length},
-  {id:'dengeli',n:'Dengeli Çalışan',d:'Beş konunun hepsinde en az 10 doğru',g:5,max:5,val:topicsDone}
+  {id:'ilk',n:'İlk Adım',d:'Bir soru çöz ya da bir kelime işaretle',ic:'flag',tier:1,g:1,max:1,val:totalAct},
+  {id:'d10',n:'On Doğru',d:'10 farklı soruyu doğru yanıtla',ic:'check',tier:1,g:10,max:10,val:uniqCorrect},
+  {id:'d50',n:'Elli Doğru',d:'50 farklı soruyu doğru yanıtla',ic:'target',tier:1,g:50,max:50,val:uniqCorrect},
+  {id:'d100',n:'Yüz Doğru',d:'100 farklı soruyu doğru yanıtla',ic:'shield',tier:2,g:100,max:100,val:uniqCorrect},
+  {id:'d250',n:'İki Yüz Elli',d:'250 farklı soruyu doğru yanıtla',ic:'award',tier:2,g:250,max:250,val:uniqCorrect},
+  {id:'d400',n:'Dört Yüz Doğru',d:'400 farklı soruyu doğru yanıtla',ic:'trophy',tier:3,g:400,max:400,val:uniqCorrect},
+  {id:'d800',n:'Sekiz Yüz Doğru',d:'800 farklı soruyu doğru yanıtla',ic:'crown',tier:3,g:800,max:800,val:uniqCorrect},
+  {id:'k25',n:'Kelime Tohumu',d:'25 kelimeyi bilinen olarak işaretle',ic:'sprout',tier:1,g:25,max:25,val:knownN},
+  {id:'k50',n:'Kelime Bahçesi',d:'50 kelimeyi bilinen olarak işaretle',ic:'leaf',tier:2,g:50,max:50,val:knownN},
+  {id:'k250',n:'Kelime Ormanı',d:'250 kelimeyi bilinen olarak işaretle',ic:'trees',tier:3,g:250,max:250,val:knownN},
+  {id:'p25',n:'Kalıp Avcısı',d:'25 fiil+harf-i cer kalıbını bil',ic:'link',tier:1,g:25,max:25,val:kalipN},
+  {id:'p50',n:'Kalıp Ustası',d:'50 fiil+harf-i cer kalıbını bil',ic:'gem',tier:3,g:50,max:50,val:kalipN},
+  {id:'s3',n:'Üç Gün',d:'Üst üste 3 gün çalış',ic:'flame',tier:1,g:3,max:3,val:()=>streakInfo().best},
+  {id:'s7',n:'Bir Hafta',d:'Üst üste 7 gün çalış',ic:'flame',tier:2,g:7,max:7,val:()=>streakInfo().best},
+  {id:'s14',n:'İki Hafta',d:'Üst üste 14 gün çalış',ic:'flame',tier:2,g:14,max:14,val:()=>streakInfo().best},
+  {id:'s30',n:'Bir Ay',d:'Üst üste 30 gün çalış',ic:'flame',tier:3,g:30,max:30,val:()=>streakInfo().best},
+  {id:'e1',n:'İlk Deneme',d:'Bir deneme sonucu kaydet',ic:'clipboard',tier:1,g:1,max:1,val:()=>(mem.exams||[]).length},
+  {id:'e5',n:'Deneme Serisi',d:'5 deneme sonucu kaydet',ic:'scroll',tier:3,g:5,max:5,val:()=>(mem.exams||[]).length},
+  {id:'kg',n:'Kusursuz Gün',d:'Bir günde en az 10 soruyu hatasız yanıtla',ic:'sparkles',tier:3,g:10,max:1,val:perfectDay},
+  {id:'o1',n:'Oyuncu',d:'Bir oyunu bitir',ic:'puzzle',tier:1,g:1,max:1,val:()=>Object.keys(mem.gameBest||{}).length},
+  {id:'dengeli',n:'Dengeli Çalışan',d:'Beş konunun hepsinde en az 10 doğru',ic:'scale',tier:3,g:5,max:5,val:topicsDone}
 ];
 Object.keys(TOPICS).forEach(t=>{
   const T=TOPICS[t];
-  T.tiers.forEach((m,i)=>BADGES.push({id:'t_'+t+(i+1),n:T.n+' '+TIER_N[i],d:T.n+' sorularında '+m+' farklı doğru',g:m,s:T.s,max:m,val:()=>topicCount(t),konu:t}));
+  T.tiers.forEach((m,i)=>BADGES.push({id:'t_'+t+(i+1),n:T.n+' '+TIER_N[i],d:T.n+' sorularında '+m+' farklı doğru',ic:T.ic,tier:i+1,stars:i+1,g:m,max:m,val:()=>topicCount(t),konu:t}));
 });
 function checkBadges(silent){
   const got=st('badges',{});const nw=[];
@@ -1054,8 +1080,12 @@ function checkBadges(silent){
 }
 function badgeHtml(b,got){
   const u=!!got[b.id];const v=Math.min(b.val(),b.max);
-  const seal=b.s?`<span class="ar w">${b.s}</span><em class="tn">${arNum(b.g)}</em>`:`<span class="ar">${arNum(b.g)}</span>`;
-  return `<div class="rz ${u?'on':''}" title="${esc(b.d)}"><div class="seal">${seal}</div><b>${esc(b.n)}</b><small>${u?esc(got[b.id]):(b.max>1?v+' / '+b.max:esc(b.d))}</small></div>`;
+  const pct=b.max>0?Math.min(100,Math.round((v/b.max)*100)):0;
+  const tier=b.tier||1;
+  const iconSvg='<svg class="rz-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(BADGE_ICONS[b.ic]||BADGE_ICONS.award)+'</svg>';
+  const starsHtml=b.stars?`<div class="rz-stars" aria-hidden="true">${STAR_SVG.repeat(b.stars)}</div>`:'';
+  const subText=u?`<span class="rz-done">✓ ${esc(got[b.id])}</span>`:(b.max>1?`${v} / ${b.max}`:esc(b.d));
+  return `<div class="rz rz-t${tier} ${u?'on':''}" title="${esc(b.d)}"><div class="seal">${iconSvg}</div>${starsHtml}<b>${esc(b.n)}</b><div class="rz-bar"><i style="width:${u?100:pct}%"></i></div><small>${subText}</small></div>`;
 }
 function renderBadges(){
   const el=$('#rozetCard');if(!el)return;

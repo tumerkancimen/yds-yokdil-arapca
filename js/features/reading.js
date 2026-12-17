@@ -210,7 +210,6 @@
       <div class="rd-hint">Türkçe çevirisi ve cümle seslendirmesi için herhangi bir Arapça cümleye tıkla.</div>
       <div class="rd-audio-row">
         <button type="button" class="btn small" id="rdListenAll" data-stop-label="Durdur">${window.AIBIC_UI?AIBIC_UI.icon('volume-2',15):''} Metni dinle</button>
-        <div class="yds-tts-bar" style="margin:0"></div>
       </div>
       <div class="toggle-row">
         ${trOk(p)?'<button type="button" class="btn ghost small" id="rdTrAll"></button>':''}

@@ -79,9 +79,7 @@
     loadVoices();
     return voices.filter(v=>/^ar([-_]|$)/i.test(v.lang||'')).sort((a,b)=>rankVoice(b)-rankVoice(a));
   }
-  function getRate(){
-    try{const r=parseFloat(localStorage.getItem(RATE_KEY)||'0.85');return isFinite(r)&&r>=0.6&&r<=1.25?r:0.85;}catch(_){return 0.85;}
-  }
+  function getRate(){return 1.0;}
   function pickVoice(){
     const list=arVoices();
     return list.length?list[0]:null;
@@ -180,7 +178,7 @@
     if(fn){
       try{
         const a=new Audio('audio/'+fn);
-        a.playbackRate=Math.max(0.7,Math.min(1.25,rate/0.85));
+        a.playbackRate=1.0;
         activeAudio=a;
         a.onended=()=>{if(my===token){activeAudio=null;onDone();}};
         a.onerror=()=>{if(my===token){activeAudio=null;playWebSpeech(clean(rawText),my,rate,onDone,onFail);}};
@@ -264,22 +262,9 @@
     const c=el.cloneNode(true);c.querySelectorAll('.tts-btn,.tts-qbar').forEach(x=>x.remove());return c.textContent;
   }
   function refreshBars(){
-    document.querySelectorAll('.yds-tts-bar').forEach(bar=>{
-      const rate=getRate();
-      bar.innerHTML=`<span style="display:inline-flex;align-items:center;color:var(--ink-soft)" aria-hidden="true">${ICON_PLAY}</span><select data-ytr aria-label="Okuma hızı"><option value="0.72" ${rate<=0.76?'selected':''}>0.85× Yavaş</option><option value="0.85" ${rate>0.76&&rate<=0.92?'selected':''}>1.0× Normal</option><option value="1.0" ${rate>0.92?'selected':''}>1.15× Hızlı</option></select>`;
-      const rs=bar.querySelector('[data-ytr]');if(rs)rs.onchange=()=>{try{localStorage.setItem(RATE_KEY,rs.value);}catch(_){}};
-    });
+    document.querySelectorAll('.yds-tts-bar').forEach(bar=>{bar.innerHTML='';bar.hidden=true;});
   }
-  function ensureBars(){
-    ['#vProgress','#kProg'].forEach(sel=>{
-      const host=document.querySelector(sel);
-      if(host&&!host.parentNode.querySelector('.yds-tts-bar')){
-        const d=document.createElement('div');d.className='yds-tts-bar';
-        host.insertAdjacentElement('afterend',d);
-      }
-    });
-    refreshBars();
-  }
+  function ensureBars(){refreshBars();}
 
   function attachQuestionControls(el){
     const raw=textOf(el);
