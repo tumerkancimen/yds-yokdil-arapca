@@ -3,7 +3,7 @@
   const loaded=new Map();
   function loadOne(src){
     if(loaded.has(src))return loaded.get(src);
-    if(document.querySelector('script[data-lazy="'+src+'"]')){
+    if(document.querySelector('script[data-lazy="'+src+'"],script[src="'+src+'"],script[src^="'+src+'?"]')){
       const p=Promise.resolve();loaded.set(src,p);return p;
     }
     const p=new Promise((resolve,reject)=>{

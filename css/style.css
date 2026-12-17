@@ -341,12 +341,14 @@ button.btn,a.btn{
   cursor:pointer;
   text-decoration:none;
 }
-button.btn:hover,a.btn:hover{background:var(--accent-2);border-color:var(--accent-2)}
+@media (hover:hover) and (pointer:fine){
+  button.btn:hover,a.btn:hover{background:var(--accent-2);border-color:var(--accent-2)}
+  button.btn.ghost:hover,a.btn.ghost:hover{background:var(--accent-soft);border-color:var(--accent)}
+  button.btn.bad:hover,a.btn.bad:hover{background:var(--bad-soft)}
+}
 button.btn.ghost,a.btn.ghost{background:transparent;color:var(--accent)}
-button.btn.ghost:hover,a.btn.ghost:hover{background:var(--accent-soft);border-color:var(--accent)}
 button.btn.small,a.btn.small{min-height:44px;padding:8px 14px;font-size:.875rem}
 button.btn.bad,a.btn.bad{border-color:var(--bad);background:transparent;color:var(--bad)}
-button.btn.bad:hover,a.btn.bad:hover{background:var(--bad-soft)}
 
 input[type=search],input[type=text],input[type=number],input[type=date],input[type=email],input[type=password],textarea,select{
   font:inherit;
@@ -474,7 +476,7 @@ details.topic .body{padding:0 16px 14px}
   cursor:pointer;
   font:inherit;
 }
-.opt:hover:not([disabled]){background:var(--accent-soft);border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.opt:hover:not([disabled]){background:var(--accent-soft);border-color:var(--accent)}}
 .opt .L{font-weight:700;color:var(--muted);flex:0 0 auto;min-width:24px}
 .opt.right{background:var(--ok-soft);border-color:var(--ok)}
 .opt.wrong{background:var(--bad-soft);border-color:var(--bad)}

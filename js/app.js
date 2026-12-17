@@ -764,13 +764,13 @@ function renderPlacement(){
 /* ---------- yönlendirme + tembel betik yükleme (Görev 9) ---------- */
 const VIEWS=['ana','deneme','sozluk','okuma','sinav','kelime','dilbilgisi','strateji','kalip','banka','alistirma','oyunlar','yanlis','takip','profil','gizlilik'];
 const ROUTE_SCRIPTS={
-  banka:['js/data/Q.js','js/data/B.js','js/data/PAS.js','js/data/G.js','js/features/tts.js','js/features/gloss.js'],
-  alistirma:['js/data/Q.js','js/data/PAS.js','js/data/G.js','js/features/tts.js','js/features/gloss.js'],
+  banka:['js/data/Q.js','js/data/B.js','js/data/PAS.js','js/data/G.js','js/features/gloss.js'],
+  alistirma:['js/data/Q.js','js/data/PAS.js','js/data/G.js','js/features/gloss.js'],
   deneme:['js/data/Q.js','js/data/B.js','js/data/PAS.js','js/data/S.js','js/features/mock-exam.js'],
-  okuma:['js/data/R.js','js/features/reading.js','js/features/tts.js'],
-  kelime:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/features/vocab.js','js/features/tts.js'],
-  kalip:['js/data/KW.js','js/data/KD.js','js/features/kalip.js','js/features/tts.js','js/features/gloss.js'],
-  sozluk:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/features/dict.js','js/features/tts.js'],
+  okuma:['js/data/R.js','js/features/reading.js'],
+  kelime:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/features/vocab.js'],
+  kalip:['js/data/KW.js','js/data/KD.js','js/features/kalip.js','js/features/gloss.js'],
+  sozluk:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/features/dict.js'],
   dilbilgisi:['js/data/G.js'],
   sinav:['js/data/S.js'],
   oyunlar:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/data/G.js','js/features/games.js'],
@@ -781,12 +781,26 @@ const TAB_GROUP={
   kalip:'kelime',sozluk:'kelime',oyunlar:'kelime',
   sinav:'dilbilgisi'
 };
+let routeSeq=0;
+
+function navigateToHash(hash){
+  const target=hash&&hash.startsWith('#')?hash:'#'+(hash||'ana');
+  if(location.hash===target){
+    route();
+    window.scrollTo(0,0);
+  }else{
+    location.hash=target;
+  }
+}
 
 async function route(){
+  const mySeq=++routeSeq;
   const rawH=(location.hash||'').slice(1);
   const h=rawH==='strateji'?'sinav':rawH;
   const v=VIEWS.includes(h)?h:'ana';
   VIEWS.forEach(x=>{const el=$('#v-'+x);if(el)el.classList.toggle('on',x===v);});
+  const activeSec=$('#v-'+v);
+  if(activeSec)activeSec.querySelectorAll('.rv').forEach(el=>el.classList.add('rv-in'));
   const tabV=TAB_GROUP[v]||v;
   document.querySelectorAll('#tabs a').forEach(a=>{
     const on=a.dataset.v===tabV;
@@ -805,7 +819,7 @@ async function route(){
   if(v!=='kalip')kStop();
 
   const a=document.querySelector(`#tabs a[data-v="${tabV}"]`);
-  if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'});
+  if(a&&a.offsetParent&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'});
 
   if(v==='ana'){renderHome();return;}
   if(v==='yanlis'){renderWrongs();return;}
@@ -813,8 +827,9 @@ async function route(){
 
   const need=ROUTE_SCRIPTS[v];
   if(need&&window.YDS_LOAD){
-    try{await window.YDS_LOAD(need);}catch(e){toast('Bölüm yüklenemedi, interneti kontrol et.');console.error(e);return;}
+    try{await window.YDS_LOAD(need);}catch(e){if(mySeq===routeSeq)toast('Bölüm yüklenemedi, interneti kontrol et.');console.error(e);return;}
   }
+  if(mySeq!==routeSeq)return;
 
   // Veri yüklendikten sonra ilgili ekranı çiz
   if(v==='banka'){bStart();}
@@ -965,15 +980,30 @@ function renderHome(){
   const w2=$('#hWeak');if(w2)w2.onclick=()=>{bLv='all';bCat=w.k;location.hash='#banka';};
 }
 
-/* alt gezinme & "Diğer" çekmecesi */
+/* alt gezinme & "Diğer" çekmecesi — mobilde tek dokunuşta anında tepki */
 (function(){
   const sheet=$('#moreSheet'),btn=$('#moreBtn');if(!sheet||!btn)return;
   const open=()=>{sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add('on'));};
   const close=()=>{sheet.classList.remove('on');setTimeout(()=>{sheet.hidden=true;},180);};
-  btn.onclick=open;
-  sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.closest('a'))close();});
+  btn.addEventListener('click',e=>{e.preventDefault();open();});
+  sheet.addEventListener('click',e=>{
+    if(e.target.closest('[data-close]')){close();return;}
+    const a=e.target.closest('a[href^="#"]');
+    if(a){e.preventDefault();close();navigateToHash(a.getAttribute('href'));return;}
+    if(e.target.closest('a'))close();
+  });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)close();});
-  document.querySelectorAll('#bnav a').forEach(a=>a.addEventListener('click',()=>buzz()));
+  document.querySelectorAll('#bnav a, #tabs a').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const href=a.getAttribute('href');
+      if(href&&href.startsWith('#')){
+        e.preventDefault();
+        buzz();
+        close();
+        navigateToHash(href);
+      }
+    });
+  });
   window.addEventListener('hashchange',close);
   window.ydsCloseSheet=()=>{if(!sheet.hidden){close();return true;}return false;};
 })();

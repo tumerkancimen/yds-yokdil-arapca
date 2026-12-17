@@ -45,8 +45,8 @@
     const s=document.createElement('style');s.id='rd-css';
     s.textContent=`
 #readBox .rd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;flex-wrap:wrap}
-#readBox .rd-card{display:block;width:100%;text-align:start;cursor:pointer;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0 0 10px;box-shadow:var(--shadow);min-height:44px}
-#readBox .rd-card:hover{border-color:var(--accent)}
+#readBox .rd-card{display:block;width:100%;text-align:start;cursor:pointer;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0 0 10px;box-shadow:var(--shadow);min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (hover:hover) and (pointer:fine){#readBox .rd-card:hover{border-color:var(--accent)}}
 #readBox .rd-card .rd-t{display:block;font-family:var(--ar);direction:rtl;text-align:right;font-size:1.38rem;line-height:1.75;margin:2px 0 6px}
 #readBox .rd-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #readBox .rd-meta .rd-st{margin-inline-start:auto;font-size:.875rem;color:var(--muted);font-weight:600}
@@ -57,8 +57,9 @@
 #readBox .rd-text{background:var(--gold-soft);border-radius:12px;padding:16px 18px;margin:0 0 12px}
 #readBox .rd-text .ar{margin:0 0 12px;font-size:1.42em;line-height:2.35;text-align:right}
 #readBox .rd-text .ar:last-child{margin-bottom:0}
-#readBox .rd-text .sent{cursor:pointer;border-radius:6px;padding:1px 3px;transition:background .12s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-#readBox .rd-text .sent.has-tr:hover,#readBox .rd-text .sent.open{background:var(--accent-soft)}
+#readBox .rd-text .sent{cursor:pointer;border-radius:6px;padding:1px 3px;transition:background .12s;-webkit-box-decoration-break:clone;box-decoration-break:clone;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#readBox .rd-text .sent.open{background:var(--accent-soft)}
+@media (hover:hover) and (pointer:fine){#readBox .rd-text .sent.has-tr:hover{background:var(--accent-soft)}}
 #readBox .rd-text .rd-tr{display:block;direction:ltr;text-align:left;font-family:var(--sans);font-size:.95rem;line-height:1.58;color:var(--ink);border-inline-start:3px solid var(--accent);background:var(--paper);border-radius:8px;padding:9px 13px;margin:6px 0 12px}
 #readBox .rd-text .rd-tr[hidden]{display:none}
 #readBox .rd-text .rd-irab{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:.82rem;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:4px 10px;background:var(--accent-soft)}

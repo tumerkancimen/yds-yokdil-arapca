@@ -58,7 +58,7 @@ ${ZONES.split(',').map(z=>z+' .ar,'+z+' .q-stem,'+z+' .opt').join(',')}{-webkit-
     while(b<t.length&&AR.test(t[b]))b++;
     return t.slice(a,b);
   }
-  const inZone=el=>el&&el.closest&&el.closest(ZONES);
+  const inZone=el=>el&&el.closest&&el.closest(ZONES)&&!el.closest('button,a,input,select,.btn,.tts-btn,.chip');
 
   let timer=0,sx=0,sy=0,fired=false,swallowUntil=0;
   const cancel=()=>{clearTimeout(timer);timer=0;};
