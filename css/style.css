@@ -456,7 +456,7 @@ details.topic .body{padding:0 16px 14px}
 
 .ex-box,.tip,.passage,.explain{border-radius:12px}
 .ex-box{background:var(--accent-soft);padding:10px 14px;margin:8px 0}
-.tip{border-inline-start:3px solid var(--gold);padding:8px 12px;margin:8px 0;color:var(--ink);background:var(--gold-soft);font-size:.94rem}
+.tip{border:1px solid var(--gold);border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);padding:8px 12px;margin:8px 0;color:var(--ink);background:var(--gold-soft);font-size:.94rem}
 .q-stem{margin:6px 0 14px}
 .passage{background:var(--gold-soft);padding:12px 16px;margin:6px 0 14px;max-height:46vh;overflow:auto;white-space:pre-line}
 
