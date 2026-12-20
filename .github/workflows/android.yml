@@ -33,6 +33,15 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Gradle önbelleği (Maven 429 hatalarını azaltır)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+
       - name: Sürüm bilgisini hazırla
         id: ver
         run: |
@@ -60,12 +69,24 @@ jobs:
       - name: Debug APK (imza anahtarı yoksa)
         if: env.HAS_KEY != 'true'
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          for i in 1 2 3; do
+            ./gradlew assembleDebug --no-daemon && exit 0
+            echo "Derleme başarısız (deneme $i); Maven geçici olarak reddetmiş olabilir, 60 sn sonra tekrar."
+            sleep 60
+          done
+          exit 1
 
       - name: Release APK ve AAB derle
         if: env.HAS_KEY == 'true'
         working-directory: android
-        run: ./gradlew assembleRelease bundleRelease --no-daemon
+        run: |
+          for i in 1 2 3; do
+            ./gradlew assembleRelease bundleRelease --no-daemon && exit 0
+            echo "Derleme başarısız (deneme $i); Maven geçici olarak reddetmiş olabilir, 60 sn sonra tekrar."
+            sleep 60
+          done
+          exit 1
 
       - name: APK ve AAB imzala ve doğrula
         if: env.HAS_KEY == 'true'
