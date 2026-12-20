@@ -741,7 +741,7 @@ function renderPlacement(){
     return;
   }
   const q=ptState.qs[ptState.i];
-  const shuf=shuffle([0,1,2,3,4]);
+  const shuf=(q.c==='ilgisiz'?[0,1,2,3,4]:shuffle([0,1,2,3,4]));
   const arOpt=!(q.tr||q.c==='ilgisiz')&&/[\u0600-\u06FF]/.test((q.o||[])[0]||'');
   box.innerHTML=`<div class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:8px">
