@@ -186,10 +186,13 @@ const BT=QT;
 const PATH_PASS=0.6;
 const PATH_MIN_Q=8;
 
-let _qInit=false,_bInit=false;
+let _bInit=false;
 function ensureQ(){
   const Q=DATA().Q;if(!Q)return [];
-  if(!_qInit){Q.forEach((q,i)=>{q.id='q'+i;q._bank='Q';});_qInit=true;}
+  for(let i=0;i<Q.length;i++){
+    const q=Q[i];
+    if(q&&!q.id){q.id='q'+i;q._bank='Q';}
+  }
   return Q;
 }
 function ensureB(){
@@ -199,7 +202,7 @@ function ensureB(){
 }
 const gen=()=>st('genQ',[]);
 function allLeveledQuestions(){
-  return [...ensureB(),...ensureQ().filter(q=>!q.hidden),...gen()];
+  return [...ensureB(),...ensureQ().filter(q=>q&&!q.hidden),...gen()];
 }
 function getResForId(id){
   if(String(id).startsWith('q'))return st('qres',{})[id];
@@ -220,12 +223,13 @@ function displayAr(text,vocalized){
 function lvStats(){
   const qres=st('qres',{}),bres=st('bres',{});
   const loadedB=DATA().B?ensureB():null;
-  const loadedQ=DATA().Q?ensureQ():null;
+  const qAllLoaded=!!(window.YDS_Q_LOADED&&(META.Q_CATS||[]).length&&(META.Q_CATS||[]).every(c=>window.YDS_Q_LOADED[c]));
+  const loadedQ=(qAllLoaded&&DATA().Q)?ensureQ():null;
   const gqs=gen();
   return Object.keys(LV).map(k=>{
     let ids;
     if(loadedB&&loadedQ){
-      ids=[...loadedB,...loadedQ.filter(q=>!q.hidden),...gqs].filter(q=>q.lv===k).map(q=>q.id);
+      ids=[...loadedB,...loadedQ.filter(q=>q&&!q.hidden),...gqs].filter(q=>q.lv===k).map(q=>q.id);
     }else{
       ids=[...((META.LV_IDS&&META.LV_IDS[k])||[]),...gqs.filter(q=>q.lv===k).map(q=>q.id)];
     }
@@ -268,10 +272,19 @@ function renderBChips(){
       const a=lvStats();const i=a.findIndex(x=>x.k===c);
       if(!lvUnlocked(a,i)){toast('Önce '+a[i-1].k+' seviyesini tamamla');return;}
     }
-    bLv=c;bStart();
+    bLv=c;
+    if(bCat==='all'&&window.YDS_LOAD_Q){window.YDS_LOAD_Q('all').then(bStart).catch(()=>toast('Sorular yüklenemedi.'));}
+    else bStart();
   });
-  const cats=[...new Set(allLeveledQuestions().map(q=>q.c))];
-  chipRow($('#bCat'),[['all','Tüm türler'],...Object.entries(BT).filter(([k])=>cats.includes(k))],bCat,c=>{bCat=c;bStart();});
+  const metaCats=Array.isArray(META.Q_CATS)?META.Q_CATS:[];
+  const cats=[...new Set([...metaCats,...allLeveledQuestions().map(q=>q.c)])];
+  chipRow($('#bCat'),[['all','Tüm türler'],...Object.entries(BT).filter(([k])=>cats.includes(k))],bCat,async c=>{
+    bCat=c;
+    if(window.YDS_LOAD_Q){
+      try{await window.YDS_LOAD_Q(c==='all'?'all':c);}catch(e){toast('Sorular yüklenemedi, interneti kontrol et.');return;}
+    }
+    bStart();
+  });
   if($('#gLv'))$('#gLv').innerHTML=Object.entries(LV).map(([k,n])=>`<option value="${k}" ${k===(bLv==='all'?'B1':bLv)?'selected':''}>${k} · ${n}</option>`).join('');
   if($('#gCat'))$('#gCat').innerHTML=Object.entries(BT).map(([k,n])=>`<option value="${k}" ${k===(bCat==='all'?'kelime':bCat)?'selected':''}>${n}</option>`).join('');
 }
@@ -349,8 +362,16 @@ function renderToday(){
     </div>
   </div>`;
   $('#goalBtn').onclick=()=>{const i=GOALS.indexOf(goal);mem.goal=GOALS[(i+1)%GOALS.length];save();renderToday();};
-  const sg=$('#srsGo');if(sg)sg.onclick=()=>{bLv='all';bCat='all';bOrder=srsDue();bPos=0;bAns=null;renderBChips();renderB();$('#bBox').scrollIntoView({behavior:'smooth',block:'start'});};
-  const wg=$('#weakGo');if(wg)wg.onclick=()=>{bLv='all';bCat=w.k;bStart();$('#bBox').scrollIntoView({behavior:'smooth',block:'start'});};
+  const sg=$('#srsGo');if(sg)sg.onclick=async()=>{
+    bLv='all';bCat='all';
+    if(window.YDS_LOAD_Q){try{await window.YDS_LOAD_Q('all');}catch(e){toast('Sorular yüklenemedi.');return;}}
+    bOrder=srsDue();bPos=0;bAns=null;renderBChips();renderB();$('#bBox').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  const wg=$('#weakGo');if(wg)wg.onclick=async()=>{
+    bLv='all';bCat=w.k;
+    if(window.YDS_LOAD_Q){try{await window.YDS_LOAD_Q(w.k);}catch(e){toast('Sorular yüklenemedi.');return;}}
+    bStart();$('#bBox').scrollIntoView({behavior:'smooth',block:'start'});
+  };
 }
 
 function bStart(){
@@ -444,23 +465,39 @@ let sampleFn=null;
   if(sampleFn&&$('#genBox')){$('#genBox').hidden=false;$('#genBox').style.display='';}
 })();
 
-/* ---------- alıştırma (Q.js kategoriye göre) ---------- */
-let qCat='all',qOrder=[],qPos=0,qAns=null;
-function qList(){return ensureQ().filter(q=>!q.hidden&&(qCat==='all'||q.c===qCat));}
+/* ---------- alıştırma (Q.js kategoriye göre tembel parça yüklemeli) ---------- */
+let qCat='kelime',qOrder=[],qPos=0,qAns=null;
+function qList(){return ensureQ().filter(q=>q&&!q.hidden&&(qCat==='all'||q.c===qCat));}
 function renderQCats(){
-  const res=st('qres',{});const Q=ensureQ().filter(q=>!q.hidden);const el=$('#qCats');if(!el)return;
+  const res=st('qres',{});const el=$('#qCats');if(!el)return;
   const cats=['kelime','dilb','tamam','ceviri','diyalog','yakin','paragraf','ilgisiz','cloze','okuma','durum'];
+  const catIds=META.CAT_IDS||{};
+  const hasAllMeta=cats.some(k=>Array.isArray(catIds[k])&&catIds[k].length);
+  const loadedQ=ensureQ().filter(q=>q&&!q.hidden);
   el.innerHTML=[['all','Hepsi'],...cats.map(k=>[k,QT[k]])].map(([k,n])=>{
-    const L=Q.filter(q=>k==='all'||q.c===k);
-    const d=L.filter(q=>res[q.id]==='ok').length;
-    return `<button type="button" class="chip ${qCat===k?'on':''}" data-c="${k}" aria-pressed="${qCat===k}">${n} <span class="muted" style="font-weight:400">${d}/${L.length}</span></button>`;
+    let ids;
+    if(hasAllMeta){
+      ids=k==='all'?cats.flatMap(c=>catIds[c]||[]):(catIds[k]||[]);
+    }else{
+      ids=loadedQ.filter(q=>k==='all'||q.c===k).map(q=>q.id);
+    }
+    const d=ids.filter(id=>res[id]==='ok').length;
+    return `<button type="button" class="chip ${qCat===k?'on':''}" data-c="${k}" aria-pressed="${qCat===k}">${n} <span class="muted" style="font-weight:400">${d}/${ids.length}</span></button>`;
   }).join('');
-  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{qCat=b.dataset.c;startQ();});
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=async()=>{
+    qCat=b.dataset.c;
+    const box=$('#qBox');
+    if(window.YDS_LOAD_Q){
+      if(box)box.innerHTML='<div class="card empty">Sorular yükleniyor…</div>';
+      try{await window.YDS_LOAD_Q(qCat==='all'?'all':qCat);}catch(e){toast('Sorular yüklenemedi, interneti kontrol et.');return;}
+    }
+    startQ();
+  });
 }
 function startQ(){qOrder=qList().map(q=>q.id);qPos=0;qAns=null;renderQCats();renderQ();}
 function renderQ(){
   const box=$('#qBox');if(!box)return;
-  const Q=ensureQ(),PAS=DATA().PAS||[];
+  const Q=DATA().Q||[],PAS=DATA().PAS||[];
   if(!qOrder.length){box.innerHTML='<div class="card empty">Sorular yükleniyor…</div>';return;}
   if(qPos>=qOrder.length){
     const res=st('qres',{});const L=qList();const ok=L.filter(q=>res[q.id]==='ok').length;
@@ -468,6 +505,7 @@ function renderQ(){
     $('#qRe').onclick=startQ;return;
   }
   const q=Q[+qOrder[qPos].slice(1)];
+  if(!q){qPos++;renderQ();return;}
   const stemRaw=showH()&&q.sh?q.sh:q.s;
   const isStemAr=!q.stemTr&&/[\u0600-\u06FF]/.test(stemRaw);
   const isOptAr=!(q.tr||q.c==='ilgisiz')&&/[\u0600-\u06FF]/.test((q.o||[])[0]||'');
@@ -764,9 +802,9 @@ function renderPlacement(){
 /* ---------- yönlendirme + tembel betik yükleme (Görev 9) ---------- */
 const VIEWS=['ana','deneme','sozluk','okuma','sinav','kelime','dilbilgisi','strateji','kalip','banka','alistirma','oyunlar','yanlis','takip','profil','gizlilik'];
 const ROUTE_SCRIPTS={
-  banka:['js/data/Q.js','js/data/B.js','js/data/PAS.js','js/data/G.js','js/features/gloss.js'],
-  alistirma:['js/data/Q.js','js/data/PAS.js','js/data/G.js','js/features/gloss.js'],
-  deneme:['js/data/Q.js','js/data/B.js','js/data/PAS.js','js/data/S.js','js/features/mock-exam.js'],
+  banka:['js/data/B.js','js/data/PAS.js','js/data/G.js','js/features/gloss.js'],
+  alistirma:['js/data/PAS.js','js/data/G.js','js/features/gloss.js'],
+  deneme:['js/data/B.js','js/data/PAS.js','js/data/S.js','js/features/mock-exam.js'],
   okuma:['js/data/R.js','js/features/reading.js'],
   kelime:['js/data/V.js','js/data/KW.js','js/data/KD.js','js/features/vocab.js'],
   kalip:['js/data/KW.js','js/data/KD.js','js/features/kalip.js','js/features/gloss.js'],
@@ -827,7 +865,14 @@ async function route(){
 
   const need=ROUTE_SCRIPTS[v];
   if(need&&window.YDS_LOAD){
-    try{await window.YDS_LOAD(need);}catch(e){if(mySeq===routeSeq)toast('Bölüm yüklenemedi, interneti kontrol et.');console.error(e);return;}
+    try{
+      await window.YDS_LOAD(need);
+      if(window.YDS_LOAD_Q){
+        if(v==='alistirma')await window.YDS_LOAD_Q(qCat==='all'?'all':qCat);
+        else if(v==='banka')await window.YDS_LOAD_Q(bCat==='all'?'all':bCat);
+        else if(v==='deneme')await window.YDS_LOAD_Q('all');
+      }
+    }catch(e){if(mySeq===routeSeq)toast('Bölüm yüklenemedi, interneti kontrol et.');console.error(e);return;}
   }
   if(mySeq!==routeSeq)return;
 
@@ -960,7 +1005,8 @@ function renderHome(){
   const hd=$('#hDaily');if(hd)hd.onclick=async()=>{
     hd.disabled=true;hd.textContent='Hazırlanıyor…';
     try{
-      await window.YDS_LOAD(['js/data/Q.js','js/data/B.js','js/features/daily.js']);
+      await window.YDS_LOAD(['js/data/B.js','js/features/daily.js']);
+      if(window.YDS_LOAD_Q)await window.YDS_LOAD_Q('all');
       if(window.YDS&&window.YDS.startDaily)window.YDS.startDaily();
     }catch(e){toast('Günün soruları yüklenemedi.');}
     hd.disabled=false;hd.textContent=dailyDone?'5 Soru Skoru':'Günün 5 Sorusu →';
@@ -1216,9 +1262,6 @@ function renderProfile(force){
     <div class="prof-stat"><b>${words}</b><span>Bilinen kelime</span></div>
     <div class="prof-stat"><b>${reads}</b><span>Okunan metin</span></div>
   </div>`;
-  const tm=savedTheme();
-  const themeHtml=`<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div class="small muted" style="margin-bottom:6px">Görünüm teması</div><div class="chips" style="margin:0" role="group" aria-label="Görünüm teması">${[['auto','Sistem'],['light','Açık'],['dark','Karanlık']].map(([k,l])=>`<button type="button" class="chip${tm===k?' on':''}" data-tm="${k}" aria-pressed="${tm===k}">${l}</button>`).join('')}</div></div>`;
-  const bindTheme=()=>{el.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.tm,true);renderProfile(true);});};
   if(s&&!name){
     el.innerHTML=`<div class="prof-prompt">
       <h3 style="margin-top:0">Hoş geldin! Adını belirle</h3>
@@ -1228,8 +1271,7 @@ function renderProfile(force){
         <button type="button" class="btn" id="pNameSave">Adımı kaydet</button>
       </div>
       ${msgHtml}
-    </div>${statsHtml}${themeHtml}`;
-    bindTheme();
+    </div>${statsHtml}`;
     const inp=$('#pNameIn'),btn=$('#pNameSave');
     const go=()=>{if(inp)saveProfileName(inp.value);};
     if(btn)btn.onclick=go;
@@ -1253,8 +1295,7 @@ function renderProfile(force){
       ${profEdit?'':'<button type="button" class="btn small ghost" id="pEditBtn">Adı düzenle</button>'}
     </div>
     ${editHtml}
-    ${statsHtml}${themeHtml}`;
-    bindTheme();
+    ${statsHtml}`;
     const eb=$('#pEditBtn');if(eb)eb.onclick=()=>{profEdit=true;profMsg='';renderProfile(true);const i=$('#pNameIn');if(i){i.focus();i.select();}};
     const cb=$('#pNameCancel');if(cb)cb.onclick=()=>{profEdit=false;profMsg='';renderProfile(true);};
     const sb=$('#pNameSave'),inp=$('#pNameIn');
@@ -1269,8 +1310,7 @@ function renderProfile(force){
       <b>Misafir profili</b>
       <small>Aşağıdan e-posta ile hesap açtıktan sonra adını belirleyebilir ve ilerlemeni tüm cihazlarında eşitleyebilirsin.</small>
     </div>
-  </div>${statsHtml}${themeHtml}`;
-  bindTheme();
+  </div>${statsHtml}`;
 }
 async function lbToken(allowAnon){
   const now=Math.floor(Date.now()/1000);let s=lbSess();
@@ -1449,6 +1489,39 @@ function mergeMem(L,R,first){
     }else if(k==='badges'&&isObj(a)&&isObj(b)){
       v=Object.assign({},b,a);
       Object.keys(v).forEach(id=>{if(a[id]&&b[id]&&String(b[id])<String(a[id]))v[id]=b[id];});
+    }else if(k==='eco_belagat'&&isObj(a)&&isObj(b)){
+      const uStr=(x,y)=>[...new Set([...(Array.isArray(x)?x:[]),...(Array.isArray(y)?y:[])])];
+      const ya=isObj(a.yeterlilik)?a.yeterlilik:{},yb=isObj(b.yeterlilik)?b.yeterlilik:{};
+      const tBest={};
+      [ya.topicBest,yb.topicBest].forEach(tb=>{
+        if(!isObj(tb))return;
+        Object.keys(tb).forEach(tk=>{tBest[tk]=Math.max(Number(tBest[tk])||0,Number(tb[tk])||0);});
+      });
+      const hSeen=new Set(),hist=[];
+      [...(Array.isArray(ya.history)?ya.history:[]),...(Array.isArray(yb.history)?yb.history:[])].forEach(h=>{
+        const hk=JSON.stringify(h);if(!hSeen.has(hk)){hSeen.add(hk);hist.push(h);}
+      });
+      hist.sort((p,q)=>String((q&&q.at)||'').localeCompare(String((p&&p.at)||'')));
+      v={
+        done:uStr(a.done,b.done),
+        glossary:uStr(a.glossary,b.glossary),
+        yeterlilik:Object.assign({},yb,ya,{
+          xp:Math.max(Number(ya.xp)||0,Number(yb.xp)||0),
+          medals:uStr(ya.medals,yb.medals),
+          topicBest:tBest,
+          history:hist.slice(0,50)
+        })
+      };
+    }else if(k==='eco_irab'&&isObj(a)&&isObj(b)){
+      const fMap=new Map();
+      [...(Array.isArray(a.favs)?a.favs:[]),...(Array.isArray(b.favs)?b.favs:[])].forEach(it=>{
+        if(!it||!it.q)return;
+        const prev=fMap.get(it.q);
+        if(!prev||(Number(it.at)||0)>=(Number(prev.at)||0))fMap.set(it.q,it);
+      });
+      v={favs:[...fMap.values()].sort((p,q)=>(Number(q.at)||0)-(Number(p.at)||0)).slice(0,50)};
+    }else if(k==='eco_lehce'&&isObj(a)&&isObj(b)){
+      v={known:[...new Set([...(Array.isArray(a.known)?a.known:[]),...(Array.isArray(b.known)?b.known:[])])]};
     }else if(first&&Array.isArray(a)&&Array.isArray(b)){
       v=unionArr(k,a,b);
     }else if(first&&isObj(a)&&isObj(b)){

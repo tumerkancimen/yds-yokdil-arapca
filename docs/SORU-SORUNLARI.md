@@ -99,3 +99,17 @@ Betikten geçen sorular arasından her 30 soruda 1 seçilen 30 soru Arapça iml�
 2. Kitap yönergesi karışmış 5 soru (`q415`, `q611`, `q692`, `q743`, `q794`), editör notlu 2 soru (`q881`, `q882`), tekrarlayan şıklı 2 soru (`q520`, `q531`) ve Farsça `ی` içeren 3 soru (`q550`, `q553`, `q557`) nasıl düzeltilsin?
 3. Parçası eksik 18 cloze sorusu (`q526`–`q532`, `q564`–`q573`, `q585`) için elinde orijinal cloze parçaları var mı, yoksa bu 18 soruyu pasif/gizli (`hidden: true`) bayrağıyla sırayı bozmadan devre dışı mı bırakalım?
 4. 6 kopya soru çiftinde (`q611/q665`, `q692/q722`, `q743/q751`, `q794/q800`, `q795/q801`, `q866/q881`) sırayı bozmadan birini `hidden: true` yapalım mı?
+
+---
+
+## 8. Güncelleme (21 Aralık 2026) — Tamamlanan Düzeltmeler
+
+- Daha önce uygulananlar doğrulandı: `hidden: true` (eksik cloze ve kopyalar dahil 25 soru), `stemTr: true` (`q743`–`q793`), `tr: true` (`q27`, `q29`, `q692`–`q742`), Farsça `ی` ve yinelenen şıklar temiz durumda.
+- **185 sorudaki** mükerrer `"Doğru cevap: Doğru cevap"` ön eki `w[a]` alanından kaldırıldı.
+- **Boşluk işareti (`----`) eksik 5 `tamam` sorusu** (`q611`–`q615`) uygun boşluk işaretiyle güncellendi.
+- **Yanlış sınıflandırılan 2 soru** (`q81`, `q210`) `diyalog` → `durum` olarak taşındı.
+- **3 Arapça yazım/gramer düzeltmesi:** `q240` (`ينبغي له من أن` → `ينبغي له أن`), `q690` (`الأمم المتحد` → `الأمم المتحدة`), `q870` (`لوسمحت` → `لو سمحت`).
+- **3 nahiv inceliği (`ACIKLAMA-KONTROL.md`):** `q7.st[1]` (`zaman ifadesi`), `q27.st[1]` (`mef'ûlun bih gayr-i sarîh (câr-mecrûr tümleci)`), `q60.st[1]` (`hâl cümlesidir`).
+- **`PAS[35]` tutarlılık güncellemesi:** `q600`, `q601` ve `q602` açıklamaları, `(84)`–`(87)` boşluklarının `PAS[35]` içinde mevcut olduğu güncel duruma göre yenilendi (kaynak cevap anahtarı `a` değiştirilmedi).
+- **`scripts/check-questions.js` güçlendirildi:** `persian_ye`, `dup_dogru_prefix` ve `tamam_no_blank` kontrolleri kritik seviyeye alındı; herhangi bir kritik sorun olduğunda çıkış kodu `1` döner.
+

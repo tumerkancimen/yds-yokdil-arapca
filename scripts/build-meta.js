@@ -29,29 +29,43 @@ V.forEach(r => add(r[1]));
 
 const LV_IDS = { A1: [], A2: [], B1: [], B2: [], C1: [] };
 const CAT_MAP = {};
+const CAT_IDS = {};
+const Q_CATS_SET = new Set();
 B.forEach((q, i) => {
   const id = 'b' + i;
   if (LV_IDS[q.lv]) LV_IDS[q.lv].push(id);
   CAT_MAP[id] = q.c;
 });
 Q.forEach((q, i) => {
+  if (!q) return;
   const id = 'q' + i;
   CAT_MAP[id] = q.c;
-  if (!q.hidden && LV_IDS[q.lv]) LV_IDS[q.lv].push(id);
+  if (q.c) Q_CATS_SET.add(q.c);
+  if (!q.hidden) {
+    if (LV_IDS[q.lv]) LV_IDS[q.lv].push(id);
+    if (q.c) {
+      if (!CAT_IDS[q.c]) CAT_IDS[q.c] = [];
+      CAT_IDS[q.c].push(id);
+    }
+  }
 });
 
+const Q_CATS = [...Q_CATS_SET].sort();
 const meta = {
-  Q_LEN: Q.filter(q => !q.hidden).length,
+  Q_LEN: Q.filter(q => q && !q.hidden).length,
   B_LEN: B.length,
   V_LEN: V.length,
   VOCAB_TOTAL: seen.size,
   G_TITLES: G.map(g => g.t),
   LV_IDS,
-  CAT_MAP
+  CAT_MAP,
+  CAT_IDS,
+  Q_CATS
 };
 
 const out = 'window.YDS_META=' + JSON.stringify(meta) + ';\n';
 fs.writeFileSync(path.join(DATA_DIR, 'META.js'), out);
 console.log('META.js üretildi:', (Buffer.byteLength(out) / 1024).toFixed(1) + ' KB',
   'LV:', Object.fromEntries(Object.entries(LV_IDS).map(([k, v]) => [k, v.length])),
+  'Q_CATS:', Q_CATS.length,
   'VOCAB_TOTAL:', seen.size);
