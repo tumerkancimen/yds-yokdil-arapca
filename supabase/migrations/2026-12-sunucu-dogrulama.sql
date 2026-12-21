@@ -2,7 +2,7 @@
 -- Aibic YDS Arapça — Sunucu Taraflı Liderlik Doğrulaması ve Hile Koruması
 -- Migrasyon: 2026-12-sunucu-dogrulama.sql
 -- Geri alma: 2026-12-sunucu-dogrulama_geri-al.sql
--- NOT: Canlı veritabanında çalıştırmadan önce HILE-KORUMASI-KURULUM.md
+-- NOT: Canlı veritabanında çalıştırmadan önce docs/HILE-KORUMASI-KURULUM.md
 --      dosyasındaki yedek alma ve adım adım kurulum yönergesini izleyin.
 -- ============================================================================
 
