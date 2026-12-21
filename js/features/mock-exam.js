@@ -35,8 +35,8 @@
 
   function allPool(){
     const D=window.YDS_DATA||{};
-    const Q=(D.Q||[]).map((q,i)=>Object.assign({id:'q'+i,_src:'Q'},q));
-    const B=(D.B||[]).map((q,i)=>Object.assign({id:'b'+i,_src:'B',a:q.a==null?0:q.a},q));
+    const Q=(D.Q||[]).map((q,i)=>q?Object.assign({id:'q'+i,_src:'Q'},q):null).filter(Boolean);
+    const B=(D.B||[]).map((q,i)=>q?Object.assign({id:'b'+i,_src:'B',a:q.a==null?0:q.a},q):null).filter(Boolean);
     const PAS=D.PAS||[];
     // Gizli veya eksik pasajlı soruları denemeden hariç tut
     return [...Q,...B].filter(q=>{

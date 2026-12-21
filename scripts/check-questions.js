@@ -71,8 +71,16 @@ Q.forEach((q, i) => {
     report.critical.push({ id, code: 'editorial_marker', detail: allText.match(/\[\?[^\]]*\]|\?\?\?/g) });
   }
   const arFields = [q.s, ...(q.tr || q.c === 'ilgisiz' ? [] : (q.o || []))].join(' ');
-  if (/[یگچپژک]/.test(arFields)) {
-    report.warnings.push({ id, code: 'persian_char', detail: arFields.match(/[یگچپژک]/g) });
+  if (/\u06CC/.test(arFields)) {
+    report.critical.push({ id, code: 'persian_ye', detail: arFields.match(/\u06CC/g) });
+  } else if (/[گچپژک]/.test(arFields)) {
+    report.warnings.push({ id, code: 'persian_char', detail: arFields.match(/[گچپژک]/g) });
+  }
+  if (Array.isArray(q.w) && Number.isInteger(q.a) && typeof q.w[q.a] === 'string' && /^Doğru cevap:\s*Doğru cevap\b/i.test(q.w[q.a])) {
+    report.critical.push({ id, code: 'dup_dogru_prefix' });
+  }
+  if (q.c === 'tamam' && !/[-_…\.]{2,}/.test(q.s || '')) {
+    report.critical.push({ id, code: 'tamam_no_blank', detail: q.s.slice(0, 60) });
   }
   if (/ÖRNEK ÇÖZÜM|ÇÖZÜMLÜ ÖRNEK|tesbit edilmelidir|incelenmelidir|kestirilmelidir|belirlenmelidir/i.test(q.s)) {
     report.critical.push({ id, code: 'book_intro_leak', detail: q.s.slice(0, 90) });
@@ -144,4 +152,4 @@ if (process.argv.includes('--json')) {
   console.log(JSON.stringify(report, null, 2));
 }
 
-process.exit(rBad.length > 0 ? 1 : 0);
+process.exit(report.critical.length > 0 || rBad.length > 0 ? 1 : 0);

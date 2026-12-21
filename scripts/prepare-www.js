@@ -17,6 +17,9 @@ for (const name of ['index.html', 'deneme1.html', 'manifest.webmanifest', 'versi
   const src = path.join(ROOT, name);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(OUT, name), { recursive: true });
 }
+// Uygulama artık kategori bazlı js/data/q/*.js parçalarını kullandığı için monolitik Q.js paket dışı bırakılır
+const monoQ = path.join(OUT, 'js', 'data', 'Q.js');
+if (fs.existsSync(monoQ)) fs.rmSync(monoQ, { force: true });
 
 // Yerel APK içinde eski Service Worker önbelleği varsa kendini temizleyip kaldıran sw.js yaz
 fs.writeFileSync(path.join(OUT, 'sw.js'),

@@ -16,8 +16,10 @@ jobs:
           node-version: 22
       - name: JS sözdizimi kontrolü
         run: |
-          for f in sw.js js/*.js js/features/*.js js/data/*.js scripts/*.js; do
+          for f in sw.js js/*.js js/features/*.js js/data/*.js js/data/q/*.js scripts/*.js; do
             node --check "$f"
           done
+      - name: Q.js parça tutarlılık denetimi
+        run: node scripts/split-q.js --check
       - name: Soru ve okuma tutarlılık denetimi
         run: node scripts/check-questions.js
