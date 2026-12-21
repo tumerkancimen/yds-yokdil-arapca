@@ -1,7 +1,7 @@
 // Aibic YDS Arapça - service worker
 // İçerik güncellemesi: sayfa için önce internet denenir, yoksa önbellek kullanılır.
 // Uygulama kabuğunu (simge, manifest) değiştirirsen CACHE_VERSION'ı artır.
-const CACHE_VERSION = 'v52';
+const CACHE_VERSION = 'v53';
 const SHELL_CACHE = 'yds-shell-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'yds-runtime-' + CACHE_VERSION;
 
@@ -12,6 +12,12 @@ const SHELL_FILES = [
   './css/fonts.css',
   './css/style.css',
   './css/cila.css',
+  './css/tc-walnut.css',
+  './fonts/hanken-grotesk-latin-ext-wght-normal.woff2',
+  './fonts/hanken-grotesk-latin-wght-normal.woff2',
+  './fonts/eb-garamond-latin-ext-wght-normal.woff2',
+  './fonts/eb-garamond-latin-wght-normal.woff2',
+  './fonts/eb-garamond-latin-wght-italic.woff2',
   './fonts/amiri-400-arabic.woff2',
   './fonts/amiri-400-latin.woff2',
   './fonts/amiri-700-arabic.woff2',
