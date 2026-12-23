@@ -630,6 +630,7 @@ tr.me td{background:var(--gold-soft)}
 .eco-links{display:flex;align-items:center;gap:6px;margin-inline-start:auto;margin-inline-end:6px;flex-shrink:0}
 .eco-links a{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:999px;border:1px solid rgba(214,176,94,.42);background:rgba(214,176,94,.12);color:#f3d992;font-size:.8rem;font-weight:600;text-decoration:none;white-space:nowrap}
 .eco-links a:hover{background:rgba(214,176,94,.24);border-color:#f3d992;color:#fff}
+@media (max-width:1239px){.eco-links .eco-genis{display:none}}
 @media (max-width:1020px){.eco-links{display:none}}
 a.chip{text-decoration:none}
 .subtabs{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
