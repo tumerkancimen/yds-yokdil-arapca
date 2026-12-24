@@ -6,6 +6,7 @@
 <title>Deneme 1 — Aibic YDS Arapça</title>
 <meta name="theme-color" content="#081a13">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<script src="js/aibic-theme.js?v=20261240"></script>
 <link rel="stylesheet" href="css/fonts.css">
 <style>
 :root{
@@ -15,10 +16,10 @@
   --radius:14px;--shadow:0 1px 2px rgba(8,26,19,.06),0 4px 14px rgba(8,26,19,.05);
   --ar:"Noto Naskh Arabic","Amiri",serif;
 }
-@media (prefers-color-scheme:dark){:root{
+html[data-theme="dark"]{
   --bg:#06110e;--paper:#0e201a;--ink:#f2ece0;--muted:#b2bdb6;--line:#1f382f;
   --accent:#66c2a2;--accent-2:#0b2820;--accent-soft:#123328;--gold:#e6c473;--gold-soft:#262012;
-  --ok:#74d198;--ok-soft:#123322;--bad:#f0948c;--bad-soft:#381c1a;--shadow:none;}}
+  --ok:#74d198;--ok-soft:#123322;--bad:#f0948c;--bad-soft:#381c1a;--shadow:none;}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}
@@ -51,7 +52,7 @@ main{max-width:820px;margin:0 auto;padding:10px 14px 90px}
 .explain b.ok{color:var(--ok)}
 .explain b.bad{color:var(--bad)}
 button.btn{font:600 .92rem "Source Sans 3",sans-serif;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:9px 16px;border-radius:10px;cursor:pointer}
-@media (prefers-color-scheme:dark){button.btn{color:#10201f}}
+html[data-theme="dark"] button.btn:not(.ghost),html[data-theme="dark"] .feedback .box a.btn{color:#10201f}
 button.btn.ghost{background:transparent;color:var(--accent)}
 button.btn.small{padding:5px 10px;font-size:.84rem}
 .intro-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:12px 0}
@@ -82,9 +83,9 @@ button.btn.small{padding:5px 10px;font-size:.84rem}
 /* ================= tema: Kalemü'l-İlm (Endülüs Zümrüdü & Şampanya Altın) ================= */
 :root{--accent:#0f4c3a;--accent-2:#081a13;--gold:#9c701b;--bg:#f8f5ed;--paper:#fffdf7;--line:#dfd6c3;
   --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(8,26,19,.06),0 8px 24px -12px rgba(8,26,19,.18)}
-@media (prefers-color-scheme:dark){:root{--accent:#66c2a2;--accent-2:#0b2820;--gold:#e6c473;--bg:#06110e;--paper:#0e201a;--line:#1f382f;--shadow:none}}
+html[data-theme="dark"]{--accent:#66c2a2;--accent-2:#0b2820;--gold:#e6c473;--bg:#06110e;--paper:#0e201a;--line:#1f382f;--shadow:none}
 body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='55.43' viewBox='0 0 32 55.43'%3E%3Cg fill='none' stroke='%23a8742a' stroke-opacity='.13' stroke-width='.8'%3E%3Ccircle cx='0' cy='0' r='32'/%3E%3Ccircle cx='32' cy='0' r='32'/%3E%3Ccircle cx='0' cy='55.43' r='32'/%3E%3Ccircle cx='32' cy='55.43' r='32'/%3E%3Ccircle cx='16' cy='27.71' r='32'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
-@media (prefers-color-scheme:dark){body{background-image:none}}
+html[data-theme="dark"] body{background-image:none}
 
 .brandbar{background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#f6efe0;border-bottom:3px solid var(--gold)}
 .brandbar .in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -96,8 +97,10 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
 .brandbar .contact a{width:30px;height:30px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#f6efe0}
 .brandbar .contact a:hover{background:rgba(255,255,255,.18);border-color:var(--gold);color:#fff}
 .brandbar .contact svg{width:15px;height:15px}
+.brandbar .theme-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.08);color:#f6efe0;cursor:pointer}
+.brandbar .theme-btn:hover{background:rgba(255,255,255,.18);border-color:var(--gold)}
 @media (max-width:560px){.brand small{display:none}.brandbar .contact a{width:28px;height:28px}.brandbar .contact{gap:4px}.seal{width:36px;height:36px}}
-@media (prefers-color-scheme:dark){.brandbar{background:linear-gradient(180deg,#123532,#0c2523)}}
+html[data-theme="dark"] .brandbar{background:linear-gradient(180deg,#123532,#0c2523)}
 
 header.hero{max-width:920px;margin:0 auto;padding:34px 16px 6px;text-align:center}
 .hero .ar-title{font-family:"Amiri",serif;font-weight:700;font-size:2.7rem;line-height:1.35;color:var(--accent);direction:rtl}
@@ -139,6 +142,7 @@ button.btn,a.btn{border-radius:999px}
 <div class="brandbar"><div class="in">
   <a class="brand" href="index.html"><svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#f6efe0" opacity=".12"/><circle cx="24" cy="24" r="21.5" fill="none" stroke="#d9b06a" stroke-width="1.2"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#d9b06a" stroke-width=".8" stroke-dasharray="1.2 2.2"/><text x="24" y="31" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="22" fill="#f6efe0">ض</text></svg><span><b>YDS Arapça</b><small>Çalışma Kütüphanesi</small></span></a>
   <div class="contact">
+    <button type="button" id="themeBtn" class="theme-btn" aria-label="Aydınlık moda geç" title="Aydınlık moda geç"></button>
     <a id="mailLink" href="#" rel="nofollow" aria-label="E-posta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.4 7 12 11.4 18.6 7H5.4z"/></svg></a>
     <a href="https://www.instagram.com/tmrkncmn/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
     <a href="https://x.com/Tmrkncmn" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>

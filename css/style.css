@@ -638,6 +638,6 @@ a.chip{text-decoration:none}
 .irab-go:hover{border-color:var(--accent);text-decoration:underline}
 
 /* Klavye kullanıcıları için içeriğe atlama bağlantısı */
-.skip-link{position:fixed;top:12px;inset-inline-start:12px;z-index:10000;padding:12px 20px;border-radius:999px;background:var(--gold,var(--accent,#d8b15f));color:#0c0906;font:600 14px/1.2 system-ui,-apple-system,sans-serif;text-decoration:none;transform:translateY(-200%)}
+.skip-link{position:fixed;top:12px;inset-inline-start:12px;z-index:10000;padding:12px 20px;border-radius:999px;background:var(--gold,var(--accent,#d8b15f));color:var(--on-accent,#0c0906);font:600 14px/1.2 system-ui,-apple-system,sans-serif;text-decoration:none;transform:translateY(-200%)}
 .skip-link:focus-visible{transform:none;outline:2px solid #fff;outline-offset:2px}
 main:focus{outline:none}
