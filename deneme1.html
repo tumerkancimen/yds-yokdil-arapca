@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deneme 1 — Aibic YDS Arapça</title>
-<meta name="theme-color" content="#081a13">
+<meta name="theme-color" content="#0C0906">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <script src="js/aibic-theme.js?v=20261240"></script>
 <link rel="stylesheet" href="css/fonts.css">
@@ -136,6 +136,24 @@ button.btn,a.btn{border-radius:999px}
 .feedback h2{color:var(--accent)}
 .feedback .box > *{position:relative}
 .feedback a.btn{background:var(--accent);color:#fffaf0;border-color:var(--accent)}
+</style>
+<link rel="stylesheet" href="css/tc-walnut.css?v=20261241">
+<style>
+/* Öteki Aibic sayfalarıyla aynı görünüm (2026-12-24) */
+body{font-family:var(--ui)}
+h1,.hero h1,.sec-title,.feedback h2,.brand b{font-family:var(--serif);font-weight:600}
+.hero h1{font-size:clamp(1.9rem,4.4vw,2.9rem);letter-spacing:-.015em}
+button.btn,.feedback .opts a,.feedback .opts button,.q-stem.tr{font-family:var(--ui)}
+.brandbar,html[data-theme="dark"] .brandbar{background:var(--bar-bg);border-bottom:1px solid rgba(243,233,219,.13)}
+.brand small{letter-spacing:.04em;text-transform:none;font-size:.76rem}
+.brandbar .contact a,.brandbar .theme-btn{width:36px;height:36px;border-radius:10px}
+.sec-title{border-bottom:1px solid var(--line)}
+.opt{min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+button.btn:not(.ghost),html[data-theme] button.btn:not(.ghost),html[data-theme] .feedback .box a.btn{color:var(--on-accent)}
+button.btn,.feedback a.btn{border-radius:10px}
+.feedback .box::before{display:none}
+@media (max-width:560px){.brandbar .contact{flex-wrap:nowrap}.brandbar .contact a{display:none}.brandbar .contact a[href^="mailto"],.brandbar .theme-btn{display:inline-flex}.brand b{white-space:nowrap}}
 </style>
 </head>
 <body>
