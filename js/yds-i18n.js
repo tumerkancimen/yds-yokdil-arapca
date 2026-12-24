@@ -8,7 +8,7 @@
   var CORE = global.AIBIC_I18N;
   if (!CORE) return;
 
-  var loadDict = CORE.createLoader('js/i18n', '20261226');
+  var loadDict = CORE.createLoader('js/i18n', '20261241');
   var activeDict = null;
   var activeLang = CORE.getLang('tr');
   var applying = false;
@@ -27,7 +27,9 @@
     var tag = el.tagName;
     if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'SVG' || tag === 'CODE' || tag === 'PRE') return true;
     if (el.getAttribute('lang') === 'ar' || el.getAttribute('dir') === 'rtl') return true;
-    if (el.closest && el.closest('.aibic-lp, .aibic-lp-grid, [lang="ar"], .ar, .q-stem, .q-body, .q-exp, .exp-box, .pas-ar, .read-ar, .q-opts')) return true;
+    // Arayüz Arapçayken <html lang="ar"> da eşleşir; bütün sayfa atlanmasın
+    var skip = el.closest && el.closest('.aibic-lp, .aibic-lp-grid, [lang="ar"], .ar, .q-stem, .q-body, .q-exp, .exp-box, .pas-ar, .read-ar, .q-opts');
+    if (skip && skip !== document.documentElement) return true;
     return false;
   }
 
