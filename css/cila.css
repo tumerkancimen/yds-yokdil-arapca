@@ -306,3 +306,13 @@ button.btn,a.btn,.chip,.topic-link,.eco-links a,.contact a,.contact .theme-btn,n
 a.small[href^="#"]{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 p.small>a[href="#gizlilik"]{display:inline-block;padding:14px 8px}
 .contact .theme-btn{min-width:40px;min-height:40px;width:40px;height:40px}
+
+/* Hizalama (2026-12-24): üst şerit, başlık, sekmeler ve kartlar aynı sol kenarda başlasın */
+@media (min-width:769px){
+  .brandbar .in,.tool-head,nav.tabs .tabs-wrap,main,.feedback{max-width:1120px;padding-inline:16px}
+  nav.tabs .inner{padding-inline:0}
+  .tiles{grid-template-columns:repeat(3,1fr);gap:12px}
+}
+main .btn,main button.btn{padding-inline:16px;white-space:nowrap}
+@media (max-width:420px){main .btn,main button.btn{white-space:normal}}
+main a.btn.small,main button.btn.small{padding-inline:14px;width:auto;flex:none}
