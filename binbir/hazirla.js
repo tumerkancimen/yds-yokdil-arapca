@@ -18,6 +18,11 @@ if (is === 'www') {
     if (/\.\.\/assets/.test(s)) throw new Error('Paketin dışına giden dosya yolu kaldı');
     return s;
   });
+  // Oyun oyun.txt olur, açılışı kabuk.html yapar: yayındaki yeni oyunu indirip bir sonraki açılışta kullanır
+  const oyun = fs.readFileSync(path.join(W, 'index.html'), 'utf8'), varlik = (/<meta name="varlik" content="([0-9a-f]{12})">/.exec(oyun) || [])[1];
+  if (!varlik || !oyun.includes('BINBIR_HAZIR')) throw new Error('Oyunda varlik ya da BINBIR_HAZIR yok');
+  fs.writeFileSync(path.join(W, 'oyun.txt'), oyun);
+  fs.writeFileSync(path.join(W, 'index.html'), fs.readFileSync(path.join(K, 'kabuk.html'), 'utf8').replace('__PAKET__', () => JSON.stringify({ surum: Number(process.env.KOD) || 0, varlik })));
   console.log('www hazır:', fs.readdirSync(W).join(' '));
 } else if (is === 'android') {
   const A = path.join(K, 'android/app'), V = path.join(A, 'src/main/res/values');
