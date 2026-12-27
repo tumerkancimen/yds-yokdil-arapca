@@ -1,0 +1,7 @@
+{
+  "appId": "com.aibic.binbirkelime",
+  "appName": "Binbir Kelime",
+  "webDir": "www",
+  "backgroundColor": "#120b07",
+  "android": { "allowMixedContent": false, "backgroundColor": "#120b07", "adjustMarginsForEdgeToEdge": "auto" }
+}

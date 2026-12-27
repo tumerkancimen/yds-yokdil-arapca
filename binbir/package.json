@@ -1,0 +1,12 @@
+{
+  "name": "binbir-kelime-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Binbir Kelime oyununun Android paketi. Oyunun kodu tumerkancimen.github.io deposunda, binbir-kelime/ klasöründedir.",
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1"
+  }
+}
