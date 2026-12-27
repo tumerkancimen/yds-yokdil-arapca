@@ -2,8 +2,11 @@ name: Binbir Kelime APK
 
 # Oyun, tumerkancimen.github.io deposunun binbir-kelime/ klasöründen alınır.
 # Yayın "latest" yapılmaz: YDS uygulamasının indirme bağlantısı releases/latest kullanıyor.
+# Oyun değişince kendiliğinden derlenir: her saat oyun klasörünün Git özeti, son yayının notundaki özetle karşılaştırılır.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
   push:
     branches: [main]
     paths: ['binbir/**', '.github/workflows/binbir-apk.yml']
@@ -15,7 +18,25 @@ concurrency:
   group: binbir-apk
 
 jobs:
+  bak:
+    runs-on: ubuntu-latest
+    outputs:
+      derle: ${{ steps.b.outputs.derle }}
+    steps:
+      - id: b
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OLAY: ${{ github.event_name }}
+        run: |
+          if [ "$OLAY" != schedule ]; then echo "derle=evet" >> "$GITHUB_OUTPUT"; exit 0; fi
+          OZET=$(gh api repos/tumerkancimen/tumerkancimen.github.io/git/trees/main --jq '.tree[]|select(.path=="binbir-kelime").sha')
+          [ -n "$OZET" ] || { echo "Oyun klasörü okunamadı"; exit 1; }
+          NOT=$(gh release view binbir-kelime -R "$GITHUB_REPOSITORY" --json body --jq .body)
+          case "$NOT" in *"$OZET"*) echo "Değişiklik yok";; *) echo "derle=evet" >> "$GITHUB_OUTPUT";; esac
+
   apk:
+    needs: bak
+    if: needs.bak.outputs.derle == 'evet'
     runs-on: ubuntu-latest
     env:
       KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
@@ -65,7 +86,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          NOT="Binbir Kelime $SURUM, imzalı Android APK. Eski sürümün üzerine kurulabilir."
+          NOT="Binbir Kelime $SURUM, imzalı Android APK. Eski sürümün üzerine kurulabilir. Kaynak: $(git -C ../site rev-parse HEAD:binbir-kelime)"
           if gh release view binbir-kelime >/dev/null 2>&1; then
             gh release upload binbir-kelime binbir-kelime.apk --clobber
             gh release edit binbir-kelime --title "Binbir Kelime $SURUM" --notes "$NOT" --latest=false

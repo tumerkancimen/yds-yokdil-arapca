@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Binbir Kelime</title>
+<style>html{background:#120b07}</style></head><body><script>
+// Uygulamanın kabuğu. Oyunun paketteki hâli oyun.txt'dedir; yayında yenisi varsa arka planda iner, bir sonraki açılışta kullanılır.
+// Yeni hâl açılamazsa sayfa yenilenir, o hâl silinir ve pakettekine dönülür. Defter ayrı anahtarda durur, hiç dokunulmaz.
+(async()=>{
+ const PAKET=__PAKET__,CANLI='https://tumerkancimen.com/binbir-kelime/',YAYIN='https://api.github.com/repos/tumerkancimen/yds-yokdil-arapca/releases/tags/binbir-kelime';
+ const APK='https://github.com/tumerkancimen/yds-yokdil-arapca/releases/download/binbir-kelime/binbir-kelime.apk';
+ const al=k=>{try{return localStorage.getItem(k)}catch{return null}},koy=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
+ const imza=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return t.length+'-'+(h>>>0).toString(36)};
+ const varlik=t=>(/<meta name="varlik" content="([^"]+)">/.exec(t)||[])[1];
+ let oyun=null;
+ try{const x=JSON.parse(al('binbir-yeni-oyun'));
+  if(x&&al('binbir-deneme')){koy('binbir-bozuk',imza(x.html));koy('binbir-yeni-oyun',null)}
+  else if(x&&x.paket===PAKET.surum&&varlik(x.html)===PAKET.varlik)oyun=x.html;
+  else koy('binbir-yeni-oyun',null)}catch{koy('binbir-yeni-oyun',null)}
+ koy('binbir-deneme',null);
+ if(oyun&&!koy('binbir-deneme','1'))oyun=null;
+ if(!oyun)oyun=await(await fetch('oyun.txt')).text();
+ document.open();document.write(oyun);document.close();
+ if(window.BINBIR_HAZIR)koy('binbir-deneme',null);
+ else if(al('binbir-deneme'))return location.reload();
+ try{
+  const r=await fetch(CANLI,{cache:'no-store'});if(!r.ok)return;
+  const y=(await r.text()).replace(/<link rel="manifest"[^>]*>\n/,'').replace(/url\(\.\.\/assets\/fonts\//g,'url(assets/fonts/');
+  if(!/<\/html>\s*$/.test(y)||!y.includes('BINBIR_HAZIR')||!varlik(y)||y===oyun)return;
+  if(varlik(y)===PAKET.varlik){if(imza(y)!==al('binbir-bozuk'))koy('binbir-yeni-oyun',JSON.stringify({paket:PAKET.surum,html:y}));return}
+  // Resim, ses ya da yazı tipi değişmiş: bunlar paketin içinde, yeni APK gerekir
+  const s=await(await fetch(YAYIN)).json(),n=+(/1\.(\d+)$/.exec(s.name||'')||[])[1],k=document.getElementById('yeniSurum'),b=document.getElementById('yeniBag');
+  if(n>PAKET.surum&&k&&b){b.href=APK;k.hidden=false}
+ }catch{}
+})();
+</script></body></html>
