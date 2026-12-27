@@ -87,7 +87,17 @@
     stopTimer();curGame=null;const b=best();
     const box=$('#gameBox');if(!box)return;
     const hist=getMatchHist();const t=today();const doneToday=hist[t];
-    box.innerHTML=`<div class="grid">${GAMES.map(g=>{
+    box.innerHTML=`<div class="grid"><div class="card" style="border-color:var(--gold)">
+        <div class="row" style="justify-content:space-between;align-items:center;gap:6px">
+          <h3 style="margin:0">Binbir Kelime</h3>
+          <span class="pill gold">Yeni</span>
+        </div>
+        <p class="small muted" style="margin:6px 0 10px">Arapça kelime avı: kelime, edat, harf-i cer ve i'râb. Kaçırdıkların defterinde birikir, vakti gelince yeniden sorulur.</p>
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <span class="small muted">1.052 soru</span>
+          <a class="btn small" href="https://tumerkancimen.com/binbir-kelime/">Oyna</a>
+        </div>
+      </div>${GAMES.map(g=>{
       let meta='';
       if(g.id==='gunlukEslestir'){
         meta=doneToday?`Bugün: <b>${doneToday.sec} sn</b> (${doneToday.errs} hata)`:(b.gunlukEslestir!=null?`En iyi: <b>${b.gunlukEslestir} sn</b>`:'');
