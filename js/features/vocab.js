@@ -184,7 +184,7 @@
         </div>
       </div>
       <div class="yds-tbar"><i id="vfBar" style="width:${fMs/100}%" class="${sNow<=2?'low':''}"></i></div>
-      <div class="ar" dir="rtl" style="font-size:2.1rem;margin:10px 0">${esc(v.ar)}</div>
+      <div class="ar" lang="ar" dir="rtl" style="font-size:2.1rem;margin:10px 0">${esc(v.ar)}</div>
       <div style="margin:6px 0"><button type="button" class="btn ghost small" id="vfSpk">🔊 Dinle</button></div>
       ${fShow?`<div class="back"><b style="color:var(--ink)">${esc(v.tr)}</b>${v.ex?`<div class="${exIsAr?'ar':''}" style="margin-top:8px${exIsAr?';font-size:1.25rem':''}"${exIsAr?' dir="rtl"':''}>${esc(v.ex)}</div>`:''}</div>`:'<div class="back small">Anlamı görmek için karta dokun</div>'}
     </div>`;
@@ -196,11 +196,9 @@
 
   if($('#flashCard')){
     const flip=()=>{if(fFas===null||!fQueue[fIdx])return;fShow=!fShow;drawFlash();};
+    window.AIBIC_UI.swipe($('#flashCard'),()=>$('#fAgain')&&$('#fAgain').click(),()=>$('#fKnow')&&$('#fKnow').click(),()=>fFas!==null&&!!fQueue[fIdx]);
     $('#flashCard').onclick=flip;
     $('#flashCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};
-    let tx=0;
-    $('#flashCard').ontouchstart=e=>{tx=e.touches[0].clientX;};
-    $('#flashCard').ontouchend=e=>{if(fFas===null)return;const dx=e.changedTouches[0].clientX-tx;if(dx<-55&&$('#fAgain'))$('#fAgain').click();else if(dx>55&&$('#fKnow'))$('#fKnow').click();};
   }
   if($('#fKnow'))$('#fKnow').onclick=()=>{const v=fQueue[fIdx];if(!v)return;stopFTimer();toggleVKnown(v,true);vSrsUpdate(v.id,true);save();act(null);fIdx++;fShow=false;fMs=10000;fPaused=false;renderVProgress();drawFlash();};
   if($('#fAgain'))$('#fAgain').onclick=()=>{const v=fQueue[fIdx];if(!v)return;stopFTimer();vSrsUpdate(v.id,false);save();fQueue.push(v);fIdx++;fShow=false;fMs=10000;fPaused=false;drawFlash();};

@@ -151,7 +151,7 @@
         <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
           <div class="small muted" style="margin-bottom:6px">Bugünün 6 kelimesi</div>
           ${set.map(v=>`<div style="padding:7px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap">
-            <span class="ar" style="font-size:1.15rem">${esc(v.ar)}</span>
+            <span class="ar" lang="ar" style="font-size:1.15rem">${esc(v.ar)}</span>
             <span class="small">${esc(v.tr)}</span>
           </div>`).join('')}
         </div>
@@ -201,7 +201,7 @@
     const cancel=$('#dmCancel');
     if(cancel)cancel.onclick=()=>{stopTimer();if(inlineMode)host.innerHTML='';else renderGameMenu();};
 
-    const btn=(v,side)=>`<button type="button" class="opt" data-id="${esc(v.id)}" data-s="${side}" style="justify-content:center;min-height:54px;margin:0 0 8px">${side==='L'?`<span class="ar" style="font-size:1.18rem">${esc(v.ar)}</span>`:`<span class="small">${esc(v.tr)}</span>`}</button>`;
+    const btn=(v,side)=>`<button type="button" class="opt" data-id="${esc(v.id)}" data-s="${side}" style="justify-content:center;min-height:54px;margin:0 0 8px">${side==='L'?`<span class="ar" lang="ar" style="font-size:1.18rem">${esc(v.ar)}</span>`:`<span class="small">${esc(v.tr)}</span>`}</button>`;
     $('#dmL').innerHTML=leftSet.map(v=>btn(v,'L')).join('');
     $('#dmR').innerHTML=rightSet.map(v=>btn(v,'R')).join('');
 
@@ -237,7 +237,7 @@
     const set=shuffle(gPool()).slice(0,6);let sel=null,done=0,errs=0;const t0=Date.now();
     $('#gameBox').innerHTML=gHead('Serbest Eşleştirme','<span id="gT">0 sn</span>')+`<div id="gArea"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div id="mL"></div><div id="mR"></div></div><p class="small muted" style="margin-top:8px">Hata: <b id="mE">0</b></p></div>`;bindBack();
     gTimer=setInterval(()=>{const e=$('#gT');if(e)e.textContent=Math.round((Date.now()-t0)/1000)+' sn';},500);
-    const btn=(v,side)=>`<button type="button" class="opt" data-id="${esc(v.id)}" data-s="${side}" style="justify-content:center;min-height:54px;margin:0 0 8px">${side==='L'?`<span class="ar" style="font-size:1.2rem">${esc(v.ar)}</span>`:`<span class="small">${esc(v.tr)}</span>`}</button>`;
+    const btn=(v,side)=>`<button type="button" class="opt" data-id="${esc(v.id)}" data-s="${side}" style="justify-content:center;min-height:54px;margin:0 0 8px">${side==='L'?`<span class="ar" lang="ar" style="font-size:1.2rem">${esc(v.ar)}</span>`:`<span class="small">${esc(v.tr)}</span>`}</button>`;
     $('#mL').innerHTML=shuffle(set).map(v=>btn(v,'L')).join('');$('#mR').innerHTML=shuffle(set).map(v=>btn(v,'R')).join('');
     $('#gArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       if(b.disabled)return;
@@ -250,7 +250,7 @@
 
   function gTF(){
     let score=0,combo=0,left=60,cur=null,truth=false;const pool=gPool();
-    $('#gameBox').innerHTML=gHead('Hızlı Doğru-Yanlış','<span id="gT">60</span> sn · <b id="gS">0</b> puan')+`<div id="gArea"><div class="card flash" style="cursor:default"><div class="ar" id="tfA"></div><div id="tfB" style="margin-top:8px;font-size:1.1rem"></div><div class="small muted" id="tfC" style="margin-top:6px" aria-live="polite"></div></div><div class="row" style="justify-content:center"><button type="button" class="btn bad" id="tfN" style="min-width:130px">✗ Yanlış</button><button type="button" class="btn" id="tfY" style="min-width:130px">✓ Doğru</button></div></div>`;bindBack();
+    $('#gameBox').innerHTML=gHead('Hızlı Doğru-Yanlış','<span id="gT">60</span> sn · <b id="gS">0</b> puan')+`<div id="gArea"><div class="card flash" style="cursor:default"><div class="ar" lang="ar" id="tfA"></div><div id="tfB" style="margin-top:8px;font-size:1.1rem"></div><div class="small muted" id="tfC" style="margin-top:6px" aria-live="polite"></div></div><div class="row" style="justify-content:center"><button type="button" class="btn bad" id="tfN" style="min-width:130px">✗ Yanlış</button><button type="button" class="btn" id="tfY" style="min-width:130px">✓ Doğru</button></div></div>`;bindBack();
     function next(){cur=pool[Math.random()*pool.length|0];truth=Math.random()<.5;let m=cur;if(!truth){let guard=0;do{m=pool[Math.random()*pool.length|0];guard++;}while((m===cur||m.tr===cur.tr)&&guard<20);}$('#tfA').textContent=cur.ar;$('#tfB').textContent=m.tr;}
     function ans(y){if(!cur)return;const ok=y===truth;if(ok){combo++;score+=10*Math.min(1+Math.floor(combo/3),4);}else{combo=0;}
       $('#tfC').innerHTML=ok?`<span style="color:var(--ok)">Doğru! ${combo>=3?'Kombo x'+Math.min(1+Math.floor(combo/3),4):''}</span>`:`<span style="color:var(--bad)">Yanlış: ${esc(cur.ar)} = ${esc(cur.tr)}</span>`;$('#gS').textContent=score;next();}
@@ -283,7 +283,7 @@
     $('#cCheck').onclick=()=>{if(picked.length<words.length){$('#cMsg').innerHTML='<span class="small muted">Önce bütün kelimeleri yerleştir.</span>';return;}
       const ok=picked.map(x=>x.w).join(' ')===words.join(' ');
       if(ok){const b=best();b.cumle=(b.cumle||0)+1;Y.save();}
-      $('#cMsg').innerHTML=(ok?'<div class="explain"><b>Doğru!</b></div>':`<div class="explain"><b>Olmadı.</b> Doğrusu: <span class="ar">${esc(s)}</span></div>`)+'<div style="margin-top:8px;text-align:end"><button type="button" class="btn" id="cNext">Sonraki cümle</button></div>';$('#cNext').onclick=gOrder;$('#cCheck').disabled=true;};
+      $('#cMsg').innerHTML=(ok?'<div class="explain"><b>Doğru!</b></div>':`<div class="explain"><b>Olmadı.</b> Doğrusu: <span class="ar" lang="ar">${esc(s)}</span></div>`)+'<div style="margin-top:8px;text-align:end"><button type="button" class="btn" id="cNext">Sonraki cümle</button></div>';$('#cNext').onclick=gOrder;$('#cCheck').disabled=true;};
     draw();
   }
 
