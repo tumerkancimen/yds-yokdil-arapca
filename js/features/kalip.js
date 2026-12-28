@@ -6,7 +6,7 @@
 
   const KPREPS=['إلى','على','من','في','عن','بـ','لـ','مع'];
   const kKnown=()=>st('kalipKnown',{});
-  const arWrap=t=>esc(t).replace(/([\u0600-\u06FF][\u0600-\u06FF ـ\/+:]*[\u0600-\u06FF]|[\u0600-\u06FF])/g,'<span class="ar" dir="rtl" style="font-size:1.05em">$1</span>');
+  const arWrap=t=>esc(t).replace(/([\u0600-\u06FF][\u0600-\u06FF ـ\/+:]*[\u0600-\u06FF]|[\u0600-\u06FF])/g,'<span class="ar" lang="ar" dir="rtl" style="font-size:1.05em">$1</span>');
   const shortTr=t=>t.replace(/\(.*?\)/g,'').split(';')[0].replace(/\s+/g,' ').trim()||t;
   const wpick=(arr,wf)=>{const w=arr.map(wf);let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=w[i];if(r<=0)return arr[i];}return arr[arr.length-1];};
 
@@ -99,14 +99,14 @@
     if(kMode==='fiil'){
       const same=mm[x.n]?mm[x.n].map(y=>y.p):[x.p];correct=[...new Set(same)];
       const dis=shuffle(KPREPS.filter(p=>!correct.includes(p))).slice(0,5-correct.length);opts=shuffle([...correct,...dis]);
-      stem=`<div class="ar" style="font-size:2.2rem">${esc(x.v)} ____</div><div class="ar muted" style="font-size:1.1rem">${esc(x.m)}</div>`;
+      stem=`<div class="ar" lang="ar" style="font-size:2.2rem">${esc(x.v)} ____</div><div class="ar muted" style="font-size:1.1rem">${esc(x.m)}</div>`;
     }else if(kMode==='kel'||kMode==='fi'){
       const ans=shortTr(x.tr);correct=[ans];
       const dis=shuffle(KWK[kMode].filter(y=>shortTr(y.tr)!==ans)).map(y=>shortTr(y.tr)).filter((v,i,a)=>a.indexOf(v)===i&&v.length<40).slice(0,3);
-      opts=shuffle([ans,...dis]);stem=`<div class="ar" style="font-size:2.2rem">${esc(x.ar)}</div>`;
+      opts=shuffle([ans,...dis]);stem=`<div class="ar" lang="ar" style="font-size:2.2rem">${esc(x.ar)}</div>`;
     }else{
       const dis=shuffle(KD.bag.filter(y=>y.tr!==x.tr)).filter((y,i,a)=>a.findIndex(z=>z.tr===y.tr)===i).slice(0,3).map(y=>y.tr);
-      correct=[x.tr];opts=shuffle([x.tr,...dis]);stem=`<div class="ar" style="font-size:2.2rem">${esc(x.ar)}</div>`;
+      correct=[x.tr];opts=shuffle([x.tr,...dis]);stem=`<div class="ar" lang="ar" style="font-size:2.2rem">${esc(x.ar)}</div>`;
     }
     R.cur={x,opts,correct};
     $('#kRefBox').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><button type="button" class="btn ghost small" id="kBack">← Menü</button><span class="small">Soru ${R.i+1}/${R.qs.length} · <b>${R.score}</b> puan${R.combo>=3?' · seri x'+R.combo:''}</span></div><div class="card" style="text-align:center"><div class="bar" style="margin-bottom:12px"><i id="kBar" style="width:100%;background:var(--gold);transition:width 1s linear"></i></div>${stem}<div id="kOpts" style="margin-top:14px;display:grid;grid-template-columns:${kMode==='fiil'?'repeat(auto-fit,minmax(70px,1fr))':'1fr'};gap:8px">${opts.map(o=>`<button type="button" class="opt" data-o="${esc(o)}" style="justify-content:center;margin:0"><span class="${kMode==='fiil'?'ar':''}" style="${kMode==='fiil'?'font-size:1.6rem':''}">${esc(o)}</span></button>`).join('')}</div><div id="kFb" style="margin-top:12px;text-align:start" aria-live="polite"></div></div>`;
@@ -121,7 +121,7 @@
     if(ok){R.ok++;R.combo++;R.score+=10+Math.max(0,R.left)*2+Math.min(R.combo-1,5);}else R.combo=0;
     document.querySelectorAll('#kOpts .opt').forEach(b=>{b.disabled=true;const v=b.dataset.o;if(correct.includes(v))b.classList.add('right');else if(v===o)b.classList.add('wrong');});
     let info;
-    if(kMode==='fiil'){const L=mm[x.n]||[x];info=L.map(y=>`<div><span class="ar" style="font-size:1.2rem">${esc(y.v+' '+y.p)}</span> <span class="small">${esc(y.tr)}</span></div>`).join('');}
+    if(kMode==='fiil'){const L=mm[x.n]||[x];info=L.map(y=>`<div><span class="ar" lang="ar" style="font-size:1.2rem">${esc(y.v+' '+y.p)}</span> <span class="small">${esc(y.tr)}</span></div>`).join('');}
     else if(kMode==='kel'||kMode==='fi')info=`<div class="small">${arWrap(x.tr)} · ${x.s}/15 sınav</div>`;
     else info=`<div class="small">${esc(x.tr)} · <span class="pill">${esc(x.tur)}</span></div>`;
     $('#kFb').innerHTML=`<div class="explain"><b>${ok?'Doğru':(o===null?'Süre doldu':'Yanlış')}.</b> ${info}</div><div style="margin-top:8px;text-align:end"><button type="button" class="btn" id="kNext">${R.i+1>=R.qs.length?'Bitir':'Sonraki'}</button></div>`;
@@ -137,7 +137,7 @@
     chipRow($('#kSikTag'),[['all','Hepsi'],...tags.map(([t,n])=>[t,t+' ('+n+')'])],kTag,c=>{kTag=c;renderKSik();});
     chipRow($('#kSikSort'),[['k','Şıkta çıkan'],['s','Kaç sınavda'],['t','Metinde toplam']],kSort,c=>{kSort=c;renderKSik();});
     const top=[...L0].sort((a,b)=>b.k-a.k).slice(0,8);
-    $('#kTop').innerHTML=`<div class="small muted" style="margin-bottom:6px">Şıklarda en çok sorulan ${kType==='edat'?'edatlar':'bağlaçlar'}:</div><div class="row" style="gap:6px">${top.map(x=>`<span class="pill gold"><span class="ar" style="font-size:1.1rem">${esc(x.ar)}</span> · ${x.k}</span>`).join('')}</div>`;
+    $('#kTop').innerHTML=`<div class="small muted" style="margin-bottom:6px">Şıklarda en çok sorulan ${kType==='edat'?'edatlar':'bağlaçlar'}:</div><div class="row" style="gap:6px">${top.map(x=>`<span class="pill gold"><span class="ar" lang="ar" style="font-size:1.1rem">${esc(x.ar)}</span> · ${x.k}</span>`).join('')}</div>`;
     const L=L0.filter(x=>kTag==='all'||tagsOf(x).includes(kTag)).sort((a,b)=>b[kSort]-a[kSort]||b.t-a.t);
     const mx=Math.max(...L.map(x=>x[kSort]),1);
     $('#kSikList').innerHTML=L.map(x=>`<div class="vocab"><div class="vocab-ar ar" dir="rtl">${esc(x.ar)}</div><div class="tr">${esc(x.tr)}</div><div class="small muted"><span class="pill">${esc(x.tur)}</span> ${x.s}/15 sınav · metinde ${x.t} · <b>şıkta ${x.k}</b></div><div class="bar" style="margin-top:4px;height:5px"><i style="width:${x[kSort]/mx*100}%"></i></div></div>`).join('');
@@ -145,10 +145,10 @@
 
   const KF={
     k:{on:false,list:'#kItems',box:'#kFlash',btn:'#kMode',known:()=>kKnown(),id:x=>x.n,
-      front:x=>`<div class="ar">${esc(x.v)} <span style="color:var(--gold)">… ؟</span></div><div class="small muted" style="margin-top:4px">Hangi harf-i cer?</div>`,
-      back:x=>`<div class="ar" style="font-size:1.6rem;color:var(--accent)">${esc(x.v+' '+x.p)}</div><b style="color:var(--ink)">${esc(x.tr)}</b><br><span class="small">Mâzi: <bdi class="ar" dir="rtl">${esc(x.m)}</bdi></span>`},
+      front:x=>`<div class="ar" lang="ar">${esc(x.v)} <span style="color:var(--gold)">… ؟</span></div><div class="small muted" style="margin-top:4px">Hangi harf-i cer?</div>`,
+      back:x=>`<div class="ar" lang="ar" style="font-size:1.6rem;color:var(--accent)">${esc(x.v+' '+x.p)}</div><b style="color:var(--ink)">${esc(x.tr)}</b><br><span class="small">Mâzi: <bdi class="ar" dir="rtl">${esc(x.m)}</bdi></span>`},
     kw:{on:false,list:'#kwItems',box:'#kwFlash',btn:'#kwMode',known:()=>st('kwKnown',{}),id:x=>x.id,
-      front:x=>`<div class="ar">${esc(x.ar)}</div>`,
+      front:x=>`<div class="ar" lang="ar">${esc(x.ar)}</div>`,
       back:x=>`<b style="color:var(--ink)">${arWrap(x.tr)}</b><br><span class="small">${x.tur?esc(x.tur)+' · ':''}${x.s}/15 sınav</span>`}
   };
   const kfState={};

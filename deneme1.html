@@ -6,7 +6,7 @@
 <title>Deneme 1 — Aibic YDS Arapça</title>
 <meta name="theme-color" content="#0C0906">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
-<script src="js/aibic-theme.js?v=20261240"></script>
+<script src="js/aibic-theme.js?v=20261250"></script>
 <link rel="stylesheet" href="css/fonts.css">
 <style>
 :root{
@@ -137,7 +137,7 @@ button.btn,a.btn{border-radius:999px}
 .feedback .box > *{position:relative}
 .feedback a.btn{background:var(--accent);color:#fffaf0;border-color:var(--accent)}
 </style>
-<link rel="stylesheet" href="css/tc-walnut.css?v=20261241">
+<link rel="stylesheet" href="css/tc-walnut.css?v=20261250">
 <style>
 /* Öteki Aibic sayfalarıyla aynı görünüm (2026-12-24) */
 body{font-family:var(--ui)}
@@ -219,7 +219,7 @@ function render(){
   GROUPS.forEach(g => {
     html += `<div class="sec-title">${esc(g.section)}</div>`;
     if(g.passage){
-      html += `<div class="passage">${esc(g.passage)}</div>`;
+      html += `<div class="passage" lang="ar">${esc(g.passage)}</div>`;
     }
     g.items.forEach(q => {
       const picked = answers[q.id];
@@ -227,7 +227,7 @@ function render(){
       const stemIsAr = isArabic(q.stem);
       html += `<div class="card" data-qid="${q.id}">
         <div class="q-num">Soru ${q.id}</div>
-        <div class="q-stem ${stemIsAr?'':'tr'}">${esc(q.stem)}</div>
+        <div class="q-stem ${stemIsAr?'':'tr'}"${stemIsAr?' lang="ar"':''}>${esc(q.stem)}</div>
         ${q.opts.map((o,i)=>{
           let cls='opt';
           if(picked!=null){
@@ -235,7 +235,7 @@ function render(){
             else if(i===picked.picked) cls+=' wrong';
           }
           const optIsAr = isArabic(o);
-          return `<button class="${cls}" ${picked!=null?'disabled':''} data-i="${i}"><span class="L">${LET[i]})</span><span class="${optIsAr?'ar':'tr'}">${esc(o)}</span></button>`;
+          return `<button class="${cls}" ${picked!=null?'disabled':''} data-i="${i}"><span class="L">${LET[i]})</span><span class="${optIsAr?'ar':'tr'}"${optIsAr?' lang="ar"':''}>${esc(o)}</span></button>`;
         }).join('')}
         <div class="afterAnswer"></div>
       </div>`;

@@ -192,12 +192,12 @@
   #dictBox .dcard .dp .ar{font-size:1.3rem}
   #dictBox .dcard .dn{margin-top:6px}
   `;
-  const arWrap=t=>esc(t).replace(/([؀-ۿ][؀-ۿ ـ\/+:،‌]*[؀-ۿ]|[؀-ۿ])/g,'<span class="ar" dir="rtl">$1</span>');
+  const arWrap=t=>esc(t).replace(/([؀-ۿ][؀-ۿ ـ\/+:،‌]*[؀-ۿ]|[؀-ۿ])/g,'<span class="ar" lang="ar" dir="rtl">$1</span>');
   function card(e){
     let h='<div class="card dcard"><div class="dhd"><div class="dtr">'+esc(e.tr)+'</div><div class="ar dar" dir="rtl">'+esc(e.ar)+'</div></div>';
     h+='<div class="dm">'+(e.tur?'<span class="pill">'+esc(e.tur)+'</span>':'')+'</div>';
     if(e.preps&&e.preps.length){
-      h+='<div class="dp" aria-label="Harf-i cer kalıpları">'+e.preps.map(p=>'<div><span class="small muted">'+esc(p.tr)+'</span><span class="ar" dir="rtl">'+esc(p.v+' '+p.p)+'</span></div>').join('')+'</div>';
+      h+='<div class="dp" aria-label="Harf-i cer kalıpları">'+e.preps.map(p=>'<div><span class="small muted">'+esc(p.tr)+'</span><span class="ar" lang="ar" dir="rtl">'+esc(p.v+' '+p.p)+'</span></div>').join('')+'</div>';
     }
     if(e.not)h+='<div class="small muted dn">'+arWrap(e.not)+'</div>';
     return h+'</div>';

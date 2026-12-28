@@ -143,7 +143,7 @@
 
   function renderDistractors(q,a){
     if(Array.isArray(q.w)&&q.w.length===q.o.length){
-      return `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px">${q.o.map((opt,oi)=>`<div class="small"><b style="color:${oi===a?'var(--ok)':'var(--bad)'}">${LET[oi]})</b> <span class="ar" style="font-size:1.02em">${esc(opt)}</span> — ${esc(q.w[oi])}</div>`).join('')}</div>`;
+      return `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px">${q.o.map((opt,oi)=>`<div class="small"><b style="color:${oi===a?'var(--ok)':'var(--bad)'}">${LET[oi]})</b> <span class="ar" lang="ar" style="font-size:1.02em">${esc(opt)}</span> — ${esc(q.w[oi])}</div>`).join('')}</div>`;
     }
     return '';
   }

@@ -143,7 +143,7 @@
         const irabLink='https://tumerkancimen.com/irab-motoru/?q='+encodeURIComponent(s.trim());
         return `<span class="sent has-tr${on?' open':''}" data-i="${i}" data-raw="${esc(s.trim())}" tabindex="0" role="button" aria-expanded="${on}">${txt}</span><span class="rd-tr" data-t="${i}"${on?'':' hidden'}><span>${esc(p.tr[i])}</span><br><button type="button" class="rd-sent-spk" data-spk-i="${i}" aria-label="Cümleyi dinle">${window.AIBIC_UI?AIBIC_UI.icon('volume-2',14):''} Cümleyi dinle</button><a class="rd-irab" href="${esc(irabLink)}">İ'râb Motorunda çöz</a></span>`;
       }).join(' ');
-      return `<p class="ar">${inner}</p>`;
+      return `<p class="ar" lang="ar">${inner}</p>`;
     }).join('');
   }
   function syncTrBtn(){

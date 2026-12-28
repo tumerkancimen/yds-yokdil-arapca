@@ -129,7 +129,7 @@ function renderGrammar(){
   const G=DATA().G;const box=$('#gList');if(!G||!box)return;
   if(!gRendered){
     gRendered=true;
-    box.innerHTML=G.map((g,idx)=>`<details class="topic" data-topic="${esc(g.t)}" id="g-topic-${idx}"><summary><span><span class="ar" style="font-size:1.2rem">${esc(g.t)}</span> <span class="muted">· ${esc(g.tr)}</span></span></summary><div class="body"><p>${esc(g.rule)}</p><div class="ex-box">${g.ex.map(e=>`<div class="ar">${esc(e)}</div>`).join('')}</div><div class="tip">${esc(g.tip)}</div></div></details>`).join('');
+    box.innerHTML=G.map((g,idx)=>`<details class="topic" data-topic="${esc(g.t)}" id="g-topic-${idx}"><summary><span><span class="ar" lang="ar" style="font-size:1.2rem">${esc(g.t)}</span> <span class="muted">· ${esc(g.tr)}</span></span></summary><div class="body"><p>${esc(g.rule)}</p><div class="ex-box">${g.ex.map(e=>`<div class="ar" lang="ar">${esc(e)}</div>`).join('')}</div><div class="tip">${esc(g.tip)}</div></div></details>`).join('');
   }
   if(pendingGrammarTopic){
     const target=pendingGrammarTopic;pendingGrammarTopic=null;
@@ -534,7 +534,7 @@ function renderWrongs(){
   if($('#wFilter'))$('#wFilter').innerHTML=w.length?[['all',`Hepsi (${w.length})`],...types.map(t=>[t,`${WT[t]||t} (${w.filter(x=>x.type===t).length})`])].map(([k,n])=>`<button type="button" class="chip ${wF===k?'on':''}" data-c="${k}">${n}</button>`).join(''):'';
   if($('#wFilter'))$('#wFilter').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{wF=b.dataset.c;renderWrongs();});
   const L=w.map((x,i)=>({...x,i})).filter(x=>wF==='all'||x.type===wF);
-  if($('#wList'))$('#wList').innerHTML=L.length?L.map(x=>`<div class="card"><div class="row" style="justify-content:space-between"><span><span class="pill">${esc(WT[x.type]||x.type)}</span> <span class="small muted">${esc(x.src||'')} · ${esc(x.date)}</span></span><button type="button" class="mark" data-d="${x.i}">Öğrendim, sil</button></div><div class="ar" style="white-space:pre-line;margin-top:8px">${esc(x.text)}</div>${x.note?`<div class="explain" style="white-space:pre-line">${esc(x.note)}</div>`:''}</div>`).join(''):'<div class="card empty">Defter boş. Yanlış yaptığın sorular buraya otomatik düşer.</div>';
+  if($('#wList'))$('#wList').innerHTML=L.length?L.map(x=>`<div class="card"><div class="row" style="justify-content:space-between"><span><span class="pill">${esc(WT[x.type]||x.type)}</span> <span class="small muted">${esc(x.src||'')} · ${esc(x.date)}</span></span><button type="button" class="mark" data-d="${x.i}">Öğrendim, sil</button></div><div class="ar" lang="ar" style="white-space:pre-line;margin-top:8px">${esc(x.text)}</div>${x.note?`<div class="explain" style="white-space:pre-line">${esc(x.note)}</div>`:''}</div>`).join(''):'<div class="card empty">Defter boş. Yanlış yaptığın sorular buraya otomatik düşer.</div>';
   if($('#wList'))$('#wList').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{w.splice(+b.dataset.d,1);save();renderWrongs();});
 }
 
@@ -1004,8 +1004,7 @@ function renderHome(){
 /* alt gezinme & "Diğer" çekmecesi — mobilde tek dokunuşta anında tepki */
 (function(){
   const sheet=$('#moreSheet'),btn=$('#moreBtn');if(!sheet||!btn)return;
-  const open=()=>{sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add('on'));};
-  const close=()=>{sheet.classList.remove('on');setTimeout(()=>{sheet.hidden=true;},180);};
+  const {open,close}=window.AIBIC_UI.sheetKit(sheet,'on');
   btn.addEventListener('click',e=>{e.preventDefault();open();});
   sheet.addEventListener('click',e=>{
     if(e.target.closest('[data-close]')){close();return;}
@@ -1013,7 +1012,6 @@ function renderHome(){
     if(a){e.preventDefault();close();navigateToHash(a.getAttribute('href'));return;}
     if(e.target.closest('a'))close();
   });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)close();});
   document.querySelectorAll('#bnav a, #tabs a').forEach(a=>{
     a.addEventListener('click',e=>{
       const href=a.getAttribute('href');
@@ -1204,7 +1202,7 @@ function readCount(){return Object.values(mem.rRead||{}).filter(Boolean).length;
 async function saveProfileName(raw){
   const clean=String(raw||'').trim().replace(/\s+/g,' ');
   if(clean.length<2||clean.length>40){profMsg='Adın 2 ile 40 karakter arasında olmalı.';profBad=true;renderProfile(true);return false;}
-  profMsg='Kaydediliyor...';profBad=false;renderProfile(true);
+  profMsg='Kaydediliyor…';profBad=false;renderProfile(true);
   mem.profileName=clean;save();
   const s=acc();
   if(s){
@@ -1382,7 +1380,7 @@ function renderLB(force){
     $('#lbJoin').onclick=async()=>{
       const n=$('#lbNick').value.trim().replace(/\s+/g,' ');const msg=$('#lbMsg');
       if(!nickOk(n)){msg.textContent='Takma ad 3-16 karakter olmalı; harf, rakam, boşluk, nokta, tire ve alt çizgi kullanabilirsin.';return;}
-      msg.style.color='var(--muted)';msg.textContent='Katılınıyor...';
+      msg.style.color='var(--muted)';msg.textContent='Katılınıyor…';
       mem.lb={nick:n,on:true};
       try{await lbJoinRpc(n);save();lbRows=null;lbLoad();toast('Sıralamaya katıldın');renderLB(true);}
       catch(e){
@@ -1398,7 +1396,7 @@ function renderLB(force){
   const tabs=[['hafta','Bu hafta'],['genel','Genel'],['seri','Seri']].map(([k,n])=>`<button type="button" class="chip ${lbKind===k?'on':''}" data-k="${k}">${n}</button>`).join('');
   let body;
   if(lbErr)body=`<p class="small" style="color:var(--bad)">${esc(lbErr)}</p>`;
-  else if(lbRows===null)body='<p class="small muted">Yükleniyor...</p>';
+  else if(lbRows===null)body='<p class="small muted">Yükleniyor…</p>';
   else if(!lbRows.length)body='<p class="small muted">Henüz doğrulanmış puan yok. İlk sıra senin olabilir.</p>';
   else body=`<table><tbody>${lbRows.map((r,i)=>`<tr class="${r.nick===c.nick?'me':''}"><td class="num" style="width:34px">${i+1}</td><td>${esc(r.nick)}${r.nick===c.nick?' <span class="pill">sen</span>':''}</td><td class="num" style="text-align:end"><b>${r.v}</b> <span class="small muted">${LB_UNIT[lbKind]}</span></td></tr>`).join('')}</tbody></table>`;
   const pend=(mem._ansQ||[]).length;
@@ -1603,13 +1601,13 @@ function renderAcc(force){
   if(s){
     el.innerHTML=`<h3>Hesap ve bulut eşleşme</h3>
     <p class="small muted">Giriş: <b>${esc(s.email||'hesap')}</b>. Eşleşenler: soru/okuma sonuçları, bilinen kelimeler, yanlış defteri, denemeler, rozetler, seri ve hedefler.</p>
-    <p class="small muted" id="aSync">${esc(syncMsg||'Eşleşme bekleniyor...')}</p>
+    <p class="small muted" id="aSync">${esc(syncMsg||'Eşleşme bekleniyor…')}</p>
     <div class="row"><button type="button" class="btn small" id="aSyncBtn">Şimdi eşleştir</button><button type="button" class="btn small ghost" id="aOut">Çıkış yap</button></div>
     <details style="margin-top:12px"><summary class="small">Diğer işlemler</summary>
       <div class="row" style="margin-top:8px"><button type="button" class="btn small ghost" id="aOutWipe">Çıkış yap ve bu cihazı temizle</button><button type="button" class="btn small bad" id="aDel">Hesabımı ve bulut verilerimi sil</button></div>
       <p class="small muted" style="margin-top:8px">Ayrıntılar için ${pol}.</p>
     </details>${msg}`;
-    $('#aSyncBtn').onclick=async()=>{accSay('Eşleştiriliyor...');await syncNow();await flushAnswerQueue();accSay('');};
+    $('#aSyncBtn').onclick=async()=>{accSay('Eşleştiriliyor…');await syncNow();await flushAnswerQueue();accSay('');};
     $('#aOut').onclick=()=>accSignOut(false);
     $('#aOutWipe').onclick=()=>{if(confirm('Çıkış yapılacak ve bu cihazdaki yerel veriler silinecek. Devam edilsin mi?'))accSignOut(true);};
     $('#aDel').onclick=async()=>{
@@ -1636,7 +1634,7 @@ function renderAcc(force){
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return accSay('Geçerli bir e-posta adresi yaz.',true);
     if(pw.length<8)return accSay('Şifre en az 8 karakter olmalı.',true);
     if(up&&!accConsent)return accSay('Hesap açmak için gizlilik politikasını kabul etmelisin.',true);
-    const b=$('#aGo');b.disabled=true;accSay('Bekle...');
+    const b=$('#aGo');b.disabled=true;accSay('Bekle…');
     try{if(up)await accSignUp(em,pw);else await accSignIn(em,pw);}catch(e){accSay(accErr(e),true);}
     if($('#aGo'))$('#aGo').disabled=false;
   };
